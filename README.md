@@ -1,0 +1,39 @@
+# Await
+
+**Never lose track of what’s pending.** Await is a mobile follow-up tracker for anything a person is waiting on: a refund, application, repair, payment, document, or reply.
+
+The iOS and Android Expo app is in [`await-mobile/`](await-mobile/). It starts as a local-first prototype so the core problem can be explored without requiring accounts or external service credentials.
+
+## Run the app
+
+```sh
+cd await-mobile
+npm install
+npx expo start
+```
+
+Use Expo Go to explore the screens that Expo Go supports, or create a development build for native integrations such as the device calendar. Expo’s official [project setup guide](https://docs.expo.dev/get-started/create-a-project/) documents the current Expo workflow.
+
+## Working features
+
+- Universal follow-up dashboard with custom categories, search, status, progress, and due-date filters
+- On-device persistence through Expo SQLite on iOS/Android and browser local storage on web
+- Scheduled local reminders, agenda view, recurring follow-ups, and timeline history
+- Editable follow-up drafts, escalation suggestions, document and screenshot attachments
+- Insights, light and dark appearance, sample data reset, and a local admin preview
+- A challenge progress view with the judging rubric, submission checklist, and honest lifecycle status
+- Responsive web layout with a locally bundled generated product illustration
+
+## Build challenge coverage
+
+The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric. The first stage is marked started; stages 2–7 remain placeholders until the workshop's official names are known, and Automate remains pending until a real automation is selected and evidenced. The same view lists the repo, evidence pack, and runnable release requirements.
+
+The hero artwork was generated in Canva and bundled in `await-mobile/assets/await-hero.png` so the app does not depend on a remote image host. [Open the generated Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
+
+## Integration boundary
+
+AI generation, screenshot OCR, accounts, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, and multilingual UI need further service work. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype.
+
+This is an in-progress project build, not the final challenge submission. The official middle-stage names, real user research, commit history in a public GitHub repository, and a published runnable release still need to be completed.
+
+See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.

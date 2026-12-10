@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Await",
+    "slug": "await-mobile",
+    "scheme": "await",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.await.pending",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.await.pending",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Await can add follow-up dates to your calendar.",
+          "writeOnlyAccess": true,
+          "writeOnlyCalendarPermission": "Await can add follow-up dates to your calendar."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Await uses selected screenshots as context for a follow-up."
+        }
+      ],
+      "expo-router"
+    ]
+  }
+}
