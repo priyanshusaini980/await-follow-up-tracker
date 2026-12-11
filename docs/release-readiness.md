@@ -1,9 +1,10 @@
 # Ship — release readiness
 
 **Updated:** 2026-12-11  
+**Workshop date:** 2026-12-08; nominal one-month anniversary 2027-01-08 (exact organizer cutoff time/time zone not provided).
 **Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Workflow run [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the live home screen and `/more` challenge panel opened in a clean browser on 2026-12-11.
 
-## Before public submission
+## Remaining challenge evidence
 
 - [x] Obtain user approval and make `priyanshusaini980/await-follow-up-tracker` public.
 - [x] Push the source, root `AGENTS.md`, app instructions, and evidence pack to the public repository.
@@ -13,7 +14,10 @@
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete real Understand interviews and participant Test sessions; update findings and decisions.
-- [ ] Complete final evidence/model record and ensure each stage's dated artifacts are linked.
+- [ ] Review the plan and core flow with at least two people and record changes.
+- [ ] Complete keyboard/accessibility spot checks and revisit Review after real user feedback.
+- [ ] Record the exact Codex model variant and reasoning-effort value from session details if available; do not infer them.
+- [x] Maintain the dated evidence pack and link stage artifacts.
 
 ## Local web build
 

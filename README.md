@@ -26,7 +26,9 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is drafted; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Real interviews, participant testing, and native-device checks remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release readiness](docs/release-readiness.md).
+The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is dated; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Two-person plan review, interviews, participant testing, post-feedback review, native-device checks, and exact Codex selector details remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release readiness](docs/release-readiness.md).
+
+The workshop date supplied for the challenge is **December 8, 2026**. The one-month anniversary is **January 8, 2027**; the organizer's exact cutoff time is not stated in the brief.
 
 Run the recurrence rule tests and lint with `npm test` and `npm run lint` from `await-mobile/`. To prepare a static web build, run `npx expo export --platform web`; this creates a local `dist/` bundle and does not publish it.
 

@@ -1,0 +1,88 @@
+# Await — field validation pack
+
+**Prepared:** 2026-12-11  
+**Status:** Materials prepared; one short-form owner account is logged in [`understand-synthesis.md`](understand-synthesis.md). No external interview, plan review, or observed usability session has been conducted.
+
+Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
+
+## Stage 2 — review the plan and core flow
+
+Ask at least two people to independently review [`plan.md`](plan.md) and the core flow in the live app. Prefer one person who has recently tracked a real follow-up. A plan review does not replace the Understand interviews or Test sessions.
+
+### 10-minute walkthrough
+
+1. In your own words, what problem is Await trying to solve?
+2. From the home page, show how you would add something you are waiting for and choose when to check again.
+3. How would you find that item later and tell whether it is resolved?
+4. Which step, label, or promise is unclear or unnecessary?
+5. What would make you hesitate to store this information in Await?
+6. What is the one change you would make before the next stage?
+
+Do not teach the flow before observing it. Ask the reviewer to think aloud, then note where the plan or interface did not match their expectation.
+
+### Plan review note
+
+```text
+Reviewer code: R01 (no name)
+Date / broad context:
+Recent follow-up experience? (yes/no; broad category only)
+Problem they understood (paraphrase):
+Flow steps they completed without help:
+Confusion or missing step:
+Privacy or trust concern:
+Suggested change (paraphrase):
+Decision: accept / defer / reject, and why:
+Researcher interpretation (separate from observation):
+```
+
+Stage 2 evidence is ready when two dated reviews are recorded, the flow is captured in a simple diagram or walkthrough artifact, and any plan changes cite the feedback. Keep the stage marked Drafted until then.
+
+## Stage 1 — conduct Understand interviews
+
+Use [`understand-interview-guide.md`](understand-interview-guide.md). Invite 3–5 adults who recently waited on a refund, application, repair, payment, document, complaint response, or reply. Ask about one specific past event and their existing workaround before describing Await. Get consent to take anonymous notes; do not record audio/video. Record no identifying details.
+
+After each interview, use the anonymous note template in the interview guide. Then add a synthesis covering repeated patterns, contradictions, impact, and what the evidence changes in the product hypothesis. Do not claim broad validation or saturation from a handful of conversations.
+
+## Stage 4 — observe usability sessions
+
+Invite 3–5 people from the intended situations. Use the public web release on a clean browser profile or a disposable local app profile. Reset sample data between sessions. Do not ask participants to enter real account numbers, private messages, or sensitive attachments.
+
+### Opening
+
+> I’m checking whether this follow-up flow is clear. I’m evaluating the design, not you. Please think aloud, and I won’t coach unless you get stuck. I’ll record anonymous observations only. You can skip any task or stop whenever you want. Is that okay?
+
+### Tasks
+
+1. Add a generic follow-up for something another person or organization owes you. Give it a short title, a category, and a check-in date a few days away. Use fictional details.
+2. Return to the list and show how you would find that item next week. Tell me when you would follow up.
+3. Change the next check-in date by one day. Explain what you expect to happen to any reminder.
+4. Mark the item resolved. Explain how you know it is closed.
+
+Do not say which button to press or where information is located. If the person is stuck, wait, note the failure, and move on without turning the session into training.
+
+### Session note
+
+```text
+Participant code: P01 (no name)
+Date / broad context:
+Device and browser (no serial/account identifiers):
+Task 1: success without help / with help / incomplete; observed friction:
+Task 2: success without help / with help / incomplete; observed friction:
+Task 3: success without help / with help / incomplete; observed friction:
+Task 4: success without help / with help / incomplete; observed friction:
+Unexpected behavior or quote paraphrase:
+Participant suggestion (paraphrase):
+Highest-impact issue:
+Researcher interpretation (separate from observation):
+Follow-up decision:
+```
+
+The plan's success target is that at least 4 of 5 participants create an item and find its next check-in without help. It is a target, not a result. Report the actual count, task failures, and changes made; do not round a result up to the target.
+
+## Stage 8 — native reminder verification
+
+Use the checklists in [`automation-record.md`](automation-record.md) and [`qa-record.md`](qa-record.md) on supported iOS and Android builds. Record device/OS version, app build type, permission choice, reminder delivery time, reschedule/cancel result, and recurrence result. Use synthetic follow-ups and dates. Do not mark device-local notifications as remote push. If a platform cannot be tested, record it as not run and why.
+
+## Consolidation
+
+After the sessions, update the Understand, Plan, Test, Review, and Automate entries in [`evidence-pack.md`](evidence-pack.md). Keep the raw evidence anonymous, cite each resulting product decision, and rerun the relevant checks after fixes. A session guide or blank note template is preparation, not completed participant evidence.

@@ -1,6 +1,8 @@
 # Await — Codex evidence pack
 
-**Challenge window:** one month from workshop day (workshop date not recorded here)  
+**Workshop date:** 2026-12-08
+
+**Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
 **Latest evidence update:** 2026-12-11
 **Evidence status:** Public repository and live web release recorded; real research, participant testing, and native-device evidence remain incomplete
@@ -19,11 +21,11 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | Research pending | [`docs/understand-interview-guide.md`](understand-interview-guide.md) is prepared; conduct and record real interviews before validating the hypothesis. |
-| 2. Plan | Drafted (2026-12-11) | [`docs/plan.md`](plan.md): relative 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. |
+| 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account. It is preliminary, not external validation; conduct and record 3–5 interviews. |
+| 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented (2026-12-11) | Await core flow is runnable; overdue recurring dates now advance from today. See this date's work log and [`docs/review.md`](review.md). |
-| 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant and native-device checks remain open. |
-| 5. Review | Desk review recorded (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, and release gates reviewed. Not an accessibility/security audit. |
+| 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
+| 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
 | 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. |
@@ -94,7 +96,32 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Privacy and verification:** Scanned tracked project files for common secret/private-key patterns (no matches). Rewrote all six commit author/committer emails from the machine-local address to the GitHub no-reply address before public visibility. The live home page and `/more` challenge panel rendered in a clean browser; the latter showed Ship as `Live web` and the unverified stages as pending.
 - **CI evidence:** GitHub Actions run [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) passed the build, recurrence tests, lint, web export, Pages artifact upload, and deployment. GitHub emitted a non-blocking Node 20 deprecation warning for some pinned actions; deployment succeeded.
 - **Tools/model:** GitHub CLI, Git, GitHub Actions, Expo CLI, Codex browser UI, and official Expo/GitHub documentation; GPT-6 Codex runtime, exact model variant/effort not surfaced.
-- **Next evidence needed:** Real interview and participant-test findings, the workshop start date, iOS/Android device and local-reminder checks, and any remaining model details not exposed in the session.
+- **Next evidence needed:** Plan-review notes, real interview and participant-test findings, iOS/Android device and local-reminder checks, and any remaining model details not exposed in the session.
+
+### 2026-12-11 — Workshop date and field-validation preparation
+
+- **Task:** Anchor the challenge plan and prepare the remaining human validation sessions.
+- **User-provided date:** Workshop began 2026-12-08; the calendar-month anniversary is 2027-01-08. The organizer's exact cutoff time/time zone is not available.
+- **Changes:** Converted the 30-day plan to dated ranges and created [`docs/field-validation-pack.md`](field-validation-pack.md) with a two-person plan walkthrough, anonymized interview/usability note templates, usability tasks, and native reminder evidence fields.
+- **Evidence boundary:** At this point no plan review, external interview, participant test, or native device session had been conducted. The new guides are preparation only; the separate owner account below is preliminary.
+- **Tools/model:** Codex repository inspection and editing; GPT-6 runtime, exact model variant/reasoning effort not exposed.
+- **Next evidence needed:** Two plan reviews; 3–5 interviews and synthesis; 3–5 usability sessions; post-feedback review; iOS/Android reminder validation; exact model/reasoning selector if available.
+
+### 2026-12-11 — Preliminary owner account
+
+- **Task:** Record the project owner's relevant recent waiting experience as an initial, clearly qualified signal.
+- **Evidence:** One short-form response described a delayed refund after an online purchase return, manual status checks across email/app, repeated support contact with inconsistent dates, and effort remembering the next follow-up. See [`docs/understand-synthesis.md`](understand-synthesis.md).
+- **Privacy:** Stored only as an anonymous paraphrase; no platform name, order number, email, receipt, or private attachment was added.
+- **Limit:** This is one project-owner account, not a structured external interview or proof of a broader market need. External participants remain necessary.
+- **Tools/model:** ChatGPT conversation and Codex evidence editing; exact model variant and reasoning-effort setting are not exposed.
+
+### 2026-12-11 — Accessibility code review
+
+- **Task:** Review form and navigation names against mobile accessibility basics and close obvious code gaps.
+- **Changes:** Shared actions, follow-up cards, search, form inputs, category filters, tabs, and date choices now expose descriptive screen-reader labels/roles and selected state where applicable.
+- **Checks:** `npm run lint` passed. Palette contrast calculations for selected light/dark text/accent pairs ranged from 4.95:1 to 16.00:1. Shared actions and chips are at least 44 px high; tab controls are 53 px high.
+- **Limit:** This was a source review and contrast estimate, not a manual keyboard, screen-reader, browser zoom, visual contrast, or formal accessibility audit. Those checks remain open.
+- **Tools/model:** Codex source review and local contrast calculation; GPT-6 runtime, exact model/effort not surfaced.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
@@ -117,8 +144,12 @@ For each future work session, append the date, task, model identifier, reasoning
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
-- [ ] Add real interview research and participant usability evidence; the interview guide is prepared, but no interviews have been conducted.
+- [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
+- [ ] Add real interview research and participant usability evidence; guides are prepared, but no human sessions have been conducted.
+- [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
+- [ ] Validate permission, schedule, reschedule, disable/cancel, and recurring reminder behavior on native devices.
 - [x] Publish and verify the web release at the URL recorded in both READMEs.
-- [ ] Complete the model/reasoning record and attach the final Codex evidence pack.
+- [x] Maintain the dated Codex evidence pack; exact model/reasoning selector details remain open if they cannot be retrieved from session details.
+- [ ] Record the exact Codex model variant and reasoning-effort setting from session details if available; do not infer them.
