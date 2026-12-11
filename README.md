@@ -28,7 +28,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric. The first stage is marked started; stages 2–7 remain placeholders until the workshop's official names are known, and Automate remains pending until a real automation is selected and evidenced. The same view lists the repo, evidence pack, and runnable release requirements.
 
-The hero artwork was generated in Canva and bundled in `await-mobile/assets/await-hero.png` so the app does not depend on a remote image host. [Open the generated Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
+The hero artwork currently shown in the app was generated with Codex image generation and bundled in `await-mobile/assets/await-hero-v2.png` so the app does not depend on a remote image host. An earlier Canva-generated concept is also preserved in `await-mobile/assets/await-hero.png`; [open that Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
 
 ## Integration boundary
 

@@ -58,6 +58,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Checks:** `npm run lint` passed. Opened the running web app in Safari and confirmed the homepage and challenge panel render with the eight stages and judging rubric.
 - **Evidence limits:** The attached challenge image does not name lifecycle stages 2–7; they remain placeholders. This session did not complete user interviews, public GitHub publishing, a release deployment, or platform/device verification.
 
+### 2026-12-11 — Alternate hero artwork
+
+- **Task:** Replace the Figma image-generation route after the user asked to try another tool.
+- **Model:** Built-in Codex image generator; model identifier is not surfaced by the tool.
+- **Tools:** Codex imagegen skill and built-in image generation. Figma MCP tools were available but Figma OAuth was not connected; no Figma file or image was created. The browser sign-in attempt was stopped at the user's request.
+- **Changes:** Generated a 1672 × 941 calendar, message, and checkmark illustration, saved as `await-mobile/assets/await-hero-v2.png`, and switched the homepage hero to that local asset.
+- **Checks:** Image dimensions and local file presence checked; `npm run lint` passed; Safari preview confirmed the new artwork is loaded in the homepage hero.
+
 ## Release checklist
 
 - [ ] Fill the six middle lifecycle stages using the workshop's official names.
