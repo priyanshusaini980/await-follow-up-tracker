@@ -3,7 +3,7 @@
 **Challenge window:** one month from workshop day (workshop date not recorded here)  
 **Project started:** 2026-12-09  
 **Latest evidence update:** 2026-12-11
-**Evidence status:** Stage 2 Plan drafted; not submission-ready
+**Evidence status:** Local build, web smoke run, desk review, and documentation recorded; not submission-ready
 
 ## Problem understanding
 
@@ -19,24 +19,24 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | Started | Challenge brief and initial problem hypothesis above; add interview notes and revisions. |
+| 1. Understand | Research pending | [`docs/understand-interview-guide.md`](understand-interview-guide.md) is prepared; conduct and record real interviews before validating the hypothesis. |
 | 2. Plan | Drafted (2026-12-11) | [`docs/plan.md`](plan.md): relative 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. |
-| 3. Build | Planned | Product code exists; add dated Build-stage decisions, meaningful commits, and a runnable build record. |
-| 4. Test | Planned | Record participant tasks, anonymized observations, failures, and resulting fixes. |
-| 5. Review | Planned | Record a dated product, privacy, accessibility, and rubric review with follow-up decisions. |
-| 6. Document | Planned | Complete setup, usage, release, and evidence documentation; record the dated review. |
-| 7. Ship | Planned | Publish and verify a public repository and runnable release URL; record the actual result. |
-| 8. Automate | Planned | Record the repeated task, trigger/action, safeguards, platform limits, and observed result. |
+| 3. Build | Implemented (2026-12-11) | Await core flow is runnable; overdue recurring dates now advance from today. See this date's work log and [`docs/review.md`](review.md). |
+| 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant and native-device checks remain open. |
+| 5. Review | Desk review recorded (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, and release gates reviewed. Not an accessibility/security audit. |
+| 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated. Final release URL is open. |
+| 7. Ship | Local web export verified; public ship pending | [`docs/release-readiness.md`](release-readiness.md): static bundle and `/more` route loaded from a clean local server; no Git remote or public host configured, so no external URL exists. |
+| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. |
 
 ## Codex and model record
 
 - **Coding environment:** Codex, working in this repository.
-- **Exact model identifier:** not surfaced in the available session record; record it from Codex's model selector or session details before submission.
-- **Implementation tools used:** Expo `create-expo-app`, Expo package installer, repository file editing, and official Expo SDK documentation.
+- **Model record:** GPT-6 Codex runtime; exact model variant and reasoning-effort setting are not surfaced in the available session record. Record the full selector values before submission.
+- **Implementation tools used:** Expo `create-expo-app`, Expo package installer and CLI, repository editing, Node's built-in test runner, Codex browser UI, and official Expo SDK documentation.
 - **Reasoning-effort setting:** not surfaced in the available session record; record it from the session details before submission.
-- **Checks performed:** `npm run lint` passed; `npx expo-doctor` reported 20/20 checks passed. No app tests or device run recorded yet.
+- **Checks performed:** `npm test` passed (4 recurrence cases), `npm run lint` passed, and `npx expo-doctor` reported 20/20 checks passed. Isolated web smoke checks and static export route checks passed; no iOS/Android device run is recorded.
 
-For each future work session, append the date, task, model identifier, reasoning-effort setting, files changed, and the relevant Codex evidence (prompt or plan, code diff, decision, and resulting artifact). Do not claim a model or check that was not actually recorded.
+For each future work session, append the date, task, model identifier, reasoning-effort setting, files changed, and the relevant Codex evidence (prompt or plan, code diff, decision, and resulting artifact). The current runtime identifies as GPT-6, but the exact variant and reasoning-effort setting are not surfaced here; enter them from Codex session details before submission. Do not infer a setting.
 
 ## Build decisions recorded so far
 
@@ -62,9 +62,21 @@ For each future work session, append the date, task, model identifier, reasoning
 
 - **Task:** Update the project plan, progress view, and evidence checklist with the workshop's full stage sequence.
 - **Stage titles:** Understand, Plan, Build, Test, Review, Document, Ship, Automate; supplied by the user on 2026-12-11.
-- **Changes:** Replaced the unnamed stage placeholders in the app, mapped all eight stages into the relative 30-day schedule, and updated this evidence table and the README. Later stages remain planned until their work is completed and evidenced.
+- **Changes:** Replaced the unnamed stage placeholders in the app, mapped all eight stages into the relative 30-day schedule, and updated this evidence table and the README. At that point the later stage work had not yet been done; subsequent entries below record local evidence and remaining gates.
 - **Tools/model:** Codex repository editing; GPT-6 agent runtime. The reasoning-effort setting is not exposed in this session.
 - **Next evidence needed:** Workshop date, interview findings, dated work/results for Build through Automate, public repository, and runnable release.
+
+### 2026-12-11 — Build, Test, Review, Document, Ship preparation, Automate
+
+- **Build:** Fixed overdue recurrence so a completed recurring item creates its next check-in from today rather than from an expired date. Added shared `src/lib/recurrence.js` rule and four Node built-in tests.
+- **Test:** Used Codex browser control on the isolated `127.0.0.1:8082` origin to create, inspect, resolve, search, filter, and reload a disposable QA follow-up. Confirmed the recurring instance and resolved state persist. See [`docs/qa-record.md`](qa-record.md). This did not alter the user's `localhost` origin.
+- **Review:** Recorded the desk review and accepted limitations in [`docs/review.md`](review.md). Fixed the recurrence issue found in that review.
+- **Document:** Added the interview guide, test record, review, automation record, and release gate; updated both READMEs and this evidence pack.
+- **Ship preparation:** `npx expo export --platform web --output-dir dist` completed and the static export rendered at `/` and `/more` from a clean local server. The checkout has no configured Git remote; public repository and hosted URL remain blocked on a destination and final publishing approval.
+- **Automate:** Reviewed the existing 9:00 AM device-local reminder schedule/cancel path and recurring creation. The web smoke verified the record workflow only; native notification delivery still needs iOS/Android testing.
+- **Tools/model:** Codex file editing, Node `node:test`, Expo CLI/lint, and Codex browser UI automation; GPT-6 runtime, exact model variant/effort setting not surfaced.
+- **Check results:** Four recurrence tests passed; `npm run lint` passed. `npx tsc --noEmit` could not type-check because this JavaScript project has no `tsconfig.json` (the command printed compiler usage). Do not treat this as a TypeScript pass.
+- **Export:** `npx expo export --platform web --output-dir dist` completed successfully; the 2.9 MB static bundle in `await-mobile/dist/` loaded from a clean local server at `/` and `/more`. The export is not hosted.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
@@ -86,9 +98,9 @@ For each future work session, append the date, task, model identifier, reasoning
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
-- [ ] Add dated work and result evidence for Build, Test, Review, Document, Ship, and Automate.
-- [ ] Add user research and evidence from real use.
+- [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
+- [ ] Add real interview research and participant usability evidence; the interview guide is prepared, but no interviews have been conducted.
 - [ ] Record and review meaningful commits in the public GitHub repository.
-- [ ] Run the app on iOS and Android and record the results.
-- [ ] Build and publish a runnable release; add its URL to the README.
+- [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
+- [ ] Publish the web/native release to a public destination and add its reachable URL to the README. The checked local export is not a public release.
 - [ ] Complete the model/reasoning record and attach the final Codex evidence pack.

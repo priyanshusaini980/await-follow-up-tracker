@@ -1,0 +1,18 @@
+# Automate — implementation record
+
+**Review date:** 2026-12-11  
+**Status:** Local reminder workflow is implemented in the app; native delivery validation remains open.
+
+## Workflow
+
+- **Repeated task:** Remembering to check back on an open follow-up.
+- **Trigger:** The user saves or updates a follow-up with a future check-in date while Local reminders is enabled.
+- **Action:** Request OS notification permission when needed and schedule a device-local notification for 9:00 AM on the check-in date.
+- **Edit behavior:** Cancel the prior item notification and schedule using the updated item data.
+- **Resolution behavior:** Cancel the existing notification when the item is resolved. If recurrence is enabled, create the next follow-up and schedule its reminder.
+- **Safeguards:** User can turn reminders off; completed or past-dated items are skipped; notification permission is required; reminders are stored with the app/device notification scheduler.
+- **Limitations:** This is not remote push. Browser/web delivery and native delivery on iOS/Android were not validated in this QA run. Native notification APIs require supported builds and OS permission.
+
+## Evidence
+
+Code paths are in `await-mobile/App.js` (`scheduleReminder`, `cancelReminder`, `saveRecord`, and `complete`). The web smoke test verified recurring record creation and local persistence, not operating-system notification delivery. Before marking this stage fully verified, exercise enable, schedule, edit/reschedule, disable, resolve/cancel, and recurring reschedule on iOS and Android, recording OS/build and permission outcomes.

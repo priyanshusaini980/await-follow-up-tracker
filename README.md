@@ -26,7 +26,9 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Understand is started and Stage 2 Plan is drafted with a dated 30-day roadmap; the later stages are named and planned, with their work and evidence still pending. The same view lists the repo, evidence pack, and runnable release requirements.
+The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is drafted; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Real interviews, participant testing, native-device checks, and a public release remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release gate](docs/release-readiness.md).
+
+Run the recurrence rule tests and lint with `npm test` and `npm run lint` from `await-mobile/`. To prepare a static web build, run `npx expo export --platform web`; this creates a local `dist/` bundle and does not publish it.
 
 The hero artwork currently shown in the app was generated with Codex image generation and bundled in `await-mobile/assets/await-hero-v2.png` so the app does not depend on a remote image host. An earlier Canva-generated concept is also preserved in `await-mobile/assets/await-hero.png`; [open that Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
 
@@ -34,6 +36,6 @@ The hero artwork currently shown in the app was generated with Codex image gener
 
 AI generation, screenshot OCR, accounts, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, and multilingual UI need further service work. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype.
 
-This is an in-progress project build, not the final challenge submission. Dated evidence through all stages, real user research, commit history in a public GitHub repository, and a published runnable release still need to be completed.
+This remains an in-progress challenge entry. The current dated evidence records a web smoke run and code review, while real participant research, native device checks, a public GitHub repository, and a hosted runnable release remain open.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.
