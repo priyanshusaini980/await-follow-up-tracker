@@ -1,7 +1,7 @@
 # Ship — release readiness
 
 **Updated:** 2026-12-11  
-**Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Workflow run [48822729782](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48822729782) succeeded; the live home screen opened in a clean browser and returned HTTP 200 on 2026-12-11.
+**Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Workflow run [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the live home screen and `/more` challenge panel opened in a clean browser on 2026-12-11.
 
 ## Before public submission
 
