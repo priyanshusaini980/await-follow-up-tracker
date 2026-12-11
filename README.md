@@ -36,6 +36,8 @@ The hero artwork currently shown in the app was generated with Codex image gener
 
 AI generation, screenshot OCR, accounts, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, and multilingual UI need further service work. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype.
 
-This remains an in-progress challenge entry. The current dated evidence records a web smoke run and code review, while real participant research, native device checks, a public GitHub repository, and a hosted runnable release remain open.
+The source is staged in a private GitHub repository at [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker). A GitHub Pages workflow is prepared, but the repository remains private and no hosted release URL exists yet. The public release gate is recorded in [`docs/release-readiness.md`](docs/release-readiness.md).
+
+This remains an in-progress challenge entry. Real participant research and native-device checks remain open. Do not treat the local web export or private repository as a public runnable release.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.

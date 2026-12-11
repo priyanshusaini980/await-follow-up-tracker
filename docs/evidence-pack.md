@@ -3,7 +3,7 @@
 **Challenge window:** one month from workshop day (workshop date not recorded here)  
 **Project started:** 2026-12-09  
 **Latest evidence update:** 2026-12-11
-**Evidence status:** Local build, web smoke run, desk review, and documentation recorded; not submission-ready
+**Evidence status:** Local build, web smoke run, desk review, documentation, and private GitHub staging recorded; not submission-ready
 
 ## Problem understanding
 
@@ -25,7 +25,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant and native-device checks remain open. |
 | 5. Review | Desk review recorded (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, and release gates reviewed. Not an accessibility/security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated. Final release URL is open. |
-| 7. Ship | Local web export verified; public ship pending | [`docs/release-readiness.md`](release-readiness.md): static bundle and `/more` route loaded from a clean local server; no Git remote or public host configured, so no external URL exists. |
+| 7. Ship | Private staging pushed; public ship pending | [`docs/release-readiness.md`](release-readiness.md): private GitHub source and Pages workflow prepared; static bundle and `/more` route loaded from a clean local server. Public visibility and a reachable release URL remain open. |
 | 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. |
 
 ## Codex and model record
@@ -78,6 +78,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Check results:** Four recurrence tests passed; `npm run lint` passed. `npx tsc --noEmit` could not type-check because this JavaScript project has no `tsconfig.json` (the command printed compiler usage). Do not treat this as a TypeScript pass.
 - **Export:** `npx expo export --platform web --output-dir dist` completed successfully; the 2.9 MB static bundle in `await-mobile/dist/` loaded from a clean local server at `/` and `/more`. The export is not hosted.
 
+### 2026-12-11 — Private GitHub staging and Pages release preparation
+
+- **Task:** Locate the source repository, stage the current challenge project, and prepare a runnable hosted release path.
+- **Changes:** Created and pushed to the private repository [`priyanshusaini980/await-follow-up-tracker`](https://github.com/priyanshusaini980/await-follow-up-tracker); configured Expo's GitHub Pages base path; added a GitHub Actions workflow that builds/tests on pushes and deploys only when the repository is public.
+- **Privacy gate:** The repository remains private. Public visibility and publication were not changed; user confirmation is required before exposing the source and release to the public.
+- **Tools/model:** GitHub CLI and Git, repository editing, Expo documentation, and Codex; GPT-6 Codex runtime, exact model variant/effort not surfaced.
+- **Next evidence needed:** Verify the pushed workflow commit, obtain approval for public visibility/deployment, run a clean hosted-browser check, record the release URL, and complete interview/native-device evidence.
+
 ### 2026-12-10 — Visual refinement and challenge coverage
 
 - **Task:** Improve the web/mobile presentation, make the challenge requirements visible in the product, and generate supporting artwork.
@@ -100,7 +108,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Add real interview research and participant usability evidence; the interview guide is prepared, but no interviews have been conducted.
-- [ ] Record and review meaningful commits in the public GitHub repository.
+- [x] Record meaningful commits in the private GitHub staging repository; public history remains gated on approval.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
-- [ ] Publish the web/native release to a public destination and add its reachable URL to the README. The checked local export is not a public release.
+- [ ] Publish the web release after approval, then add and verify its reachable URL in the README. The checked local export is not a public release.
 - [ ] Complete the model/reasoning record and attach the final Codex evidence pack.

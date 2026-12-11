@@ -1,0 +1,61 @@
+name: Build and publish Await web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: await-mobile/package-lock.json
+      - name: Install dependencies
+        working-directory: await-mobile
+        run: npm ci
+      - name: Check code
+        working-directory: await-mobile
+        run: |
+          npm test
+          npm run lint
+      - name: Export web release
+        working-directory: await-mobile
+        run: npx expo export --platform web
+      - name: Add static-host fallback
+        working-directory: await-mobile
+        run: cp dist/index.html dist/404.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: await-mobile/dist
+
+  deploy:
+    if: github.event.repository.visibility == 'public'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

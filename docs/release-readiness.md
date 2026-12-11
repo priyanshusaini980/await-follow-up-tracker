@@ -1,16 +1,16 @@
 # Ship — release readiness
 
 **Updated:** 2026-12-11  
-**Current state:** Static web export generated at `await-mobile/dist/` and verified from a clean local server on 2026-12-11. No public GitHub remote or hosting destination is configured.
+**Current state:** Source is pushed to the private repository [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker). A GitHub Pages workflow is prepared at `.github/workflows/pages.yml`; static export was verified locally on 2026-12-11. The public host is not enabled and no release URL exists.
 
 ## Before public submission
 
-- [ ] Provide the public GitHub repository URL; configure it as this checkout's remote.
-- [ ] Review the repository for secrets and private participant information; keep research notes anonymous.
-- [ ] Commit the source, root `AGENTS.md`, app instructions, and complete evidence pack.
+- [ ] Confirm approval to make `priyanshusaini980/await-follow-up-tracker` public and publish the GitHub Pages site.
+- [x] Configure this checkout's remote and push the source, root `AGENTS.md`, app instructions, and evidence pack to the private repository.
+- [x] Scan for common secret/private-key patterns; no matches found. Keep research notes anonymous.
 - [ ] Build and run the iOS and Android app on devices/development builds; record outcomes.
 - [ ] Complete native local-reminder and permission checks.
-- [ ] Publish the hosted web release or another externally reachable runnable release and open it from a clean browser.
+- [ ] Enable Pages after approval, run the release workflow, and open the hosted URL from a clean browser.
 - [ ] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete real Understand interviews and participant Test sessions; update findings and decisions.
 - [ ] Complete final evidence/model record and ensure each stage's dated artifacts are linked.
@@ -25,4 +25,4 @@ npx expo export --platform web
 npx serve dist
 ```
 
-The static output is generated in `await-mobile/dist/`. The export was smoke-checked locally at the root route and `/more`; this is a runnable local artifact, not a public release URL. Do not mark Ship complete until the public repository and external runnable release are reachable.
+The static output is generated in `await-mobile/dist/`. The export was smoke-checked locally at the root route and `/more`; this is a runnable local artifact, not a public release URL. Do not mark Ship complete until public visibility is approved, the Pages release is reachable, and the final URL is recorded in both READMEs.

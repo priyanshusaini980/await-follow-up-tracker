@@ -23,6 +23,9 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "experiments": {
+      "baseUrl": "/await-follow-up-tracker"
+    },
     "plugins": [
       "expo-sqlite",
       "@react-native-community/datetimepicker",
