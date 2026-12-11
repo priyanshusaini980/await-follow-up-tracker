@@ -2,8 +2,8 @@
 
 **Challenge window:** one month from workshop day (workshop date not recorded here)  
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-10  
-**Evidence status:** initial build; not submission-ready
+**Latest evidence update:** 2026-12-11
+**Evidence status:** Stage 2 Plan drafted; not submission-ready
 
 ## Problem understanding
 
@@ -15,18 +15,18 @@ The project brief describes a common gap: task managers track what the user must
 
 ## Lifecycle evidence
 
-The challenge brief names eight lifecycle stages from **Understand** through **Automate**, but the attached challenge image does not show the names of the six middle stages. Keep the workshop's exact stage names when adding evidence; do not invent names for the submission.
+The user supplied the complete official sequence on 2026-12-11: **Understand, Plan, Build, Test, Review, Document, Ship, Automate**. These names are recorded here and in [`docs/plan.md`](plan.md). Names are mapped; that does not mean the corresponding work or evidence is complete.
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
 | 1. Understand | Started | Challenge brief and initial problem hypothesis above; add interview notes and revisions. |
-| 2. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 3. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 4. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 5. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 6. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 7. [Workshop stage name] | Pending | Add the workshop stage name, decision, artifact, and date. |
-| 8. Automate | Pending | Record the repeated task selected for automation, the trigger/action, safeguards, and observed result. |
+| 2. Plan | Drafted (2026-12-11) | [`docs/plan.md`](plan.md): relative 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. |
+| 3. Build | Planned | Product code exists; add dated Build-stage decisions, meaningful commits, and a runnable build record. |
+| 4. Test | Planned | Record participant tasks, anonymized observations, failures, and resulting fixes. |
+| 5. Review | Planned | Record a dated product, privacy, accessibility, and rubric review with follow-up decisions. |
+| 6. Document | Planned | Complete setup, usage, release, and evidence documentation; record the dated review. |
+| 7. Ship | Planned | Publish and verify a public repository and runnable release URL; record the actual result. |
+| 8. Automate | Planned | Record the repeated task, trigger/action, safeguards, platform limits, and observed result. |
 
 ## Codex and model record
 
@@ -49,6 +49,23 @@ For each future work session, append the date, task, model identifier, reasoning
 
 ## Dated work log
 
+### 2026-12-11 — Stage 2 Plan
+
+- **Task:** Plan the one-month Await build against the challenge deliverables and the known product constraints.
+- **Stage title:** Plan, supplied by the user on 2026-12-11.
+- **Artifact:** [`docs/plan.md`](plan.md), with a relative 30-day sequence, testable success targets, scope boundaries, model/evidence practice, release gates, and risks.
+- **Decision:** Use relative day numbers because the workshop date is not recorded. Treat interviews and usability targets as future work, not findings.
+- **Tools/model:** Codex repository inspection and editing; GPT-6 agent runtime. The reasoning-effort setting is not exposed in this session.
+- **Next evidence needed:** Confirm the workshop date; recruit interview participants; record real findings and dated evidence for each later stage.
+
+### 2026-12-11 — Official lifecycle sequence recorded
+
+- **Task:** Update the project plan, progress view, and evidence checklist with the workshop's full stage sequence.
+- **Stage titles:** Understand, Plan, Build, Test, Review, Document, Ship, Automate; supplied by the user on 2026-12-11.
+- **Changes:** Replaced the unnamed stage placeholders in the app, mapped all eight stages into the relative 30-day schedule, and updated this evidence table and the README. Later stages remain planned until their work is completed and evidenced.
+- **Tools/model:** Codex repository editing; GPT-6 agent runtime. The reasoning-effort setting is not exposed in this session.
+- **Next evidence needed:** Workshop date, interview findings, dated work/results for Build through Automate, public repository, and runnable release.
+
 ### 2026-12-10 — Visual refinement and challenge coverage
 
 - **Task:** Improve the web/mobile presentation, make the challenge requirements visible in the product, and generate supporting artwork.
@@ -56,7 +73,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Tools:** Codex file editing and Expo tooling; Canva image generation (media `MAHdTyMxcSQ`); Higgsfield image generation was attempted after reconnecting, but the integration rejected generation because the account requires a Basic plan or higher. No Higgsfield image was created.
 - **Changes:** Updated `await-mobile/App.js` with a clearer homepage headline, emerald/navy theme, responsive web content width, a locally bundled hero illustration, a challenge lifecycle progress panel, and rubric/submission details. Updated privacy copy so browser storage is described accurately. Updated the root README to describe challenge coverage and pending release work.
 - **Checks:** `npm run lint` passed. Opened the running web app in Safari and confirmed the homepage and challenge panel render with the eight stages and judging rubric.
-- **Evidence limits:** The attached challenge image does not name lifecycle stages 2–7; they remain placeholders. This session did not complete user interviews, public GitHub publishing, a release deployment, or platform/device verification.
+- **Evidence limits:** At the time of this session, lifecycle stage titles beyond Understand were not yet confirmed in chat and remained placeholders. The user later supplied the full sequence on 2026-12-11. This session did not complete user interviews, public GitHub publishing, a release deployment, or platform/device verification.
 
 ### 2026-12-11 — Alternate hero artwork
 
@@ -68,7 +85,8 @@ For each future work session, append the date, task, model identifier, reasoning
 
 ## Release checklist
 
-- [ ] Fill the six middle lifecycle stages using the workshop's official names.
+- [x] Record official lifecycle names supplied by the user on 2026-12-11.
+- [ ] Add dated work and result evidence for Build, Test, Review, Document, Ship, and Automate.
 - [ ] Add user research and evidence from real use.
 - [ ] Record and review meaningful commits in the public GitHub repository.
 - [ ] Run the app on iOS and Android and record the results.
