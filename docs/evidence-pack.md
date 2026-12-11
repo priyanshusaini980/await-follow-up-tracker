@@ -3,7 +3,7 @@
 **Challenge window:** one month from workshop day (workshop date not recorded here)  
 **Project started:** 2026-12-09  
 **Latest evidence update:** 2026-12-11
-**Evidence status:** Local build, web smoke run, desk review, documentation, and private GitHub staging recorded; not submission-ready
+**Evidence status:** Public repository and live web release recorded; real research, participant testing, and native-device evidence remain incomplete
 
 ## Problem understanding
 
@@ -24,8 +24,8 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 3. Build | Implemented (2026-12-11) | Await core flow is runnable; overdue recurring dates now advance from today. See this date's work log and [`docs/review.md`](review.md). |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant and native-device checks remain open. |
 | 5. Review | Desk review recorded (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, and release gates reviewed. Not an accessibility/security audit. |
-| 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated. Final release URL is open. |
-| 7. Ship | Private staging pushed; public ship pending | [`docs/release-readiness.md`](release-readiness.md): private GitHub source and Pages workflow prepared; static bundle and `/more` route loaded from a clean local server. Public visibility and a reachable release URL remain open. |
+| 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
+| 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
 | 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. |
 
 ## Codex and model record
@@ -87,6 +87,15 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Tools/model:** GitHub CLI and Git, repository editing, Expo documentation, and Codex; GPT-6 Codex runtime, exact model variant/effort not surfaced.
 - **Next evidence needed:** Verify the pushed workflow commit, obtain approval for public visibility/deployment, run a clean hosted-browser check, record the release URL, and complete interview/native-device evidence.
 
+### 2026-12-11 — Public release deployed
+
+- **Task:** Publish the approved challenge source and runnable web release.
+- **Changes:** Made `priyanshusaini980/await-follow-up-tracker` public; enabled Pages with GitHub Actions as its source; deployed the Expo web build to [https://priyanshusaini980.github.io/await-follow-up-tracker/](https://priyanshusaini980.github.io/await-follow-up-tracker/); added the release URL to both READMEs.
+- **Privacy and verification:** Scanned tracked project files for common secret/private-key patterns (no matches). Rewrote all six commit author/committer emails from the machine-local address to the GitHub no-reply address before public visibility. The live page returned HTTP 200 and rendered the Await dashboard and generic sample records in a clean browser.
+- **CI evidence:** GitHub Actions run [48822729782](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48822729782) passed the build, recurrence tests, lint, web export, Pages artifact upload, and deployment. GitHub emitted a non-blocking Node 20 deprecation warning for some pinned actions; deployment succeeded.
+- **Tools/model:** GitHub CLI, Git, GitHub Actions, Expo CLI, Codex browser UI, and official Expo/GitHub documentation; GPT-6 Codex runtime, exact model variant/effort not surfaced.
+- **Next evidence needed:** Real interview and participant-test findings, the workshop start date, iOS/Android device and local-reminder checks, and any remaining model details not exposed in the session.
+
 ### 2026-12-10 — Visual refinement and challenge coverage
 
 - **Task:** Improve the web/mobile presentation, make the challenge requirements visible in the product, and generate supporting artwork.
@@ -109,7 +118,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Add real interview research and participant usability evidence; the interview guide is prepared, but no interviews have been conducted.
-- [x] Record meaningful commits in the private GitHub staging repository; public history remains gated on approval.
+- [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
-- [ ] Publish the web release after approval, then add and verify its reachable URL in the README. The checked local export is not a public release.
+- [x] Publish and verify the web release at the URL recorded in both READMEs.
 - [ ] Complete the model/reasoning record and attach the final Codex evidence pack.

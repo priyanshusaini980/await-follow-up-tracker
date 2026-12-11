@@ -26,7 +26,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is drafted; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Real interviews, participant testing, native-device checks, and a public release remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release gate](docs/release-readiness.md).
+The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is drafted; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Real interviews, participant testing, and native-device checks remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release readiness](docs/release-readiness.md).
 
 Run the recurrence rule tests and lint with `npm test` and `npm run lint` from `await-mobile/`. To prepare a static web build, run `npx expo export --platform web`; this creates a local `dist/` bundle and does not publish it.
 
@@ -36,8 +36,13 @@ The hero artwork currently shown in the app was generated with Codex image gener
 
 AI generation, screenshot OCR, accounts, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, and multilingual UI need further service work. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype.
 
-The source is staged in a private GitHub repository at [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker). A GitHub Pages workflow is prepared, but the repository remains private and no hosted release URL exists yet. The public release gate is recorded in [`docs/release-readiness.md`](docs/release-readiness.md).
+## Live release
 
-This remains an in-progress challenge entry. Real participant research and native-device checks remain open. Do not treat the local web export or private repository as a public runnable release.
+**Try Await:** [https://priyanshusaini980.github.io/await-follow-up-tracker/](https://priyanshusaini980.github.io/await-follow-up-tracker/)
+
+**Source:** [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker)
+The public Pages release was deployed and opened successfully in a clean browser on 2026-12-11. New commits to `main` rebuild and deploy it through GitHub Actions.
+
+This remains an in-progress challenge entry. Real participant research and native-device checks remain open. Sample records are demonstration data, not user research.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.
