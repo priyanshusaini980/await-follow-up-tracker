@@ -3,12 +3,13 @@ import {
   Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AuthFlow from './AuthFlow';
 
 const ink = '#17211F';
 const muted = '#687571';
 const green = '#087F68';
 
-export default function WelcomeScreen({ onContinue }) {
+export default function WelcomeScreen({ onContinue, onAuthenticated }) {
   const [authMode, setAuthMode] = useState(null);
   const [progress] = useState(() => new Animated.Value(0));
   const { width } = useWindowDimensions();
@@ -47,10 +48,10 @@ export default function WelcomeScreen({ onContinue }) {
           <Text style={[styles.body, { textAlign: wide ? 'left' : 'center' }]}>Refunds, replies, repairs and applications—gathered in one calm place, with a clear next step.</Text>
 
           <View style={[styles.actions, { justifyContent: wide ? 'flex-start' : 'center' }]}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Create an account (preview)" onPress={() => setAuthMode('create')} style={({ pressed }) => [styles.primary, pressed && styles.pressed]}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Create an account" onPress={() => setAuthMode('create')} style={({ pressed }) => [styles.primary, pressed && styles.pressed]}>
               <Text style={styles.primaryText}>Create account</Text><Text style={styles.arrow}>↗</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="Sign in (preview)" onPress={() => setAuthMode('signin')} style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={() => setAuthMode('signin')} style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}>
               <Text style={styles.secondaryText}>Sign in</Text>
             </Pressable>
           </View>
@@ -87,16 +88,7 @@ export default function WelcomeScreen({ onContinue }) {
 
     <Modal visible={Boolean(authMode)} transparent animationType="fade" onRequestClose={() => setAuthMode(null)}>
       <View style={styles.modalShade}>
-        <View style={styles.modalCard}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Close account information" onPress={() => setAuthMode(null)} style={styles.close}><Text style={styles.closeText}>×</Text></Pressable>
-          <View style={styles.modalMark}><Text style={styles.markLetter}>a</Text></View>
-          <Text accessibilityRole="header" style={styles.modalTitle}>{authMode === 'create' ? 'Start with a little less to carry.' : 'Welcome back to Await.'}</Text>
-          <Text style={styles.modalBody}>Account sign-up and sign-in aren’t connected in this preview. Your follow-ups are stored only on this device, with no cloud sync.</Text>
-          <Pressable accessibilityRole="button" onPress={() => { setAuthMode(null); onContinue(); }} style={({ pressed }) => [styles.primary, styles.modalContinue, pressed && styles.pressed]}>
-            <Text style={styles.primaryText}>Continue without an account</Text><Text style={styles.arrow}>→</Text>
-          </Pressable>
-          <Text style={styles.modalFoot}>No password needed. Your list stays here.</Text>
-        </View>
+        <AuthFlow key={authMode} mode={authMode} onClose={() => setAuthMode(null)} onAuthenticated={async result => { setAuthMode(null); await onAuthenticated?.(result); }} onSwitchMode={() => setAuthMode(authMode === 'create' ? 'signin' : 'create')} />
       </View>
     </Modal>
   </SafeAreaView>;

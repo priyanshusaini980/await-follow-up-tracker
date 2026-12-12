@@ -186,6 +186,16 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Checks:** `npm run lint` passed. Opened the running web app in Safari and confirmed the homepage and challenge panel render with the eight stages and judging rubric.
 - **Evidence limits:** At the time of this session, lifecycle stage titles beyond Understand were not yet confirmed in chat and remained placeholders. The user later supplied the full sequence on 2026-12-11. This session did not complete user interviews, public GitHub publishing, a release deployment, or platform/device verification.
 
+## 2026-12-12 — Account entry flow
+
+- **Stage:** Build / Document
+- **Request:** Replace account preview actions with customer signup and login screens.
+- **Changes:** Added labeled profile fields (name, email, phone, state, city, address), password and confirmation fields, OTP entry/resend, email/password login, and a Supabase Auth adapter with persistent session storage. Added configuration instructions and GitHub Pages build variables.
+- **Privacy boundary:** Passwords are submitted directly to Supabase Auth and are not stored in Await's local follow-up data. Profile fields are sent as Supabase Auth user metadata. Follow-up records remain local and do not sync.
+- **Verification boundary:** No Supabase project URL/publishable key or email template is configured here. The UI reports auth unavailable and explicitly says no email was sent. Real signup, OTP delivery, and login remain unverified until the owner configures the provider and tests a mailbox.
+- **Build checks:** `npm run lint` passed; `npx expo export --platform web` completed successfully for Expo SDK 58. No live authentication test was run because no auth project is configured.
+- **Tools/models:** Codex with GPT-6; Expo SDK 58 docs; Supabase Auth docs; `@supabase/supabase-js`.
+
 ### 2026-12-11 — Alternate hero artwork
 
 - **Task:** Replace the Figma image-generation route after the user asked to try another tool.

@@ -297,7 +297,7 @@ function AwaitApp({ initialTab }) {
   }
 
   if (!loaded || !onboardingReady) return <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style="dark" /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text style={{ color: c.muted, fontSize: 13 }}>Preparing your space…</Text></View></SafeAreaView>;
-  if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onContinue={continueLocally} /></>;
+  if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onContinue={continueLocally} onAuthenticated={async result => { await continueLocally(); showToast(result?.created ? 'Email verified. Account created successfully.' : 'Signed in successfully.'); }} /></>;
 
   return <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style={dark ? 'light' : 'dark'} />
     <View style={[styles.topbar, { borderBottomColor: c.line }]}><View style={styles.brand}><View style={[styles.brandIcon, { backgroundColor: c.purple }]}><Text style={{ color: 'white', fontWeight: '900', fontSize: 18 }}>a</Text></View><View><Text style={[styles.brandName, { color: c.ink }]}>await</Text><Text style={[styles.brandSub, { color: c.muted }]}>YOUR SPACE, ON THIS DEVICE</Text></View></View><Pressable accessibilityRole="button" accessibilityLabel="Open settings and privacy" onPress={() => navigateTo('More')} style={[styles.profile, { width: 'auto', height: 38, paddingHorizontal: 14, borderRadius: 20, backgroundColor: c.subCard, borderWidth: 1, borderColor: c.line }]}><Text style={{ color: c.muted, fontWeight: '700', fontSize: 9, letterSpacing: 0.8 }}>LOCAL · PRIVATE</Text></Pressable></View>
