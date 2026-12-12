@@ -196,6 +196,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Build checks:** `npm run lint` passed; `npx expo export --platform web` completed successfully for Expo SDK 58. No live authentication test was run because no auth project is configured.
 - **Tools/models:** Codex with GPT-6; Expo SDK 58 docs; Supabase Auth docs; `@supabase/supabase-js`.
 
+## 2026-12-12 — Supabase email provider inspection
+
+- **Stage:** Build / Ship
+- **Finding:** The owner's Supabase project exists; email auth and email confirmation are enabled. Custom SMTP is disabled, and the email template page requires custom SMTP before templates can be edited.
+- **Delivery limit:** Supabase's built-in sender only delivers to project team addresses and is limited to 2 emails per hour. It is not suitable for customer signup. The project's app publishable key and URL have not been placed in local or GitHub build environment.
+- **Next dependency:** Owner must configure a verified sender domain and SMTP provider credentials. Then set the Confirm signup template to use `{{ .Token }}`, configure app environment, and verify OTP signup/login end to end.
+- **Sources:** [Supabase custom SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp), [Supabase Auth email rate limits](https://supabase.com/docs/guides/auth/rate-limits).
+
 ### 2026-12-11 — Alternate hero artwork
 
 - **Task:** Replace the Figma image-generation route after the user asked to try another tool.
