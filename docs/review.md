@@ -1,8 +1,8 @@
 # Review — product and engineering review
 
 **Review date:** 2026-12-12
-**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview on 2026-12-12.
-**Not covered:** External participant review, manual keyboard/screen-reader session, formal accessibility audit, threat model, or native-device review.
+**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview on 2026-12-12; deployed-web keyboard navigation spot check on 2026-12-12.
+**Not covered:** External participant review, screen-reader session, formal accessibility audit, threat model, or standalone native-build review.
 
 ## Findings and decisions
 
@@ -16,9 +16,9 @@
 | Integrations | AI drafts, voice capture, OCR, account sync, and messaging are not connected. | Keep each integration labeled as requiring setup; do not add credentials or imply it works. |
 | First-run account expectation | The product has no authentication or cloud service, but users need a clear first step when opening the app. | Added Create account and Sign in preview entry points that explain the limitation; continue locally without collecting passwords or implying sync. Keep these as demo stubs until a real auth service is implemented. |
 | Challenge evidence | The workshop date is anchored; public repository and hosted web release are live. Plan review, external research, participant testing, native validation, and exact model/effort details remain open. | Keep progress statuses qualified and the submission gate open. |
-| Accessibility labels | Review found several form controls with visible headings but no explicit screen-reader names. Inputs within labeled form fields now inherit that label; search, draft, category chips, tab navigation, follow-up cards, and shared actions have explicit labels/roles. | Keep the manual keyboard and screen-reader spot check open; code labeling is not a full accessibility audit. |
+| Accessibility labels and keyboard | Keyboard reached the first-run actions, home Add button, title field, category/date controls, and Save action. The form's close × was initially focusable but unnamed and generic. | Added button semantics and the name “Close dialog”; the deployed web build now exposes and activates it as a labeled button. Screen-reader testing, focus containment, and broader keyboard review remain open. |
 | Contrast and targets | Palette estimates on the primary text/surface pairs range from 4.95:1 to 16.00:1. Shared actions and quick-date chips are at least 44 px high; navigation items are 53 px high. | Treat these as code-based estimates; verify rendered contrast, zoom, keyboard operation, and screen reader behavior manually. |
 
 ## Release decision
 
-**Decision:** Public source and static web release are deployed and verified; Stage 7 Ship is complete for the web release. The challenge entry is not complete until real research, two-person plan review, participant testing, iOS/Android validation, remaining manual accessibility checks, and evidence details are recorded. This workstation has no iOS simulator or Android emulator setup. No critical data-loss issue surfaced in the isolated smoke run; that run is not a security or reliability guarantee.
+**Decision:** Public source and static web release are deployed and verified; Stage 7 Ship is complete for the web release. The challenge entry is not complete until real research, two-person plan review, participant testing, native notification checks, screen-reader/focus testing, and evidence details are recorded. This workstation has no iOS simulator or Android emulator setup. No critical data-loss issue surfaced in the isolated smoke run; that run is not a security or reliability guarantee.

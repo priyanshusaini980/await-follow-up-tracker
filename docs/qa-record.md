@@ -3,7 +3,7 @@
 **Date:** 2026-12-11  
 **Scope:** Isolated web smoke test and focused recurrence unit tests.  
 **Environment:** Expo web preview at `http://127.0.0.1:8082/` on an isolated `127.0.0.1` origin, plus the exported static build served from `await-mobile/dist/` at `http://127.0.0.1:8099/`. The isolated origins have separate browser storage from the user's `localhost` app tab.  
-**Evidence boundary:** No participant usability study, iOS/Android device run, notification delivery test, accessibility audit, or security test was performed.
+**Evidence boundary:** No participant usability study, agent-run standalone iOS/Android build, notification delivery test, screen-reader review, formal accessibility audit, or security test was performed. Owner-reported Expo Go device sessions are recorded in `native-device-checklist.md`.
 
 ## Browser smoke checks
 
@@ -30,7 +30,8 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 
 ## Remaining test work
 
+- Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Screen-reader review, focus containment, and small/large viewport keyboard checks remain open.
 - Run the same core tasks with 3–5 participants and log anonymous observations in the Understand/Test records.
 - Verify iOS and Android builds, permissions, local notification delivery/cancellation, native document/photo selection, and calendar editing on devices or development builds. The owner has both an iPhone and an Android device available (confirmed 2026-12-12). On both, notifications are allowed and a synthetic item due 2026-12-13 was saved in Expo Go; delivery and scheduling still need confirmation. iOS 27.2.1 and Android 17 were recorded; Android permission was already allowed before this run.
 - This workstation currently selects the Xcode Command Line Tools, not full Xcode (`xcodebuild` requires Xcode and `simctl` is unavailable); Android `adb` and emulator tools are not installed. Expo Go can be used for the local-notification checks with the running SDK 58 tunnel; calendar testing still needs a development build. See [`native-device-checklist.md`](native-device-checklist.md).
-- Repeat layout and keyboard checks at representative small and large viewports.
+- Repeat layout checks at representative small and large viewports.

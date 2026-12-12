@@ -25,7 +25,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
-| 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
+| 5. Review | Desk review plus deployed-web keyboard spot check (2026-12-12) | [`docs/review.md`](review.md): keyboard reached first-run actions and the core create form; the unnamed close control was fixed and verified in the deployed build. External feedback, screen-reader testing, focus containment, and formal accessibility/security audits remain open. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-12) | [`docs/release-readiness.md`](release-readiness.md): icon update deployed in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. |
 | 8. Automate | Implemented; device check in progress | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): owner-reported Expo Go sessions on iPhone (iOS 27.2.1) and Android 17; notifications were allowed and generic items due 2026-12-13 at 9:00 AM were saved. Delivery, reschedule, cancellation, and recurrence behavior remain unverified. |
@@ -36,7 +36,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 - **Model record:** GPT-6 Codex runtime; exact model variant and reasoning-effort setting are not surfaced in the available session record. Record the full selector values before submission.
 - **Implementation tools used:** Expo `create-expo-app`, Expo package installer and CLI, repository editing, Node's built-in test runner, Codex browser UI, and official Expo SDK documentation.
 - **Reasoning-effort setting:** not surfaced in the available session record; record it from the session details before submission.
-- **Checks performed:** `npm test` passed (4 recurrence cases), `npm run lint` passed, and `npx expo-doctor` reported 20/20 checks passed. Isolated web smoke checks and static export route checks passed; no iOS/Android device run is recorded.
+- **Checks performed:** `npm test` passed (4 recurrence cases), `npm run lint` passed, and `npx expo-doctor` reported 20/20 checks passed. Isolated web smoke checks and static export route checks passed. The owner reports Expo Go sessions on iOS and Android; no standalone native build has been run here.
 
 For each future work session, append the date, task, model identifier, reasoning-effort setting, files changed, and the relevant Codex evidence (prompt or plan, code diff, decision, and resulting artifact). The current runtime identifies as GPT-6, but the exact variant and reasoning-effort setting are not surfaced here; enter them from Codex session details before submission. Do not infer a setting.
 
@@ -222,6 +222,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Tools/models:** Canva image generation and Codex image generation. The connected image tools did not expose exact model identifiers.
 - **Device note:** The new launcher icon appears in a rebuilt native app; Expo Go retains its own icon.
 - **Publication:** Commits `c76121c` and `ac2b1fe` were pushed to `main`; workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241) completed successfully, and the GitHub Pages root returned HTTP 200.
+
+### 2026-12-12 — Keyboard accessibility spot check
+
+- **Stage:** Test / Review
+- **Method:** On the deployed GitHub Pages build, used Tab and Enter from the first-run screen to open the local workspace and the new-follow-up dialog. Keyboard focus reached account entry, local continuation, Add, the labeled title field, categories, check-in date, and Save. No test record was saved.
+- **Finding and fix:** The close × received focus but was exposed as a generic unnamed container. Added `accessibilityRole="button"` and `accessibilityLabel="Close dialog"` to the shared modal header; the updated deployed AX tree now reports `button Close dialog`.
+- **Checks:** Four recurrence tests passed; lint passed; GitHub Actions workflow [48994089691](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48994089691) completed successfully.
+- **Boundary:** This is a keyboard smoke check, not screen-reader testing, focus-trap verification, or a formal accessibility audit.
 
 ## Release checklist
 
