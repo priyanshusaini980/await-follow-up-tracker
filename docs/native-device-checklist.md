@@ -3,11 +3,17 @@
 **Prepared:** 2026-12-12  
 **Status:** Both an iPhone and Android device are available, but no native device session has been run. This file is a run sheet, not test evidence.
 
-## Build prerequisite
+## Run prerequisite
 
 The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent; and EAS CLI currently reports `Not logged in`.
 
-Create an Expo development build for both platforms, install it on the owner's devices, and open the app. Expo documents local notifications as available in Expo Go, but calendar support and native parity require a development build. The project uses Expo SDK 58, so follow the current SDK-compatible device build path in the official [Expo development build guide](https://docs.expo.dev/develop/development-builds/introduction/) and [EAS Build guide](https://docs.expo.dev/build/introduction/). Do not record a build as tested until the installed build and OS versions are written below.
+The project owner has now signed into EAS, and the project `@1saini1/await-mobile` is linked. A development server is running from `await-mobile/` on an Expo tunnel. The project uses Expo SDK 58; the current [Expo Notifications guide](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/) says local notifications remain available in Expo Go. Use the running Expo Go session for the reminder checks below. Calendar integration is not available in Expo Go; that feature requires a development build. If Expo Go reports an SDK mismatch, use the current SDK-compatible device build path in the official [Expo development build guide](https://docs.expo.dev/develop/development-builds/introduction/) and [EAS Build guide](https://docs.expo.dev/build/introduction/). Do not record a device as tested until the installed app and OS versions are written below.
+
+To start a fresh Expo Go session later, run from `await-mobile/`:
+
+```sh
+npx expo start --tunnel --port 8085
+```
 
 ## Test data and safety
 

@@ -17,4 +17,4 @@
 
 Code paths are in `await-mobile/App.js` (`scheduleReminder`, `cancelReminder`, `saveRecord`, and `complete`). The web smoke test verified recurring record creation and local persistence, not operating-system notification delivery. Before marking this stage fully verified, exercise enable, schedule, edit/reschedule, disable, resolve/cancel, and recurring reschedule on iOS and Android, recording OS/build and permission outcomes.
 
-The project owner confirmed an iPhone and Android device are available on 2026-12-12. No device run has occurred. The run sheet and environment prerequisites are documented in [`native-device-checklist.md`](native-device-checklist.md); EAS CLI is not authenticated on the workstation, and native SDK tools are not installed.
+The project owner confirmed an iPhone and Android device are available on 2026-12-12. No device run has occurred. EAS is now authenticated and linked to `@1saini1/await-mobile`; Expo Go can test local reminders on the current SDK. The run sheet is in [`native-device-checklist.md`](native-device-checklist.md). Full Xcode and Android SDK tools are still not installed, so calendar integration remains untested.

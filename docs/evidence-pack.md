@@ -28,7 +28,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
-| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. Both device types are available; native run instructions are in [`docs/native-device-checklist.md`](native-device-checklist.md), and a development build is still needed. |
+| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. Both device types are available and an Expo Go tunnel is running; follow [`docs/native-device-checklist.md`](native-device-checklist.md). |
 
 ## Codex and model record
 
@@ -135,11 +135,12 @@ For each future work session, append the date, task, model identifier, reasoning
 ### 2026-12-12 — Native device test preparation
 
 - **Task:** Check the current native test prerequisites and prepare a repeatable iOS/Android reminder run sheet.
-- **Findings:** The project uses Expo SDK 58. The machine selects Xcode Command Line Tools, so `xcodebuild` and `simctl` are unavailable; Android `adb` is not installed; EAS CLI reports `Not logged in`. The project owner confirmed an iPhone and Android device are available, but neither has been tested yet.
-- **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md), with per-platform steps for permission, schedule, reschedule, resolve/cancel, recurrence, and observed delivery.
+- **Findings:** The project uses Expo SDK 58. The machine selects Xcode Command Line Tools, so `xcodebuild` and `simctl` are unavailable; Android `adb` is not installed. The project owner confirmed an iPhone and Android device are available, but neither has been tested yet. Expo Go supports local notifications on this SDK; calendar functionality still needs a development build.
+- **Changes:** Signed into EAS, created `@1saini1/await-mobile`, linked its project ID, added EAS build profiles, and disabled the image-picker microphone permission because the app only selects screenshots.
+- **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md), with per-platform steps for permission, schedule, reschedule, resolve/cancel, recurrence, and observed delivery. Started Expo Go tunnel on port 8085 for device testing.
 - **Evidence boundary:** This is preparation only; no native build, permission prompt, OS notification, or delivery result has been observed.
 - **Tools/model:** Codex shell inspection and official Expo SDK 58 documentation; GPT-6 runtime, exact variant and reasoning-effort setting not surfaced.
-- **Next evidence:** Authenticate EAS or provide a configured development build, install on each device, run the checklist, and record real outcomes separately per platform.
+- **Next evidence:** Scan the Expo Go QR or open the tunnel URL on each device, run the checklist, and record real outcomes separately per platform.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 

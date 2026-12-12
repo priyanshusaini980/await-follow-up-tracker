@@ -18,7 +18,11 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -46,10 +50,21 @@
       [
         "expo-image-picker",
         {
+          "microphonePermission": false,
           "photosPermission": "Await uses selected screenshots as context for a follow-up."
         }
       ],
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "08e7bc7a-3d76-4d33-bab0-3d60c81e2ff4"
+      }
+    }
   }
 }
