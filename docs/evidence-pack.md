@@ -28,7 +28,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
-| 8. Automate | Implemented; device check in progress | [`docs/automation-record.md`](automation-record.md): iPhone permission was allowed and a synthetic item was saved, with 9:00 AM delivery pending; Android is still untested. Both device types are available and an Expo Go tunnel is running; follow [`docs/native-device-checklist.md`](native-device-checklist.md). |
+| 8. Automate | Implemented; device check in progress | [`docs/automation-record.md`](automation-record.md): both phones allowed notifications and saved synthetic items, with 9:00 AM delivery pending; Android OS details remain incomplete. Both device types are available and an Expo Go tunnel is running; follow [`docs/native-device-checklist.md`](native-device-checklist.md). |
 
 ## Codex and model record
 
@@ -149,6 +149,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Device model remains to be recorded.
 - **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md).
 - **Next evidence:** Observe 9:00 AM delivery tomorrow, record the iOS version, then run Android permission and scheduling checks.
+
+### 2026-12-12 — Android reminder permission and save
+
+- **Task:** Start the native reminder check on the owner's Android phone using Expo Go.
+- **Observed:** The Android app bundle loaded from the SDK 58 tunnel. The owner allowed notifications and saved the generic item `QA reminder Android` with a 2026-12-13 check-in. The response does not establish whether Android displayed a fresh permission prompt or already had permission.
+- **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Android version and device model remain to be recorded.
+- **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md).
+- **Next evidence:** Record Android version, observe 9:00 AM delivery tomorrow on both devices, then test reschedule and cancellation.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
