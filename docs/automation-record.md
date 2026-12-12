@@ -1,6 +1,6 @@
 # Automate — implementation record
 
-**Review date:** 2026-12-11  
+**Review date:** 2026-12-12
 **Status:** Local reminder workflow is implemented in the app; native delivery validation remains open.
 
 ## Workflow
@@ -16,3 +16,5 @@
 ## Evidence
 
 Code paths are in `await-mobile/App.js` (`scheduleReminder`, `cancelReminder`, `saveRecord`, and `complete`). The web smoke test verified recurring record creation and local persistence, not operating-system notification delivery. Before marking this stage fully verified, exercise enable, schedule, edit/reschedule, disable, resolve/cancel, and recurring reschedule on iOS and Android, recording OS/build and permission outcomes.
+
+The project owner confirmed an iPhone and Android device are available on 2026-12-12. No device run has occurred. The run sheet and environment prerequisites are documented in [`native-device-checklist.md`](native-device-checklist.md); EAS CLI is not authenticated on the workstation, and native SDK tools are not installed.

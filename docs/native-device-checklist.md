@@ -1,0 +1,48 @@
+# Native device validation — Await
+
+**Prepared:** 2026-12-12  
+**Status:** Both an iPhone and Android device are available, but no native device session has been run. This file is a run sheet, not test evidence.
+
+## Build prerequisite
+
+The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent; and EAS CLI currently reports `Not logged in`.
+
+Create an Expo development build for both platforms, install it on the owner's devices, and open the app. Expo documents local notifications as available in Expo Go, but calendar support and native parity require a development build. The project uses Expo SDK 58, so follow the current SDK-compatible device build path in the official [Expo development build guide](https://docs.expo.dev/develop/development-builds/introduction/) and [EAS Build guide](https://docs.expo.dev/build/introduction/). Do not record a build as tested until the installed build and OS versions are written below.
+
+## Test data and safety
+
+- Use generic synthetic records only, such as `QA reminder — repair update`.
+- Do not enter real account numbers, private messages, receipts, or contact details.
+- Set a check-in far enough in the future to test the scheduled 9:00 AM reminder without waiting all day. For delivery, either schedule a test record for today before 9:00 AM or temporarily use an approved test build with an immediate test-only trigger; never change production behavior solely to manufacture a pass.
+- Keep app permission and OS notification settings visible in the notes. Denying permission is a valid result to record.
+
+## Per-device run
+
+Record platform, OS version, app build identifier, and date, then perform these steps with a fresh synthetic item:
+
+1. Open **More → Preferences → Local reminders**. Turn reminders off and confirm existing scheduled test reminders are canceled.
+2. Turn reminders on. Record the OS permission prompt and the selected allow/deny result.
+3. Add a synthetic follow-up with a future check-in date. Confirm the item saves and inspect OS scheduled notifications if the platform exposes them.
+4. Change the follow-up date. Confirm the old reminder is replaced by one reminder at 9:00 AM on the new date; check the app’s scheduled-notification list or OS notification settings where available.
+5. Resolve the item. Confirm its pending reminder is canceled.
+6. Repeat with a recurring item. Resolve it and confirm the next occurrence is created and scheduled according to the recurrence interval.
+7. If permission was denied, record the app behavior, enable permission in OS settings, and retry only if appropriate.
+
+## Results template
+
+```text
+Platform / device (generic model only):
+OS version:
+App build / commit:
+Date:
+Permission initial state and choice:
+Reminder scheduling result:
+Observed delivery time and app state (if delivery was observed):
+Reschedule result:
+Cancel on resolve result:
+Recurring next reminder result:
+Unexpected behavior / exact error:
+Evidence file name (redacted; no personal notifications):
+```
+
+Run this on iOS and Android separately. Do not claim delivery, exact timing, or background behavior if only scheduling APIs were inspected. Notifications are device-local; they are not remote push.

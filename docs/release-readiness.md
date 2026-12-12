@@ -1,6 +1,6 @@
 # Ship — release readiness
 
-**Updated:** 2026-12-11  
+**Updated:** 2026-12-12
 **Workshop date:** 2026-12-08; nominal one-month anniversary 2027-01-08 (exact organizer cutoff time/time zone not provided).
 **Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Workflow run [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the live home screen and `/more` challenge panel opened in a clean browser on 2026-12-11.
 
@@ -9,8 +9,8 @@
 - [x] Obtain user approval and make `priyanshusaini980/await-follow-up-tracker` public.
 - [x] Push the source, root `AGENTS.md`, app instructions, and evidence pack to the public repository.
 - [x] Scan tracked project files for common secret/private-key patterns; no matches found. There are no participant notes in the repository. Public commit author email uses GitHub's no-reply address.
-- [ ] Build and run the iOS and Android app on devices/development builds; record outcomes.
-- [ ] Complete native local-reminder and permission checks.
+- [ ] Build and run the iOS and Android app on devices/development builds; record outcomes. Both device types are available; no device run yet. This workstation lacks full Xcode/Android SDK tools and EAS CLI is not authenticated.
+- [ ] Complete native local-reminder and permission checks using [`native-device-checklist.md`](native-device-checklist.md).
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete real Understand interviews and participant Test sessions; update findings and decisions.

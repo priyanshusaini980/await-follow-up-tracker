@@ -4,7 +4,7 @@
 
 **Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-11
+**Latest evidence update:** 2026-12-12
 **Evidence status:** Public repository and live web release recorded; real research, participant testing, and native-device evidence remain incomplete
 
 ## Problem understanding
@@ -21,14 +21,14 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account. It is preliminary, not external validation; conduct and record 3–5 interviews. |
+| 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account, including a within-three-month timeframe and estimated 1–2 hour effort cost. It is preliminary, not external validation; conduct and record 3–5 interviews. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented (2026-12-11) | Await core flow is runnable; overdue recurring dates now advance from today. See this date's work log and [`docs/review.md`](review.md). |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
-| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. |
+| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. Both device types are available; native run instructions are in [`docs/native-device-checklist.md`](native-device-checklist.md), and a development build is still needed. |
 
 ## Codex and model record
 
@@ -122,6 +122,24 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Checks:** `npm run lint` passed. Palette contrast calculations for selected light/dark text/accent pairs ranged from 4.95:1 to 16.00:1. Shared actions and chips are at least 44 px high; tab controls are 53 px high.
 - **Limit:** This was a source review and contrast estimate, not a manual keyboard, screen-reader, browser zoom, visual contrast, or formal accessibility audit. Those checks remain open.
 - **Tools/model:** Codex source review and local contrast calculation; GPT-6 runtime, exact model/effort not surfaced.
+
+### 2026-12-12 — Owner account clarification
+
+- **Task:** Clarify the timing and concrete impact of the previously recorded anonymous refund experience.
+- **Evidence:** The project owner said the refund happened about one month earlier (within the guide's three-month window), arrived roughly two weeks beyond the expected period, and involved an estimated 1–2 hours of repeated status checks and support contacts. The participant also described temporarily losing access to the refund amount and repeating the issue to different representatives.
+- **Change:** Updated [`docs/understand-synthesis.md`](understand-synthesis.md). P01 remains explicitly identified as the project owner and is not counted as an independent interview or broad validation.
+- **Privacy:** Kept the record anonymous and omitted the retailer, transaction identifiers, and private correspondence.
+- **Tools/model:** ChatGPT conversation and Codex evidence editing; exact model variant and reasoning-effort setting are not exposed.
+- **Next evidence:** Conduct 3–5 independent interviews before treating the product hypothesis as validated.
+
+### 2026-12-12 — Native device test preparation
+
+- **Task:** Check the current native test prerequisites and prepare a repeatable iOS/Android reminder run sheet.
+- **Findings:** The project uses Expo SDK 58. The machine selects Xcode Command Line Tools, so `xcodebuild` and `simctl` are unavailable; Android `adb` is not installed; EAS CLI reports `Not logged in`. The project owner confirmed an iPhone and Android device are available, but neither has been tested yet.
+- **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md), with per-platform steps for permission, schedule, reschedule, resolve/cancel, recurrence, and observed delivery.
+- **Evidence boundary:** This is preparation only; no native build, permission prompt, OS notification, or delivery result has been observed.
+- **Tools/model:** Codex shell inspection and official Expo SDK 58 documentation; GPT-6 runtime, exact variant and reasoning-effort setting not surfaced.
+- **Next evidence:** Authenticate EAS or provide a configured development build, install on each device, run the checklist, and record real outcomes separately per platform.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
