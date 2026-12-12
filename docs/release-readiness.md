@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-12
 **Workshop date:** 2026-12-08; nominal one-month anniversary 2027-01-08 (exact organizer cutoff time/time zone not provided).
-**Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Workflow run [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the live home screen and `/more` challenge panel opened in a clean browser on 2026-12-11.
+**Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Original workflow [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the refreshed welcome release also deployed successfully in workflow [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502). The live root returned HTTP 200 and its current JS bundle contains the updated welcome and home copy.
 
 ## Remaining challenge evidence
 

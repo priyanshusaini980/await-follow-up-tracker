@@ -166,7 +166,16 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Decision:** Do not request passwords or suggest real account security until authentication and cloud services exist. No additional tracking or external image host was added.
 - **Preview:** Checked at a 604 px browser width; verified account explanation and continuation path, then inspected the local dashboard. `npm run lint` passes. No test suite was run for this visual change.
 - **Tools/model:** Codex editing and local Expo web preview; GPT-6 runtime, exact model variant and reasoning-effort setting not surfaced.
-- **Next evidence:** Confirm hosted deployment after push, inspect native screen on both devices, and gather real participant reactions to the new entry flow.
+- **Next evidence:** Inspect the updated native screen on both devices and gather real participant reactions to the new entry flow.
+
+### 2026-12-12 — Refined welcome release shipped
+
+- **Stage:** Ship (Stage 7), follow-up to the welcome and visual refinement build.
+- **Change:** Pushed commit `2bb832f` to the public repository; GitHub Actions run [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502) completed successfully.
+- **Verification:** GitHub Pages returned HTTP 200, and the deployed web bundle contains the updated Create account, Sign in, Continue on this device, and revised home headline strings. Local 604 px browser preview was also inspected.
+- **Release:** [Await live web app](https://priyanshusaini980.github.io/await-follow-up-tracker/).
+- **Evidence boundary:** This is deployment verification, not participant usability feedback. Real account authentication remains unimplemented and is stated clearly in the UI.
+- **Tools/model:** GitHub Actions, public Pages asset check, Codex browser preview; exact model variant and reasoning-effort setting are not surfaced.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
