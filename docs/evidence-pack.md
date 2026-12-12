@@ -28,7 +28,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-11) | [`docs/release-readiness.md`](release-readiness.md): public GitHub repository and Pages URL are linked; GitHub Actions deployed successfully and the home screen opened in a clean browser. |
-| 8. Automate | Implemented; device check pending | [`docs/automation-record.md`](automation-record.md): opt-in local reminder schedule/cancel and recurring flow are in code; native notification delivery is unverified. Both device types are available and an Expo Go tunnel is running; follow [`docs/native-device-checklist.md`](native-device-checklist.md). |
+| 8. Automate | Implemented; device check in progress | [`docs/automation-record.md`](automation-record.md): iPhone permission was allowed and a synthetic item was saved, with 9:00 AM delivery pending; Android is still untested. Both device types are available and an Expo Go tunnel is running; follow [`docs/native-device-checklist.md`](native-device-checklist.md). |
 
 ## Codex and model record
 
@@ -141,6 +141,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Evidence boundary:** This is preparation only; no native build, permission prompt, OS notification, or delivery result has been observed.
 - **Tools/model:** Codex shell inspection and official Expo SDK 58 documentation; GPT-6 runtime, exact variant and reasoning-effort setting not surfaced.
 - **Next evidence:** Scan the Expo Go QR or open the tunnel URL on each device, run the checklist, and record real outcomes separately per platform.
+
+### 2026-12-12 — iPhone reminder permission and save
+
+- **Task:** Start the native reminder check on the owner's iPhone using Expo Go.
+- **Observed:** On iOS 27.2.1, the OS notification permission prompt appeared; the owner allowed notifications. The owner saved the generic item `QA reminder iOS` with a 2026-12-13 check-in.
+- **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Device model remains to be recorded.
+- **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md).
+- **Next evidence:** Observe 9:00 AM delivery tomorrow, record the iOS version, then run Android permission and scheduling checks.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 

@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12  
-**Status:** Both an iPhone and Android device are available, but no native device session has been run. This file is a run sheet, not test evidence.
+**Status:** iPhone permission and save step started in Expo Go; scheduled delivery remains pending. Android session remains pending.
 
 ## Run prerequisite
 
@@ -52,3 +52,14 @@ Evidence file name (redacted; no personal notifications):
 ```
 
 Run this on iOS and Android separately. Do not claim delivery, exact timing, or background behavior if only scheduling APIs were inspected. Notifications are device-local; they are not remote push.
+
+## Observed results
+
+### 2026-12-12 — iPhone permission and save
+
+- **Environment:** Expo Go, iOS 27.2.1; device model not yet recorded. The app bundle was served from the SDK 58 tunnel.
+- **Permission:** The OS notification prompt appeared and the owner selected **Allow**.
+- **Test item:** Generic `QA reminder iOS`, check-in set for 2026-12-13 at 9:00 AM local time.
+- **Save:** Owner confirmed the item was saved.
+- **Not yet established:** No scheduled-notification list was inspected and delivery has not occurred. Keep the item open and report whether the notification arrives tomorrow; do not count save alone as proof of scheduling or delivery.
+- **Next:** Record OS version; observe delivery; then check edit/reschedule and resolve/cancel behavior. Run the same checks on Android.
