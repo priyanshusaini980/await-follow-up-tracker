@@ -66,7 +66,7 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 
 ### 2026-12-12 — Android permission and save
 
-- **Environment:** Expo Go, Android version and device model not yet recorded. The Android bundle loaded from the SDK 58 tunnel.
+- **Environment:** Expo Go, Android 17; device model not yet recorded. The Android bundle loaded from the SDK 58 tunnel.
 - **Permission:** The owner confirmed notification permission was already allowed; no fresh prompt was shown during this run.
 - **Test item:** Generic `QA reminder Android`, check-in set for 2026-12-13 at 9:00 AM local time.
 - **Save:** Owner confirmed the item was saved.

@@ -153,8 +153,8 @@ For each future work session, append the date, task, model identifier, reasoning
 ### 2026-12-12 — Android reminder permission and save
 
 - **Task:** Start the native reminder check on the owner's Android phone using Expo Go.
-- **Observed:** The Android app bundle loaded from the SDK 58 tunnel. Notification permission was already allowed; no fresh prompt was shown. The owner saved the generic item `QA reminder Android` with a 2026-12-13 check-in.
-- **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Android version and device model remain to be recorded.
+- **Observed:** On Android 17, the app bundle loaded from the SDK 58 tunnel. Notification permission was already allowed; no fresh prompt was shown. The owner saved the generic item `QA reminder Android` with a 2026-12-13 check-in.
+- **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Device model remains to be recorded.
 - **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md).
 - **Next evidence:** Record Android version, observe 9:00 AM delivery tomorrow on both devices, then test reschedule and cancellation.
 
