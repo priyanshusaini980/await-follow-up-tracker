@@ -23,7 +23,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | --- | --- | --- |
 | 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account, including a within-three-month timeframe and estimated 1–2 hour effort cost. It is preliminary, not external validation; conduct and record 3–5 interviews. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
-| 3. Build | Implemented; entry and visual refinement (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. See the 2026-12-12 work log and [`docs/review.md`](review.md). |
+| 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
@@ -213,6 +213,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Tools:** Codex imagegen skill and built-in image generation. Figma MCP tools were available but Figma OAuth was not connected; no Figma file or image was created. The browser sign-in attempt was stopped at the user's request.
 - **Changes:** Generated a 1672 × 941 calendar, message, and checkmark illustration, saved as `await-mobile/assets/await-hero-v2.png`, and switched the homepage hero to that local asset.
 - **Checks:** Image dimensions and local file presence checked; `npm run lint` passed; Safari preview confirmed the new artwork is loaded in the homepage hero.
+
+### 2026-12-12 — Await launcher icon
+
+- **Stage:** Build / Document
+- **Decision:** Use the selected 3D stack of follow-up cards with an emerald status bead as Await's app mark; use an icon-only adaptation for launcher surfaces so the wordmark stays legible in the app itself.
+- **Changes:** Added the icon master at `await-mobile/assets/await-app-icon.png`, configured Expo's iOS and Android launcher artwork, and updated the web favicon.
+- **Tools/models:** Canva image generation and Codex image generation. The connected image tools did not expose exact model identifiers.
+- **Device note:** The new launcher icon appears in a rebuilt native app; Expo Go retains its own icon.
 
 ## Release checklist
 

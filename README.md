@@ -35,6 +35,8 @@ Run the recurrence rule tests and lint with `npm test` and `npm run lint` from `
 
 The hero artwork currently shown in the app was generated with Codex image generation and bundled in `await-mobile/assets/await-hero-v2.png` so the app does not depend on a remote image host. An earlier Canva-generated concept is also preserved in `await-mobile/assets/await-hero.png`; [open that Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
 
+The Await launcher icon uses the selected 3D tracking-card mark. Its 1254 × 1254 master and Expo iOS, Android, and web icon assets are in `await-mobile/assets/`; the icon-only version was adapted with Codex image generation from the Canva concept.
+
 ## Integration boundary
 
 AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account deletion, phone verification, and multilingual UI need further service work. Account authentication is implemented against Supabase Auth but needs a configured project and live verification before it can be called operational. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype. See [account-auth setup](docs/account-auth-setup.md).
