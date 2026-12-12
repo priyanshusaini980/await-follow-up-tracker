@@ -203,6 +203,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Delivery limit:** Supabase's built-in sender only delivers to project team addresses and is limited to 2 emails per hour. It is not suitable for customer signup. The project's app publishable key and URL have not been placed in local or GitHub build environment.
 - **Provider setup:** Resend account signup was completed and the mailbox verified. No sending domain is configured yet; no API key was generated or shared.
 - **Next dependency:** Select and register a sender domain, configure its DNS records in Resend, then enable custom SMTP. Set the Confirm signup template to use `{{ .Token }}`, configure app environment, and verify OTP signup/login end to end.
+- **Status:** Placed on hold at the user's request on 2026-12-12, pending a domain decision. No domain purchase or sender configuration is in progress.
 - **Sources:** [Supabase custom SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp), [Supabase Auth email rate limits](https://supabase.com/docs/guides/auth/rate-limits).
 
 ### 2026-12-11 — Alternate hero artwork

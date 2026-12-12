@@ -15,4 +15,6 @@ The signup profile fields (name, email, phone, state, city, and address) are sub
 
 ## Current status
 
+**On hold as of December 12, 2026, at the user's request.** Awaiting selection/registration of a sender domain; no purchase is authorized or underway.
+
 The Await Supabase project exists, with the email provider enabled and **Confirm email** enabled. The Resend account has been verified, but it has no sending domain yet. Custom SMTP is still off; the email template screen says custom SMTP is required to edit templates. Supabase's built-in sender is limited to project team addresses and two messages per hour, so it cannot deliver the requested customer verification flow. No Supabase project URL/publishable key is configured in this repository or current Pages deployment. The profile, password, OTP, resend-code, and login screens are implemented, but end-to-end email delivery and account creation remain pending a domain selected and verified in Resend, SMTP credentials, the signup OTP template, and app environment configuration.
