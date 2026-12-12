@@ -1,7 +1,7 @@
 # Review — product and engineering review
 
-**Review date:** 2026-12-11  
-**Method:** Desk review of the current app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11.
+**Review date:** 2026-12-12
+**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview on 2026-12-12.
 **Not covered:** External participant review, manual keyboard/screen-reader session, formal accessibility audit, threat model, or native-device review.
 
 ## Findings and decisions
@@ -14,6 +14,7 @@
 | Reminder precision | Reminders are local device notifications, scheduled for 9 AM after permission; they are not remote push. Native delivery has not been exercised on a device. | Keep copy explicit and leave device verification open. |
 | Recurrence edge case | Completing an overdue recurring item previously advanced from its overdue date and could create another overdue item. | Fixed on 2026-12-11: use today as the recurrence base when the prior date has passed; added four focused tests. |
 | Integrations | AI drafts, voice capture, OCR, account sync, and messaging are not connected. | Keep each integration labeled as requiring setup; do not add credentials or imply it works. |
+| First-run account expectation | The product has no authentication or cloud service, but users need a clear first step when opening the app. | Added Create account and Sign in preview entry points that explain the limitation; continue locally without collecting passwords or implying sync. Keep these as demo stubs until a real auth service is implemented. |
 | Challenge evidence | The workshop date is anchored; public repository and hosted web release are live. Plan review, external research, participant testing, native validation, and exact model/effort details remain open. | Keep progress statuses qualified and the submission gate open. |
 | Accessibility labels | Review found several form controls with visible headings but no explicit screen-reader names. Inputs within labeled form fields now inherit that label; search, draft, category chips, tab navigation, follow-up cards, and shared actions have explicit labels/roles. | Keep the manual keyboard and screen-reader spot check open; code labeling is not a full accessibility audit. |
 | Contrast and targets | Palette estimates on the primary text/surface pairs range from 4.95:1 to 16.00:1. Shared actions and quick-date chips are at least 44 px high; navigation items are 53 px high. | Treat these as code-based estimates; verify rendered contrast, zoom, keyboard operation, and screen reader behavior manually. |

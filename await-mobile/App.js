@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Alert, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
+  Alert, Animated, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
   Share, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -13,11 +13,13 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import * as Calendar from 'expo-calendar';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import WelcomeScreen from './src/components/WelcomeScreen';
 
 const STORE_KEY = 'await.records.v1';
 const { nextRecurringDate } = recurrence;
 const CATEGORY_KEY = 'await.categories.v1';
 const PREFERENCES_KEY = 'await.preferences.v1';
+const ONBOARDING_KEY = 'await.onboarding.v1';
 const CATEGORIES = ['Refund', 'Application', 'Repair', 'Complaint', 'Payment', 'Document', 'Reply', 'Other'];
 const ICONS = { Refund: '↩', Application: '▣', Repair: '⌁', Complaint: '!', Payment: '₹', Document: '▤', Reply: '↗', Other: '◌' };
 const dateOnly = (date = new Date()) => {
@@ -38,14 +40,24 @@ const SEED = [
 Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
 
 const palettes = {
-  light: { bg: '#F5F8F7', card: '#FFFFFF', ink: '#172B2A', muted: '#5F716F', line: '#E1EAE7', purple: '#087F68', purpleSoft: '#E4F5EF', green: '#087F68', greenSoft: '#E4F5EF', amber: '#92550A', amberSoft: '#FFF2DE', red: '#A83C49', redSoft: '#FCEBED', navy: '#172B2A', subCard: '#F7FAF9' },
+  light: { bg: '#F6F8F6', card: '#FFFFFF', ink: '#17211F', muted: '#687571', line: '#E3E9E6', purple: '#087F68', purpleSoft: '#E4F2EC', green: '#087F68', greenSoft: '#E4F2EC', amber: '#92550A', amberSoft: '#FFF2DE', red: '#A83C49', redSoft: '#FCEBED', navy: '#17211F', subCard: '#F0F4F1' },
   dark: { bg: '#08111D', card: '#101B2A', ink: '#F2F7F5', muted: '#A7B7B4', line: '#223246', purple: '#49D8A6', purpleSoft: '#12372F', green: '#49D8A6', greenSoft: '#12372F', amber: '#F1B968', amberSoft: '#443522', red: '#FF9096', redSoft: '#44272D', navy: '#F2F4FC', subCard: '#142235' },
 };
 
 function Label({ children, c }) { return <Text style={[styles.label, { color: c.muted }]}>{children}</Text>; }
 function Tag({ children, bg, color }) { return <View style={[styles.tag, { backgroundColor: bg }]}><Text style={{ color, fontSize: 11, fontWeight: '700' }}>{children}</Text></View>; }
 function Action({ label, onPress, c, outline = false, small = false }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.action, small && styles.actionSmall, { backgroundColor: outline ? c.card : c.purple, borderColor: outline ? c.line : c.purple, opacity: pressed ? 0.78 : 1 }]}><Text style={{ color: outline ? c.ink : '#fff', fontSize: small ? 12 : 14, fontWeight: '700' }}>{label}</Text></Pressable>;
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.action, small && styles.actionSmall, { borderRadius: 15, backgroundColor: outline ? c.card : c.purple, borderColor: outline ? c.line : c.purple, opacity: pressed ? 0.78 : 1 }]}><Text style={{ color: outline ? c.ink : '#fff', fontSize: small ? 12 : 14, fontWeight: '700' }}>{label}</Text></Pressable>;
+}
+
+function FadeUp({ children, delay = 0 }) {
+  const [progress] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const animation = Animated.timing(progress, { toValue: 1, duration: 620, delay, useNativeDriver: Platform.OS !== 'web' });
+    animation.start();
+    return () => animation.stop();
+  }, [delay, progress]);
+  return <Animated.View style={{ opacity: progress, transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [13, 0] }) }] }}>{children}</Animated.View>;
 }
 
 export default function App({ initialTab = 'Home' }) {
@@ -56,6 +68,8 @@ function AwaitApp({ initialTab }) {
   const [records, setRecords] = useState([]);
   const [categories, setCategories] = useState(CATEGORIES);
   const [loaded, setLoaded] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [onboardingReady, setOnboardingReady] = useState(false);
   const [tab] = useState(initialTab);
   const router = useRouter();
   const [filter, setFilter] = useState('All');
@@ -80,14 +94,17 @@ function AwaitApp({ initialTab }) {
         const saved = await Storage.getItem(STORE_KEY);
         const savedCategories = await Storage.getItem(CATEGORY_KEY);
         const savedPreferences = await Storage.getItem(PREFERENCES_KEY);
+        const entered = await Storage.getItem(ONBOARDING_KEY);
         setRecords(saved ? JSON.parse(saved) : SEED);
         if (savedCategories) setCategories(JSON.parse(savedCategories));
+        setHasEntered(entered === 'true');
         if (savedPreferences) {
           const preferences = JSON.parse(savedPreferences);
           setDark(Boolean(preferences.dark));
           setReminders(preferences.reminders !== false);
         }
       } catch { setRecords(SEED); }
+      setOnboardingReady(true);
       setLoaded(true);
       try {
         if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('followups', { name: 'Follow-up reminders', importance: 5 });
@@ -98,6 +115,10 @@ function AwaitApp({ initialTab }) {
   useEffect(() => { if (loaded) Storage.setItem(STORE_KEY, JSON.stringify(records)).catch(() => showToast('Could not save locally')); }, [records, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(CATEGORY_KEY, JSON.stringify(categories)).catch(() => {}); }, [categories, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(PREFERENCES_KEY, JSON.stringify({ dark, reminders })).catch(() => {}); }, [dark, reminders, loaded]);
+  async function continueLocally() {
+    await Storage.setItem(ONBOARDING_KEY, 'true').catch(() => {});
+    setHasEntered(true);
+  }
   const openCount = records.filter(r => r.status !== 'done').length;
   const dueCount = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) <= 0).length;
   const doneCount = records.filter(r => r.status === 'done').length;
@@ -186,9 +207,9 @@ function AwaitApp({ initialTab }) {
   async function shareItem(item) { try { await Share.share({ message: `Await follow-up: ${item.title}\n${item.contact ? `Waiting on: ${item.contact}\n` : ''}Next check-in: ${prettyDate(item.dueDate)}\nStatus: ${item.status}` }); } catch { showToast('Could not open sharing'); } }
   function addCategory(name) { const value = name.trim(); if (!value) return; if (categories.some(x => x.toLowerCase() === value.toLowerCase())) { showToast('That category already exists'); return; } setCategories(prev => [...prev, value]); showToast('Category added'); }
 
-  const cardStyle = [styles.card, { backgroundColor: c.card, borderColor: c.line }];
+  const cardStyle = [styles.card, { backgroundColor: c.card, borderColor: c.line, borderRadius: 21 }];
   const mutedStyle = [styles.muted, { color: c.muted }];
-  const fieldStyle = [styles.input, { backgroundColor: c.subCard, color: c.ink, borderColor: c.line }];
+  const fieldStyle = [styles.input, { backgroundColor: c.subCard, color: c.ink, borderColor: c.line, borderRadius: 14 }];
 
   function dueText(item) {
     if (item.status === 'done') return { text: 'Resolved', bg: c.greenSoft, color: c.green };
@@ -215,13 +236,13 @@ function AwaitApp({ initialTab }) {
   function HomeScreen() {
     const soon = records.filter(r => r.status !== 'done').sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 4);
     return <>
-      <View style={styles.greeting}><View style={{ flex: 1 }}><Text style={[styles.overline, { color: c.purple }]}>YOUR WAITING LIST</Text><Text style={[styles.heroTitle, { color: c.ink }]}>Follow up without{ '\n' }the mental load.</Text><Text style={[styles.mutedStyle, { color: c.muted }]}>One calm place for every person, payment, and answer you’re waiting on.</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Add a follow-up" onPress={startNew} style={[styles.addCircle, { backgroundColor: c.purple }]}><Text style={{ color: 'white', fontSize: 27, lineHeight: 30 }}>＋</Text></Pressable></View>
-      <View style={[styles.heroCard, { backgroundColor: '#0B1725' }]}><View style={{ flex: 1 }}><Text style={styles.heroCardOver}>NEXT FOLLOW-UP</Text><Text numberOfLines={2} style={styles.heroCardTitle}>{soon[0]?.title || 'Nothing urgent today'}</Text><Text style={styles.heroCardSub}>{soon[0] ? `${soon[0].contact || soon[0].category} · ${dueText(soon[0]).text}` : 'Add a follow-up whenever you’re waiting on someone.'}</Text></View><Image source={require('./assets/await-hero-v2.png')} resizeMode="contain" style={styles.heroArtwork} accessibilityLabel="Calendar and message linked by a green check mark" /></View>
-      <View style={styles.statRow}>{[[openCount, 'Open loops', '◌', c.purpleSoft, c.purple], [dueCount, 'Need a nudge', '◷', c.amberSoft, c.amber], [doneCount, 'Closed out', '✓', c.greenSoft, c.green]].map(([n, label, icon, bg, color]) => <View key={label} style={[cardStyle, styles.statCard]}><View style={[styles.statIcon, { backgroundColor: bg }]}><Text style={{ color, fontWeight: '800' }}>{icon}</Text></View><Text style={[styles.statNumber, { color: c.ink }]}>{n}</Text><Text style={[styles.statLabel, { color: c.muted }]}>{label}</Text></View>)}</View>
-      <View style={styles.sectionHead}><View><Text style={[styles.sectionTitle, { color: c.ink }]}>Your follow-ups</Text><Text style={[styles.mutedStyle, { color: c.muted }]}>A next step for every open loop</Text></View><Pressable onPress={() => navigateTo('Calendar')}><Text style={{ color: c.purple, fontWeight: '700' }}>Agenda ›</Text></Pressable></View>
+      <FadeUp><View style={styles.greeting}><View style={{ flex: 1 }}><Text style={[styles.overline, { color: c.purple }]}>YOUR WAITING LIST</Text><Text style={[styles.heroTitle, { fontSize: Platform.OS === 'web' ? 46 : 37, lineHeight: Platform.OS === 'web' ? 50 : 41, fontWeight: '700', letterSpacing: -1.9, color: c.ink }]}>Keep the next step{ '\n' }close at hand.</Text><Text style={[styles.mutedStyle, { fontSize: 14, lineHeight: 21, color: c.muted }]}>Refunds, replies and repairs—gathered in one thoughtful place.</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Add a follow-up" onPress={startNew} style={[styles.addCircle, { width: 54, height: 54, borderRadius: 19, backgroundColor: c.purple }]}><Text style={{ color: 'white', fontSize: 27, lineHeight: 30 }}>＋</Text></Pressable></View></FadeUp>
+      <FadeUp delay={90}><View style={[styles.heroCard, { backgroundColor: '#142521', borderColor: '#25443B', borderRadius: 25, minHeight: 154 }]}><View style={{ flex: 1 }}><Text style={styles.heroCardOver}>NEXT FOLLOW-UP</Text><Text numberOfLines={2} style={styles.heroCardTitle}>{soon[0]?.title || 'Nothing urgent today'}</Text><Text style={styles.heroCardSub}>{soon[0] ? `${soon[0].contact || soon[0].category} · ${dueText(soon[0]).text}` : 'Add a follow-up whenever you’re waiting on someone.'}</Text></View><Image source={require('./assets/await-hero-v2.png')} resizeMode="contain" style={[styles.heroArtwork, { width: 158, height: 108 }]} accessibilityLabel="Calendar and message linked by a green check mark" /></View></FadeUp>
+      <FadeUp delay={170}><View style={styles.statRow}>{[[openCount, 'Open loops', '◌', c.purpleSoft, c.purple], [dueCount, 'Need a nudge', '◷', c.amberSoft, c.amber], [doneCount, 'Closed out', '✓', c.greenSoft, c.green]].map(([n, label, icon, bg, color]) => <View key={label} style={[cardStyle, styles.statCard]}><View style={[styles.statIcon, { backgroundColor: bg }]}><Text style={{ color, fontWeight: '800' }}>{icon}</Text></View><Text style={[styles.statNumber, { color: c.ink }]}>{n}</Text><Text style={[styles.statLabel, { color: c.muted }]}>{label}</Text></View>)}</View></FadeUp>
+      <FadeUp delay={240}><View style={styles.sectionHead}><View><Text style={[styles.sectionTitle, { color: c.ink }]}>Your follow-ups</Text><Text style={[styles.mutedStyle, { color: c.muted }]}>A next step for every open loop</Text></View><Pressable accessibilityRole="button" onPress={() => navigateTo('Calendar')}><Text style={{ color: c.purple, fontWeight: '700' }}>Agenda ›</Text></Pressable></View></FadeUp>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>{['All', 'Due soon', 'Waiting', 'Completed', ...categories].map(x => <Pressable key={x} accessibilityRole="button" accessibilityState={{ selected: filter === x }} accessibilityLabel={`Filter: ${x}`} onPress={() => setFilter(x)} style={[styles.chip, { borderColor: filter === x ? c.purple : c.line, backgroundColor: filter === x ? c.purpleSoft : c.card }]}><Text style={{ color: filter === x ? c.purple : c.muted, fontWeight: '700', fontSize: 12 }}>{x}</Text></Pressable>)}</ScrollView>
       <TextInput accessibilityLabel="Search follow-ups" value={query} onChangeText={setQuery} placeholder="Search anything you’re waiting on" placeholderTextColor={c.muted} style={[fieldStyle, styles.searchInput]} />
-      <View style={{ gap: 10, marginTop: 12 }}>{visibleRecords.map(item => <View key={item.id}>{recordCard(item)}</View>)}{visibleRecords.length === 0 && <View style={[cardStyle, styles.empty]}><Text style={{ fontSize: 24 }}>◌</Text><Text style={[styles.recordTitle, { color: c.ink }]}>Nothing here yet</Text><Text style={[styles.mutedStyle, { color: c.muted, textAlign: 'center' }]}>Add a follow-up to keep it from slipping your mind.</Text><Action label="Add a follow-up" onPress={startNew} c={c} small /></View>}</View>
+      <View style={{ gap: 10, marginTop: 12 }}>{visibleRecords.map((item, index) => <FadeUp key={item.id} delay={280 + Math.min(index, 5) * 45}>{recordCard(item)}</FadeUp>)}{visibleRecords.length === 0 && <View style={[cardStyle, styles.empty]}><Text style={{ fontSize: 24 }}>◌</Text><Text style={[styles.recordTitle, { color: c.ink }]}>Nothing here yet</Text><Text style={[styles.mutedStyle, { color: c.muted, textAlign: 'center' }]}>Add a follow-up to keep it from slipping your mind.</Text><Action label="Add a follow-up" onPress={startNew} c={c} small /></View>}</View>
       <Pressable style={[styles.voiceCard, { backgroundColor: c.greenSoft }]} onPress={() => Alert.alert('Voice capture', 'Voice-based capture is ready for a speech-to-text service connection. You can add a follow-up manually for now.')}><View style={[styles.voiceIcon, { backgroundColor: c.green }]}><Text style={{ color: '#fff', fontSize: 17 }}>◖</Text></View><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Capture it before you forget</Text><Text style={{ color: c.muted, fontSize: 12, marginTop: 2 }}>Voice capture · coming with speech service</Text></View><Text style={{ color: c.green, fontSize: 18 }}>›</Text></Pressable>
     </>;
   }
@@ -275,8 +296,11 @@ function AwaitApp({ initialTab }) {
     </>;
   }
 
+  if (!loaded || !onboardingReady) return <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style="dark" /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text style={{ color: c.muted, fontSize: 13 }}>Preparing your space…</Text></View></SafeAreaView>;
+  if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onContinue={continueLocally} /></>;
+
   return <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style={dark ? 'light' : 'dark'} />
-    <View style={[styles.topbar, { borderBottomColor: c.line }]}><View style={styles.brand}><View style={[styles.brandIcon, { backgroundColor: c.purple }]}><Text style={{ color: 'white', fontWeight: '900', fontSize: 18 }}>A</Text></View><View><Text style={[styles.brandName, { color: c.ink }]}>await</Text><Text style={[styles.brandSub, { color: c.muted }]}>NEVER LOSE TRACK OF WHAT’S PENDING</Text></View></View><Pressable onPress={() => navigateTo('More')} style={[styles.profile, { backgroundColor: c.purpleSoft }]}><Text style={{ color: c.purple, fontWeight: '800' }}>ME</Text></Pressable></View>
+    <View style={[styles.topbar, { borderBottomColor: c.line }]}><View style={styles.brand}><View style={[styles.brandIcon, { backgroundColor: c.purple }]}><Text style={{ color: 'white', fontWeight: '900', fontSize: 18 }}>a</Text></View><View><Text style={[styles.brandName, { color: c.ink }]}>await</Text><Text style={[styles.brandSub, { color: c.muted }]}>YOUR SPACE, ON THIS DEVICE</Text></View></View><Pressable accessibilityRole="button" accessibilityLabel="Open settings and privacy" onPress={() => navigateTo('More')} style={[styles.profile, { width: 'auto', height: 38, paddingHorizontal: 14, borderRadius: 20, backgroundColor: c.subCard, borderWidth: 1, borderColor: c.line }]}><Text style={{ color: c.muted, fontWeight: '700', fontSize: 9, letterSpacing: 0.8 }}>LOCAL · PRIVATE</Text></Pressable></View>
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{!loaded ? <Text style={mutedStyle}>Loading your waiting list…</Text> : tab === 'Home' ? HomeScreen() : tab === 'Calendar' ? AgendaScreen() : tab === 'Activity' ? ActivityScreen() : tab === 'Insights' ? InsightsScreen() : SettingsScreen()}</ScrollView>
     <View style={[styles.bottomNav, { backgroundColor: c.card, borderTopColor: c.line }]}>{[['Home', '⌂'], ['Calendar', '▦'], ['Activity', '↻'], ['Insights', '⌁'], ['More', '•••']].map(([name, icon]) => <Pressable key={name} accessibilityRole="button" accessibilityLabel={`${name} tab`} accessibilityState={{ selected: tab === name }} onPress={() => navigateTo(name)} style={styles.navItem}><Text style={{ color: tab === name ? c.purple : c.muted, fontSize: 20, fontWeight: '800' }}>{icon}</Text><Text style={{ color: tab === name ? c.purple : c.muted, fontSize: 10, fontWeight: tab === name ? '800' : '600' }}>{name}</Text>{tab === name && <View style={[styles.navDot, { backgroundColor: c.purple }]} />}</Pressable>)}</View>
     {!!toast && <View style={[styles.toast, { backgroundColor: c.navy }]}><Text style={{ color: c.bg, fontWeight: '700' }}>{toast}</Text></View>}

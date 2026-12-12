@@ -23,7 +23,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | --- | --- | --- |
 | 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account, including a within-three-month timeframe and estimated 1–2 hour effort cost. It is preliminary, not external validation; conduct and record 3–5 interviews. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
-| 3. Build | Implemented (2026-12-11) | Await core flow is runnable; overdue recurring dates now advance from today. See this date's work log and [`docs/review.md`](review.md). |
+| 3. Build | Implemented; entry and visual refinement (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. See the 2026-12-12 work log and [`docs/review.md`](review.md). |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
 | 5. Review | Desk and code-based accessibility review (2026-12-11) | [`docs/review.md`](review.md): product fit, local data, reminder limits, integration copy, screen-reader names, code-based contrast estimates, and release gates reviewed. External feedback and manual keyboard/screen-reader checks remain open; this is not a full accessibility or security audit. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
@@ -157,6 +157,16 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Evidence boundary:** The app's save action was confirmed, but the notification schedule is not visible in the UI and delivery has not yet been observed. Do not mark delivery successful until the owner reports receiving it. Device model remains to be recorded.
 - **Artifact:** [`docs/native-device-checklist.md`](native-device-checklist.md).
 - **Next evidence:** Record Android version, observe 9:00 AM delivery tomorrow on both devices, then test reschedule and cancellation.
+
+### 2026-12-12 — Welcome flow and visual refinement
+
+- **Stage:** Build (Stage 3), informed by Review (Stage 5).
+- **Task:** Make the app's first screen and inner dashboard feel calmer and more polished while retaining honest local-first behavior.
+- **Changes:** Added a first-launch welcome with Create account and Sign in preview actions, a transparent explanation that auth/sync are not connected, and a Continue on this device path that preserves local records. Refined typography, spacing, palette, rounded cards, bundled hero art, and short fade/slide entrances; added a width-based breakpoint so the welcome stacks at phone widths and becomes editorial two-column on wide screens.
+- **Decision:** Do not request passwords or suggest real account security until authentication and cloud services exist. No additional tracking or external image host was added.
+- **Preview:** Checked at a 604 px browser width; verified account explanation and continuation path, then inspected the local dashboard. `npm run lint` passes. No test suite was run for this visual change.
+- **Tools/model:** Codex editing and local Expo web preview; GPT-6 runtime, exact model variant and reasoning-effort setting not surfaced.
+- **Next evidence:** Confirm hosted deployment after push, inspect native screen on both devices, and gather real participant reactions to the new entry flow.
 
 ### 2026-12-10 — Visual refinement and challenge coverage
 
