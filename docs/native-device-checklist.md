@@ -67,7 +67,7 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 ### 2026-12-12 — Android permission and save
 
 - **Environment:** Expo Go, Android version and device model not yet recorded. The Android bundle loaded from the SDK 58 tunnel.
-- **Permission:** The owner confirmed notifications were allowed. Whether the OS displayed a new prompt or already had permission is not yet distinguished.
+- **Permission:** The owner confirmed notification permission was already allowed; no fresh prompt was shown during this run.
 - **Test item:** Generic `QA reminder Android`, check-in set for 2026-12-13 at 9:00 AM local time.
 - **Save:** Owner confirmed the item was saved.
 - **Not yet established:** No scheduled-notification list was inspected and delivery has not occurred. Keep the item open and report whether the notification arrives tomorrow; do not count save alone as proof of scheduling or delivery.
