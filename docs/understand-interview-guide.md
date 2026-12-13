@@ -1,7 +1,7 @@
 # Understand — interview guide
 
 **Prepared:** 2026-12-11  
-**Research status:** Two external short-form chat interviews (R01 and R02) are summarized in `understand-synthesis.md`; neither used the full interview protocol. R02 confirmed adult eligibility and consented to anonymous public paraphrase; R01's adult eligibility is unconfirmed. Additional interviews remain pending.
+**Research status:** Two external short-form chat interviews (R01 and R02) are summarized in `understand-synthesis.md`; neither used the full interview protocol. Both participants are confirmed adults; R02 consented to anonymous public paraphrase. Additional interviews remain pending.
 
 ## Goal
 

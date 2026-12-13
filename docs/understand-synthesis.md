@@ -1,7 +1,7 @@
 # Understand — preliminary synthesis
 
 **Updated:** 2026-12-13
-**Status:** One project-owner account and two external short-form interviews logged; R02 is confirmed 18+ and consented to anonymous paraphrase. R01's adult eligibility remains unknown, so count one eligible external interview toward the 3–5 adult target; more research is pending.
+**Status:** One project-owner account and two external short-form interviews logged; both R01 and R02 are confirmed 18+. R02 consented to anonymous paraphrase. Count two eligible external interviews toward the 3–5 adult target; more research is pending.
 
 ## Anonymous account P01
 
@@ -16,7 +16,7 @@
 
 ## Anonymous external account R01
 
-- **Method/date:** Five-prompt short-form interview in this chat on 2026-12-13. The participant said the event occurred about one month earlier, within the guide's three-month window. The full eight-question, 15-minute interview was not used. Adult eligibility was not asked; confirm before counting this toward the target.
+- **Method/date:** Five-prompt short-form interview in this chat on 2026-12-13. The participant said the event occurred about one month earlier, within the guide's three-month window. The full eight-question, 15-minute interview was not used. The project owner later confirmed that R01 is 18 or older; no exact age is recorded.
 - **Situation:** Waiting for a home washing-machine repair after reporting a fault.
 - **Expectation and outcome:** The service provider promised a visit within 48 hours. The technician arrived after five days and completed the repair that day.
 - **Current reminder/workaround:** The participant relied on the service confirmation message, contacted support manually three times, and updated a phone reminder when support supplied new expected dates. There was no automatic status tracking.
@@ -44,4 +44,4 @@ Across these three accounts, late or changing promises led to manual follow-up a
 
 ## Next evidence
 
-R02 is one confirmed eligible adult interview. Confirm whether R01 is 18+; if yes, recruit 1–3 more adults to reach 3–5 total, and if not, recruit 2–4 more. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+R01 and R02 are two confirmed eligible adult interviews; recruit 1–3 more adults to reach 3–5 total. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.

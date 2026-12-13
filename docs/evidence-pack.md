@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed:** two external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); R02 is one confirmed eligible adult, while R01's eligibility is unknown. Confirm R01's eligibility, then interview 1–3 more adults if eligible or 2–4 more if not. The current app examples are sample records, not research findings.
+**Research still needed:** two external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); both are confirmed eligible adults. Interview 1–3 more adults to reach the 3–5 target. The current app examples are sample records, not research findings.
 
 ## Lifecycle evidence
 
@@ -21,7 +21,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | Owner account plus two external short-form interviews; more research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01 and R02. R02 is confirmed 18+ and consented to anonymous paraphrase; R01's eligibility is unknown. Neither used the full guide. Confirm R01 eligibility, then gather 1–3 more eligible interviews (or 2–4 if R01 is not eligible). |
+| 1. Understand | Owner account plus two external short-form interviews; more research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01 and R02. Both are confirmed 18+; R02 consented to anonymous paraphrase. Neither used the full guide. Gather 1–3 more eligible interviews. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
@@ -257,12 +257,20 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Privacy boundary:** Coded R02; no organization, name, amount, account details, contact details, or private messages are included.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
 
+### 2026-12-13 — R01 adult eligibility confirmed
+
+- **Stage:** Understand
+- **Evidence:** The project owner confirmed that R01 is 18 or older. No exact age is recorded.
+- **Decision:** Count R01 and R02 as two eligible adult interviews; recruit 1–3 more to reach the guide's 3–5 target.
+- **Privacy boundary:** Eligibility only; no identifying details or exact age recorded.
+- **Tools/models:** Owner-provided confirmation in Codex; exact model variant and reasoning setting were not exposed.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
-- [ ] Add more Understand interviews and participant usability evidence; one confirmed eligible external interview (R02) and one interview with unknown adult eligibility (R01) are logged. Confirm R01 eligibility, then gather 1–3 more eligible interviews if R01 qualifies, otherwise 2–4.
+- [ ] Add more Understand interviews and participant usability evidence; two confirmed eligible external interviews (R01 and R02) are logged. Gather 1–3 more eligible interviews to reach the 3–5 target.
 - [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
