@@ -1,7 +1,7 @@
 # Review — product and engineering review
 
-**Review date:** 2026-12-12
-**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview on 2026-12-12; deployed-web keyboard navigation spot check on 2026-12-12.
+**Review date:** 2026-12-13
+**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview plus deployed-web keyboard navigation spot check on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13.
 **Not covered:** External participant review, screen-reader session, formal accessibility audit, threat model, or standalone native-build review.
 
 ## Findings and decisions
@@ -11,7 +11,7 @@
 | Problem fit | One anonymous short-form project-owner account describes a delayed online-shopping refund; external interview findings do not yet exist. | Keep the hypothesis unvalidated; compare with external contexts using the interview guide before adding integrations. |
 | Local-first behavior | Native records use Expo SQLite key/value storage; web records use browser local storage. | Keep offline behavior. Tell users not to store highly sensitive data because this prototype does not encrypt records. |
 | Sample data | Four generic examples appear when storage is empty and can be restored through Reset sample data. | Keep examples clearly illustrative; never cite them as research evidence. |
-| Reminder precision | Reminders are local device notifications, scheduled for 9 AM after permission; they are not remote push. Native delivery has not been exercised on a device. | Keep copy explicit and leave device verification open. |
+| Reminder precision | Reminders are local device notifications scheduled for 9 AM after permission; they are not remote push. The owner reports the 9:00 AM alerts arrived on both Expo Go devices on 2026-12-13. | Keep copy explicit; verify reschedule, cancellation, recurrence, restart/reboot behavior, and standalone native builds. |
 | Recurrence edge case | Completing an overdue recurring item previously advanced from its overdue date and could create another overdue item. | Fixed on 2026-12-11: use today as the recurrence base when the prior date has passed; added four focused tests. |
 | Integrations | AI drafts, voice capture, OCR, account sync, and messaging are not connected. | Keep each integration labeled as requiring setup; do not add credentials or imply it works. |
 | First-run account expectation | The product has no authentication or cloud service, but users need a clear first step when opening the app. | Added Create account and Sign in preview entry points that explain the limitation; continue locally without collecting passwords or implying sync. Keep these as demo stubs until a real auth service is implemented. |

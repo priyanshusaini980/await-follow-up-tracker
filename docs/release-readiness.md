@@ -9,8 +9,8 @@
 - [x] Obtain user approval and make `priyanshusaini980/await-follow-up-tracker` public.
 - [x] Push the source, root `AGENTS.md`, app instructions, and evidence pack to the public repository.
 - [x] Scan tracked project files for common secret/private-key patterns; no matches found. There are no participant notes in the repository. Public commit author email uses GitHub's no-reply address.
-- [ ] Build and run the native app on devices/development builds; record outcomes. The owner reports opening the Expo Go session on iPhone (iOS 27.2.1) and Android 17, allowing notifications and saving generic test items due 2026-12-13 at 9:00 AM. This does not verify a standalone native build, icon appearance, or notification delivery. This workstation lacks full Xcode/Android SDK tools; local EAS CLI authentication is not confirmed.
-- [ ] Complete native local-reminder and permission checks using [`native-device-checklist.md`](native-device-checklist.md).
+- [ ] Build and run the native app on devices/development builds; record outcomes. The owner reports opening the Expo Go session on iPhone (iOS 27.2.1) and Android 17, allowing notifications, saving generic test items, and receiving both 9:00 AM alerts on 2026-12-13. This does not verify a standalone native build or launcher icon appearance. This workstation lacks full Xcode/Android SDK tools; local EAS CLI authentication is not confirmed.
+- [ ] Complete remaining native reminder lifecycle checks (reschedule, cancel, recurrence, reliability) using [`native-device-checklist.md`](native-device-checklist.md); basic scheduled delivery is owner-confirmed on both phones.
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete real Understand interviews and participant Test sessions; update findings and decisions.

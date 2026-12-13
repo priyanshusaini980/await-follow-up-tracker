@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12  
-**Status:** iPhone and Android permission and save steps completed in Expo Go; scheduled delivery remains pending on both.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. Reschedule, cancellation, recurrence, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -61,8 +61,8 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Permission:** The OS notification prompt appeared and the owner selected **Allow**.
 - **Test item:** Generic `QA reminder iOS`, check-in set for 2026-12-13 at 9:00 AM local time.
 - **Save:** Owner confirmed the item was saved.
-- **Not yet established:** No scheduled-notification list was inspected and delivery has not occurred. Keep the item open and report whether the notification arrives tomorrow; do not count save alone as proof of scheduling or delivery.
-- **Next:** Record OS version; observe delivery; then check edit/reschedule and resolve/cancel behavior. Run the same checks on Android.
+- **Delivery:** On 2026-12-13, the owner reported an active alert at 9:00 AM as scheduled. No scheduled-notification list or screenshot was inspected.
+- **Next:** Check edit/reschedule and resolve/cancel behavior; test recurrence and record results.
 
 ### 2026-12-12 — Android permission and save
 
@@ -70,5 +70,12 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Permission:** The owner confirmed notification permission was already allowed; no fresh prompt was shown during this run.
 - **Test item:** Generic `QA reminder Android`, check-in set for 2026-12-13 at 9:00 AM local time.
 - **Save:** Owner confirmed the item was saved.
-- **Not yet established:** No scheduled-notification list was inspected and delivery has not occurred. Keep the item open and report whether the notification arrives tomorrow; do not count save alone as proof of scheduling or delivery.
-- **Next:** Record Android version and whether the permission prompt appeared; observe delivery; then check edit/reschedule and resolve/cancel behavior.
+- **Delivery:** On 2026-12-13, the owner reported an active alert at 9:00 AM as scheduled. No scheduled-notification list or screenshot was inspected.
+- **Next:** Check edit/reschedule and resolve/cancel behavior; test recurrence and record results.
+
+### 2026-12-13 — Reminder delivery on both phones
+
+- **iPhone:** The owner reports that `QA reminder iOS` displayed an active alert at 9:00 AM as scheduled. OS version recorded earlier: iOS 27.2.1.
+- **Android:** The owner reports that `QA reminder Android` displayed an active alert at 9:00 AM as scheduled. OS version recorded earlier: Android 17.
+- **Environment:** Expo Go; notifications were allowed on both. No screenshot or notification-center inspection was provided.
+- **Status:** Basic scheduled delivery passed by owner report. Reschedule, cancellation on resolve, recurrence, and reliability across app restart/reboot remain untested.

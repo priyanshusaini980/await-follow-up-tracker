@@ -4,8 +4,8 @@
 
 **Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-12
-**Evidence status:** Public repository and live web release recorded; real research, participant testing, and native-device evidence remain incomplete
+**Latest evidence update:** 2026-12-13
+**Evidence status:** Public repository and live web release recorded; partial native reminder-delivery evidence is logged; real research, participant testing, and remaining native-device checks are incomplete
 
 ## Problem understanding
 
@@ -28,7 +28,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 5. Review | Desk review plus deployed-web keyboard spot check (2026-12-12) | [`docs/review.md`](review.md): keyboard reached first-run actions and the core create form; the unnamed close control was fixed and verified in the deployed build. External feedback, screen-reader testing, focus containment, and formal accessibility/security audits remain open. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-12) | [`docs/release-readiness.md`](release-readiness.md): icon update deployed in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. |
-| 8. Automate | Implemented; device check in progress | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): owner-reported Expo Go sessions on iPhone (iOS 27.2.1) and Android 17; notifications were allowed and generic items due 2026-12-13 at 9:00 AM were saved. Delivery, reschedule, cancellation, and recurrence behavior remain unverified. |
+| 8. Automate | Basic local delivery confirmed by owner report (2026-12-13); lifecycle checks remain open | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports that both Expo Go test reminders alerted at 9:00 AM on iPhone (iOS 27.2.1) and Android 17. Reschedule, cancellation, recurrence, and reliability behavior remain unverified. |
 
 ## Codex and model record
 
@@ -230,6 +230,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Finding and fix:** The close × received focus but was exposed as a generic unnamed container. Added `accessibilityRole="button"` and `accessibilityLabel="Close dialog"` to the shared modal header; the updated deployed AX tree now reports `button Close dialog`.
 - **Checks:** Four recurrence tests passed; lint passed; GitHub Actions workflow [48994089691](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48994089691) completed successfully.
 - **Boundary:** This is a keyboard smoke check, not screen-reader testing, focus-trap verification, or a formal accessibility audit.
+
+### 2026-12-13 — Local reminder delivery
+
+- **Stage:** Test / Automate
+- **Evidence:** The owner reports active 9:00 AM alerts on both phones for the synthetic `QA reminder iOS` and `QA reminder Android` items created in Expo Go.
+- **Device details:** iOS 27.2.1 and Android 17; notifications were allowed on both.
+- **Tools/models:** Expo Go and device-local notifications; observation supplied by the owner. Exact model identifiers are not applicable to the device event.
+- **Boundary:** Delivery is confirmed by owner report. No screenshot, notification-center inspection, reschedule, resolve/cancel, recurrence, or reboot test was supplied.
 
 ## Release checklist
 
