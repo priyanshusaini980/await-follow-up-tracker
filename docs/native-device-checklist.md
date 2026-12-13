@@ -1,13 +1,13 @@
 # Native device validation — Await
 
-**Prepared:** 2026-12-12  
+**Prepared:** 2026-12-12; updated 2026-12-13
 **Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. Reschedule, cancellation, recurrence, and broader native checks remain open.
 
 ## Run prerequisite
 
-The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent; and EAS CLI currently reports `Not logged in`.
+The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent. EAS is signed in as `@1saini1`, but no EAS builds exist. Cloud simulator availability reports unavailable on the current account plan. These are test-environment limits, not confirmed app defects.
 
-The project owner has now signed into EAS, and the project `@1saini1/await-mobile` is linked. A development server is running from `await-mobile/` on an Expo tunnel. The project uses Expo SDK 58; the current [Expo Notifications guide](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/) says local notifications remain available in Expo Go. Use the running Expo Go session for the reminder checks below. Calendar integration is not available in Expo Go; that feature requires a development build. If Expo Go reports an SDK mismatch, use the current SDK-compatible device build path in the official [Expo development build guide](https://docs.expo.dev/develop/development-builds/introduction/) and [EAS Build guide](https://docs.expo.dev/build/introduction/). Do not record a device as tested until the installed app and OS versions are written below.
+The project owner signed into EAS, and the project `@1saini1/await-mobile` is linked. Expo Go reminder delivery has already been reported by the owner on both phones. Use the checklist below to complete lifecycle checks in Expo Go. Calendar integration is not available in Expo Go; that feature needs a development build. The app now identifies web reminders as mobile-only. Do not record a device as tested until the installed app and OS versions are written below.
 
 To start a fresh Expo Go session later, run from `await-mobile/`:
 
@@ -30,9 +30,11 @@ Record platform, OS version, app build identifier, and date, then perform these 
 2. Turn reminders on. Record the OS permission prompt and the selected allow/deny result.
 3. Add a synthetic follow-up with a future check-in date. Confirm the item saves and inspect OS scheduled notifications if the platform exposes them.
 4. Change the follow-up date. Confirm the old reminder is replaced by one reminder at 9:00 AM on the new date; check the app’s scheduled-notification list or OS notification settings where available.
-5. Resolve the item. Confirm its pending reminder is canceled.
-6. Repeat with a recurring item. Resolve it and confirm the next occurrence is created and scheduled according to the recurrence interval.
-7. If permission was denied, record the app behavior, enable permission in OS settings, and retry only if appropriate.
+5. Turn reminders off. Confirm the pending reminder is removed, then turn reminders on and confirm future open items are scheduled again.
+6. Resolve the item. Confirm its pending reminder is canceled.
+7. Repeat with a recurring item. Resolve it and confirm the next occurrence is created and scheduled according to the recurrence interval.
+8. If permission was denied, record the app message, enable permission in OS settings, and retry only if appropriate.
+9. Force-close and reopen the app; confirm an already scheduled notification remains present. Reboot behavior is a separate optional check.
 
 ## Results template
 
@@ -79,3 +81,8 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Android:** The owner reports that `QA reminder Android` displayed an active alert at 9:00 AM as scheduled. OS version recorded earlier: Android 17.
 - **Environment:** Expo Go; notifications were allowed on both. No screenshot or notification-center inspection was provided.
 - **Status:** Basic scheduled delivery passed by owner report. Reschedule, cancellation on resolve, recurrence, and reliability across app restart/reboot remain untested.
+
+### 2026-12-13 — Additional native scenarios still open
+
+- No confirmed failures are recorded for rescheduling, disabling, resolution cancellation, recurrence, or restart persistence; those scenarios have not been observed yet.
+- The owner can complete the numbered checks above in Expo Go. Standalone iOS/Android build installation and calendar access require a development build; no such build has been created or installed.

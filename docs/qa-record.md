@@ -3,7 +3,7 @@
 **Date:** 2026-12-11  
 **Scope:** Isolated web smoke test and focused recurrence unit tests.  
 **Environment:** Expo web preview at `http://127.0.0.1:8082/` on an isolated `127.0.0.1` origin, plus the exported static build served from `await-mobile/dist/` at `http://127.0.0.1:8099/`. The isolated origins have separate browser storage from the user's `localhost` app tab.  
-**Evidence boundary:** No participant usability study, agent-run standalone iOS/Android build, screen-reader review, formal accessibility audit, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`.
+**Evidence boundary:** No participant usability study, standalone iOS/Android build, screen-reader session, formal accessibility audit, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`. Open checks are unverified coverage, not confirmed bugs.
 
 ## Browser smoke checks
 
@@ -38,15 +38,18 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - `npm audit` reports 3 moderate findings through Expo's build tooling dependency tree (`@expo/fingerprint` / `minimatch`). Expo's [SDK 58 advisory investigation](https://github.com/expo/expo/issues/52735) says the affected tooling is not included in the production app bundle and does not constitute an app runtime vulnerability. No broad override was added because it risks breaking Expo or lint tooling; recheck after upstream SDK package updates.
 - Static control audit found missing button roles/names on voice information, agenda opening, calendar/admin/privacy information, sample reset, and attachment removal controls. Added explicit button roles and accessible labels; the attachment removal target is now at least 44 × 44 px. Source scan now finds no `Pressable` without a button role in `App.js`, `WelcomeScreen.js`, or `AuthFlow.js`.
 
-## Remaining engineering verification
+## Engineering verification — 2026-12-13
 
 - Core web flow has an isolated browser smoke record and a deployed keyboard spot check. Automated unit coverage remains narrow (four recurrence cases); participant Test sessions are still pending.
-- Standalone iOS/Android builds, platform-specific notification lifecycle behavior, screen-reader testing, and representative very-small/large viewport checks remain open. Expo Go reminder delivery is owner-reported, not a standalone build result. The earlier single web keyboard spot check is not a substitute for these checks.
+- Responsive browser layout was checked at 320×740, 768×900, and 1440×900: document width matched viewport width at all three sizes and the screens remained readable. This is a spot check, not full device/browser coverage.
+- A browser accessibility-tree spot check confirmed named controls and modal fields. This is not a VoiceOver, TalkBack, or formal accessibility review.
+- Standalone iOS/Android builds and reminder rescheduling, disabling, cancellation on resolve, recurrence, and restart persistence remain unverified. Expo Go delivery at 9 AM is owner-reported, not a standalone build result. These open checks have not produced a known failure.
+- The web preferences screen now labels reminders “Mobile only” and states that 9:00 AM device alerts are supported in the iOS and Android app. Web code skips notification scheduling APIs, avoiding unsupported browser calls.
 
 ## Remaining test work
 
-- Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Screen-reader review, focus containment, and small/large viewport keyboard checks remain open.
+- Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Screen-reader review and focus containment remain open.
 - Run the same core tasks with 3–5 participants and log anonymous observations in the Understand/Test records.
 - Verify standalone iOS and Android builds, local notification rescheduling/cancellation, native document/photo selection, and calendar editing on devices or development builds. The owner reports that synthetic reminders delivered at 9:00 AM on both phones in Expo Go on 2026-12-13; iOS 27.2.1 and Android 17 are recorded. Android permission was already allowed before the test.
-- This workstation currently selects the Xcode Command Line Tools, not full Xcode (`xcodebuild` requires Xcode and `simctl` is unavailable); Android `adb` and emulator tools are not installed. Expo Go can be used for the local-notification checks with the running SDK 58 tunnel; calendar testing still needs a development build. See [`native-device-checklist.md`](native-device-checklist.md).
-- Repeat layout checks at representative small and large viewports.
+- This workstation selects Xcode Command Line Tools, not full Xcode; `simctl`, Android `adb`, and emulator tools are unavailable. EAS is authenticated, but no builds exist and cloud simulator availability is false on the current plan. Calendar testing needs a development build. See [`native-device-checklist.md`](native-device-checklist.md).
+- No current screen-reader results exist. Run VoiceOver and TalkBack checks on physical devices, then record actual outcomes rather than treating this gap as a defect.

@@ -1,8 +1,8 @@
 # Review — product and engineering review
 
 **Review date:** 2026-12-13
-**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview plus deployed-web keyboard navigation spot check on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13.
-**Not covered:** External participant review, screen-reader session, formal accessibility audit, threat model, or standalone native-build review.
+**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview plus deployed-web keyboard navigation spot check on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13; responsive web viewport and accessibility-tree spot check on 2026-12-13.
+**Not covered:** External participant review, VoiceOver/TalkBack session, formal accessibility audit, threat model, or standalone native-build review. Open checks are not recorded defects.
 
 ## Findings and decisions
 
@@ -18,6 +18,8 @@
 | Challenge evidence | The workshop date is anchored; public repository and hosted web release are live. Plan review, outside-network research, participant testing, and native validation remain open. Codex thread metadata records `gpt-6-luna` / `high`; image-generation model IDs are not exposed. | Keep progress statuses qualified and the submission gate open. |
 | Accessibility labels and keyboard | Keyboard reached the first-run actions, home Add button, title field, category/date controls, and Save action. A source audit later found several icon and information controls without explicit button roles or names. | Added button roles/names, including a 44 × 44 px attachment removal target; an automated source scan now finds no `Pressable` lacking a button role. The deployed close control is also labeled. Screen-reader testing, focus containment, and broader keyboard review remain open. |
 | Contrast and targets | Palette estimates on the primary text/surface pairs range from 4.95:1 to 16.00:1. Shared actions and quick-date chips are at least 44 px high; navigation items are 53 px high. | Treat these as code-based estimates; verify rendered contrast, zoom, keyboard operation, and screen reader behavior manually. |
+| Responsive layout | Browser viewport checks at 320×740, 768×900, and 1440×900 showed no horizontal overflow; content remained readable. | Spot check only. Test more devices, browser zoom, landscape, and assistive text scaling. |
+| Reminder platform support | Web now labels local reminders as mobile-only and skips notification APIs. | Web browser alerts are unsupported by this implementation; iOS/Android lifecycle behavior is only partly owner-tested in Expo Go. |
 
 ## Release decision
 

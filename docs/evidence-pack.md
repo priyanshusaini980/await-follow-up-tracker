@@ -353,6 +353,15 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Open craft evidence:** Participant Test sessions, standalone native builds, full native notification lifecycle tests, screen-reader checks, and very-small/large viewport checks remain pending. See [`qa-record.md`](qa-record.md).
 - **Tools/models:** Expo SDK 58 CLI and Expo Doctor, npm, GitHub Actions; model/effort details are in [`model-and-effort-discipline.md`](model-and-effort-discipline.md).
 
+### 2026-12-13 — Clarify reminder support and close web layout checks
+
+- **Finding:** The Preferences screen exposed a Local reminders switch on web although the browser build cannot schedule device-local notifications.
+- **Change:** Web now shows a “Mobile only” label and explains 9:00 AM device alerts are available in the iOS and Android app. Web skips notification handler, permission, scheduling, and cancellation calls. Native permission denial and scheduling errors now produce specific feedback.
+- **Verification:** Four recurrence unit tests, lint, Expo SDK package check, Expo Doctor (20/20), and web export passed. Browser viewport spot checks at 320×740, 768×900, and 1440×900 found no horizontal overflow. The accessibility tree exposed named controls and form labels; no VoiceOver/TalkBack session was run.
+- **Boundary:** No failure is known for native rescheduling, disable/cancel, resolve/cancel, recurrence, or restart persistence; these checks have not been completed. Standalone native builds were not created because this workstation has no full Xcode/Android SDK tools and cloud simulator availability is false on the current EAS plan. Owner-reported Expo Go delivery on both phones remains the only native notification delivery evidence.
+- **Artifacts:** `await-mobile/App.js`, [`qa-record.md`](qa-record.md), [`native-device-checklist.md`](native-device-checklist.md), [`automation-record.md`](automation-record.md), [`review.md`](review.md).
+- **Tools/models:** Codex shell and browser inspection; npm, Expo CLI, Expo Doctor. Active thread metadata records `gpt-6-luna` / `high`.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
