@@ -274,6 +274,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Privacy boundary:** Coded R03; no name, organization, application identifier, or private correspondence is included.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
 
+### 2026-12-13 — Stage 1 threshold and challenge status update
+
+- **Stage:** Understand / Document
+- **Task:** Reconcile challenge status after three adult short-form interviews were recorded.
+- **Decision:** Mark the numeric minimum of three interviews as met while keeping the hypothesis provisional; update the in-app challenge view to say “Minimum met” and identify the remaining broader-research and other lifecycle gates.
+- **Artifacts:** `await-mobile/App.js`, [`docs/plan.md`](plan.md), this evidence pack, README, review, field-validation pack, interview guide, and release readiness.
+- **Tools/models:** Codex repository inspection and editing; GPT-6 runtime, exact model variant and reasoning-effort setting not exposed.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
