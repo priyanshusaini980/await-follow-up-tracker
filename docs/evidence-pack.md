@@ -300,6 +300,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Evidence:** The participant expected a response within a day but waited 3–4 days despite follow-ups. They used WhatsApp history and a phone reminder, kept time slots open, postponed other plans, and spent an estimated 30–45 minutes checking and following up. The meeting eventually occurred but had to be rescheduled.
 - **Decision:** Add personal coordination and schedule churn as another context. Record stated preference for a dedicated app as interest after concept exposure, not actual use or adoption.
 - **Sampling/privacy boundary:** R05 came through the project owner's existing network; the combined five-person sample is convenience sampling, not independent market validation. No names, meeting details, or private message contents are included; the participant consented to anonymous notes.
+- **Release verification:** Workflow [49089927865](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49089927865) passed automated tests, lint, web export, and Pages deployment; live root returned HTTP 200.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
 
 ## Release checklist
