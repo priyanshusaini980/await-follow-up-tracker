@@ -8,7 +8,7 @@
 
 ## Objective
 
-Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. Three external adult short-form interviews are now recorded, meeting the minimum interview count; the product hypothesis remains provisional.
+Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. Four external adult short-form interviews are now recorded, meeting the 3–5 numeric target; all came through the project owner's existing network, so the product hypothesis remains provisional and independent market validation is still needed.
 
 ## Decisions and constraints
 
@@ -35,7 +35,7 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 ## 30-day sequence
 
-**Schedule check (2026-12-13 update):** The planned Understand window (Dec 8–10) elapsed before interviews were gathered. By Dec 13, three adults had completed short-form chat interviews about a repair delay, work-payment delay, and application delay. This meets the numeric minimum of three; the sessions were not full 15-minute guide interviews, so the hypothesis remains provisional and up to two full-guide interviews may add breadth. Continue plan review and participant testing; do not imply validation beyond the evidence. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
+**Schedule check (2026-12-13 update):** The planned Understand window (Dec 8–10) elapsed before interviews were gathered. By Dec 13, four adults had completed short-form chat interviews about a repair delay, two payment delays, and an application delay. This meets the numeric target; the sessions were not full 15-minute guide interviews and all participants came through the project owner's existing network, so independent market validation remains open. Continue plan review and participant testing; do not imply validation beyond the evidence. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
 
 | Stage | Relative days | Work | Evidence / exit condition |
 | --- | --- | --- | --- |
@@ -67,6 +67,6 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 ## Stage 2 completion record
 
-**Status:** Plan drafted and date-anchored on 2026-12-11; peer flow review remains pending. Understand's minimum three-person interview count was met on 2026-12-13 through short-form chat sessions.
+**Status:** Plan drafted and date-anchored on 2026-12-11; peer flow review remains pending. Understand's 3–5 numeric interview target was met on 2026-12-13 through short-form chat sessions; outside-network validation remains open.
 **Artifact:** This document.  
-**Open inputs:** Two plan reviewers; up to two additional full-guide interviews for breadth; participant usability sessions; remaining native device evidence; exact model/reasoning details.
+**Open inputs:** Two plan reviewers; an outside-network interview; participant usability sessions; remaining native device evidence; exact model/reasoning details.

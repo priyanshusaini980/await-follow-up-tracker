@@ -276,7 +276,7 @@ function AwaitApp({ initialTab }) {
   function SettingsScreen() {
     const integration = (name, detail) => <View key={name} style={[styles.integrationRow, { borderBottomColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{name}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{detail}</Text></View><Tag bg={c.amberSoft} color={c.amber}>Setup needed</Tag></View>;
     const stages = [
-      { name: 'Understand', status: 'Minimum met', detail: 'Three adult short-form interviews and a synthesis are logged; minimum interview target met. Keep the hypothesis provisional; broader validation remains open.' },
+      { name: 'Understand', status: 'Minimum met', detail: 'Four adult short-form interviews and a synthesis are logged; numeric target met. All came through the owner’s network, so independent market validation remains open.' },
       { name: 'Plan', status: 'Drafted', detail: 'Workshop date Dec 8, 2026; roadmap in docs/plan.md. Two-person flow review remains pending.' },
       { name: 'Build', status: 'Built', detail: 'Core local-first flow is runnable; overdue recurring dates now advance from today.' },
       { name: 'Test', status: 'Web checked', detail: 'Isolated browser smoke checks passed; participant and native-device testing remain open.' },

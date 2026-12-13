@@ -1,7 +1,7 @@
 # Understand — preliminary synthesis
 
 **Updated:** 2026-12-13
-**Status:** One project-owner account and three external short-form interviews logged; R01, R02, and R03 are confirmed 18+. R02 and R03 consented to anonymous paraphrase. Count three eligible external interviews toward the 3–5 adult target; more research is pending.
+**Status:** One project-owner account and four external short-form interviews logged; R01–R04 are confirmed 18+. R02–R04 consented to anonymous public notes. The minimum 3-person interview count is met. All four interviewees came through the project owner's existing network, so these accounts are exploratory convenience-sample evidence, not independent market validation.
 
 ## Anonymous account P01
 
@@ -50,10 +50,23 @@
 - **Researcher interpretation:** This account adds application clearance and blocked next steps to the hypothesis. Await can organize the user's dates and follow-ups, but cannot verify an organization's internal status or accelerate its decision.
 - **Privacy:** No name, organization, application identifier, or private correspondence is recorded. The participant consented to anonymous public notes.
 
+## Anonymous external account R04
+
+- **Method/date:** Nine-prompt short-form chat interview on 2026-12-13. The participant confirmed they are 18 or older and agreed to anonymous public notes. The full 15-minute guide was not used.
+- **Situation:** Waiting for a client payment.
+- **Expectation and outcome:** The agreed timeframe was 7–10 days; the payment arrived after about three weeks, nearly two weeks late, following several reminders.
+- **Current reminder/workaround:** Used phone notes and calendar reminders and referred to earlier messages. After the deadline passed, the participant followed up by calls or messages.
+- **Follow-up experience:** The client first said the payment was being processed without a date, then gave a revised 3–5 working-day timeframe. More reminders were needed before payment arrived.
+- **Friction and impact:** The participant reported cash-flow and expense-planning difficulty, postponed commitments, and estimated spending 1–2 hours checking messages, calling, and sending reminders.
+- **Resolution:** The client confirmed processing; the participant verified receipt in their bank history and stopped following up.
+- **Participant's stated preference:** They would prefer a dedicated app to keep pending payments, deadlines, status, and automatic follow-up reminders together. This is stated interest after concept exposure, not observed use or adoption evidence.
+- **Researcher interpretation:** This account reinforces payment-delay costs and fragmented follow-up records, but it comes from the owner's existing network. It is not independent market validation.
+- **Privacy:** No client name, payment amount, account details, or private messages are recorded. The participant consented to anonymous public notes.
+
 ## What this changes
 
-Across these four accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, difficulty planning expenses, and postponed activities dependent on an application decision. R02 and R03 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. These small interviews do not establish broad demand or show that an app would shorten a wait. Do not imply automatic status syncing or proactive organization updates; those capabilities do not exist in Await.
+Across these five accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, difficulty planning expenses, and postponed activities dependent on an application decision. R02–R04 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. The four external participants were recruited through the project owner's existing network; these interviews are a convenience sample, not independent or representative market validation. They do not show that an app would shorten a wait. Do not imply automatic status syncing or proactive organization updates; those capabilities do not exist in Await.
 
 ## Next evidence
 
-R01, R02, and R03 are three confirmed eligible adult interviews, meeting the minimum target; recruit up to two more adults for broader coverage. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+R01–R04 are four confirmed eligible adult interviews, within the 3–5 target. All came through the project owner's existing network, so recruit one or more people outside that network before calling the evidence independent market validation. Use the full interview guide, compare contradictions across contexts, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
