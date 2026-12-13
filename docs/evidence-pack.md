@@ -32,6 +32,8 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 ## Codex and model record
 
+**Capability-fit summary:** [Codex capability use and fit](codex-capability-fit.md) maps Codex use to concrete artifacts across research, planning, implementation, testing, visual work, and shipping. It distinguishes participant-provided evidence from model output and records capability limits.
+
 - **Coding environment:** Codex, working in this repository.
 - **Model record:** GPT-6 Codex runtime; exact model variant and reasoning-effort setting are not surfaced in the available session record. Record the full selector values before submission.
 - **Implementation tools used:** Expo `create-expo-app`, Expo package installer and CLI, repository editing, Node's built-in test runner, Codex browser UI, and official Expo SDK documentation.
@@ -302,6 +304,14 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Sampling/privacy boundary:** R05 came through the project owner's existing network; the combined five-person sample is convenience sampling, not independent market validation. No names, meeting details, or private message contents are included; the participant consented to anonymous notes.
 - **Release verification:** Workflow [49089927865](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49089927865) passed automated tests, lint, web export, and Pages deployment; live root returned HTTP 200.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
+
+### 2026-12-13 — Codex capability use and fit record
+
+- **Stage:** Document
+- **Task:** Make the actual Codex capabilities and their fit to Await easy to audit against the judging rubric.
+- **Artifact:** [`docs/codex-capability-fit.md`](codex-capability-fit.md), linked from the README and this pack.
+- **Decision:** Map only capabilities supported by existing artifacts and logged activity; summarize representative task instructions as paraphrases, distinguish human interview evidence from model output, and leave unavailable model/effort values unspecified.
+- **Tools/models:** Codex repository search and editing; GPT-6 Codex runtime, exact model variant and reasoning-effort setting not exposed.
 
 ## Release checklist
 
