@@ -43,6 +43,7 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - Core web flow has an isolated browser smoke record and a deployed keyboard spot check. Automated unit coverage remains narrow (four recurrence cases); participant Test sessions are still pending.
 - Responsive browser layout was checked at 320×740, 768×900, and 1440×900: document width matched viewport width at all three sizes and the screens remained readable. This is a spot check, not full device/browser coverage.
 - A browser accessibility-tree spot check confirmed named controls and modal fields. This is not a VoiceOver, TalkBack, or formal accessibility review.
+- A source-level accessibility audit now finds explicit roles and names on all `Pressable` and `Switch` controls in the three app UI files; form fields have explicit labels or receive one through `FormField`. Labels were added for the welcome continuation, auth actions, agenda action, theme switch, and reminder switch hint. This source audit is not a native screen-reader pass.
 - Standalone iOS/Android builds and reminder rescheduling, disabling, cancellation on resolve, recurrence, and restart persistence remain unverified. Expo Go delivery at 9 AM is owner-reported, not a standalone build result. These open checks have not produced a known failure.
 - The web preferences screen now labels reminders “Mobile only” and states that 9:00 AM device alerts are supported in the iOS and Android app. Web code skips notification scheduling APIs, avoiding unsupported browser calls.
 

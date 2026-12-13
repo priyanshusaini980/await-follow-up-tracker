@@ -55,7 +55,7 @@ export default function WelcomeScreen({ onContinue, onAuthenticated }) {
               <Text style={styles.secondaryText}>Sign in</Text>
             </Pressable>
           </View>
-          <Pressable accessibilityRole="button" onPress={onContinue} style={styles.continueLink}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Continue on this device" onPress={onContinue} style={styles.continueLink}>
             <Text style={styles.continueText}>Continue on this device</Text><Text style={styles.continueArrow}>→</Text>
           </Pressable>
           <View style={styles.privacyLine}>

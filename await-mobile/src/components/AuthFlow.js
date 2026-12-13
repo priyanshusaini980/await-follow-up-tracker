@@ -82,7 +82,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
   }
 
   function primary(label, onPress) {
-    return <Pressable accessibilityRole="button" disabled={busy} onPress={onPress} style={({ pressed }) => [styles.primary, pressed && styles.pressed, busy && styles.disabled]}>
+    return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: busy }} disabled={busy} onPress={onPress} style={({ pressed }) => [styles.primary, pressed && styles.pressed, busy && styles.disabled]}>
       {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{label}</Text>}
     </Pressable>;
   }
@@ -117,7 +117,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
         {!authConfigured && <Text style={styles.configNotice}>Email verification is not connected in this release. No account will be created and no email will be sent until the authentication service is configured.</Text>}
         {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
         {primary('Send verification code', sendCode)}
-        <Pressable accessibilityRole="button" onPress={() => setStep('details')} style={styles.backButton}><Text style={styles.backText}>Back to details</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to details" onPress={() => setStep('details')} style={styles.backButton}><Text style={styles.backText}>Back to details</Text></Pressable>
       </>}
 
       {step === 'verify' && <>
@@ -125,7 +125,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
         {!!notice && <Text accessibilityRole="status" style={styles.notice}>{notice}</Text>}
         {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
         {primary('Verify email and create account', verifyCode)}
-        <Pressable accessibilityRole="button" disabled={busy} onPress={resendCode} style={styles.backButton}><Text style={styles.backText}>Send a new code</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Send a new verification code" accessibilityState={{ disabled: busy }} disabled={busy} onPress={resendCode} style={styles.backButton}><Text style={styles.backText}>Send a new code</Text></Pressable>
       </>}
 
       {step === 'signin' && <>
@@ -138,7 +138,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
 
       {step !== 'verify' && <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>{step === 'signin' ? 'New to Await?' : 'Already have an account?'}</Text>
-        <Pressable accessibilityRole="button" onPress={onSwitchMode}><Text style={styles.switchLink}>{step === 'signin' ? 'Create account' : 'Sign in'}</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={step === 'signin' ? 'Create account' : 'Sign in'} onPress={onSwitchMode}><Text style={styles.switchLink}>{step === 'signin' ? 'Create account' : 'Sign in'}</Text></Pressable>
       </View>}
       <View style={styles.security}><Text style={styles.securityMark}>◈</Text><Text style={styles.securityText}>Private account access · Follow-up records remain on this device</Text></View>
     </ScrollView>

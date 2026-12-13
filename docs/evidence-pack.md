@@ -362,6 +362,14 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Artifacts:** `await-mobile/App.js`, [`qa-record.md`](qa-record.md), [`native-device-checklist.md`](native-device-checklist.md), [`automation-record.md`](automation-record.md), [`review.md`](review.md).
 - **Tools/models:** Codex shell and browser inspection; npm, Expo CLI, Expo Doctor. Active thread metadata records `gpt-6-luna` / `high`.
 
+### 2026-12-13 — Native accessibility source audit
+
+- **Change:** Added explicit accessible names to the welcome continue action, auth buttons, agenda action, and theme switch; added a hint to the local-reminder switch. All `Pressable` and `Switch` controls in the app's three UI files now have explicit accessibility roles/names. Form fields either declare their names directly or receive labels through `FormField`.
+- **Verification:** Babel JSX source audit found no unlabeled `Pressable` or `Switch`; unit tests, lint, Expo compatibility check, Expo Doctor (20/20), and web export passed.
+- **Still required:** No iPhone/Android was connected to the current Expo tunnel during this review. Actual VoiceOver/TalkBack traversal and native reminder reschedule/disable/resolve/recur/restart checks remain pending. No failure is established by the absence of these observations.
+- **Artifacts:** `await-mobile/App.js`, `await-mobile/src/components/AuthFlow.js`, `await-mobile/src/components/WelcomeScreen.js`, [`qa-record.md`](qa-record.md), [`review.md`](review.md).
+- **Tools/models:** Codex shell, Babel parser, npm, Expo CLI; active thread metadata records `gpt-6-luna` / `high`.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
