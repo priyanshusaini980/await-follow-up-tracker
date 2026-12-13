@@ -1,7 +1,7 @@
 # Understand — interview guide
 
 **Prepared:** 2026-12-11  
-**Research status:** Two external short-form chat interviews (R01 and R02) are summarized in `understand-synthesis.md`; neither used the full interview protocol. Both participants are confirmed adults; R02 consented to anonymous public paraphrase. Additional interviews remain pending.
+**Research status:** Three external short-form chat interviews (R01, R02, and R03) are summarized in `understand-synthesis.md`; none was a full 15-minute session using every guide prompt. All three participants are confirmed adults; R02 and R03 consented to anonymous public paraphrase. The minimum 3-person target is met; up to two more interviews are planned for broader coverage.
 
 ## Goal
 
@@ -33,7 +33,7 @@ Ask for a recent concrete example. Do not suggest a tracker, notifications, AI, 
 ## Anonymous note template
 
 ```text
-Participant code: R03 (increment for each interview; no name)
+Participant code: R04 (increment for each interview; no name)
 Date / broad context:
 Waiting situation (general category only):
 Expected action and timing:

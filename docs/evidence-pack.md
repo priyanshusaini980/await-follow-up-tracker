@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed:** two external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); both are confirmed eligible adults. Interview 1–3 more adults to reach the 3–5 target. The current app examples are sample records, not research findings.
+**Research still needed:** three external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); all are confirmed eligible adults, meeting the minimum target. Conduct up to two more full-guide interviews for broader coverage. The current app examples are sample records, not research findings.
 
 ## Lifecycle evidence
 
@@ -21,7 +21,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | Owner account plus two external short-form interviews; more research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01 and R02. Both are confirmed 18+; R02 consented to anonymous paraphrase. Neither used the full guide. Gather 1–3 more eligible interviews. |
+| 1. Understand | Owner account plus three external short-form interviews; minimum interview target met | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01, R02, and R03. All three are confirmed 18+; R02 and R03 consented to anonymous paraphrase. These were not full 15-minute sessions using every guide prompt. Consider up to two additional full-guide interviews for broader coverage. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
@@ -265,12 +265,21 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Privacy boundary:** Eligibility only; no identifying details or exact age recorded.
 - **Tools/models:** Owner-provided confirmation in Codex; exact model variant and reasoning setting were not exposed.
 
+### 2026-12-13 — External application interview R03
+
+- **Stage:** Understand
+- **Method:** Eight-prompt chat interview adapted from the guide about an application submitted approximately one month earlier. The participant confirmed age 18+ and agreed to anonymous public notes; this was not a full 15-minute session using every guide prompt.
+- **Evidence:** Review estimated at 7–10 working days took about three weeks. The organization first gave an under-review status without a date, then a 3–5 working-day estimate that was missed. The participant tracked dates in a notebook, followed up multiple times, and eventually received approval and next steps. The delay postponed dependent activities; status checks and follow-ups took an estimated 1–2 hours.
+- **Decision:** Add application decisions and blocked next steps to the problem hypothesis. Record stated interest in Await as preference after concept exposure, not adoption or usability evidence.
+- **Privacy boundary:** Coded R03; no name, organization, application identifier, or private correspondence is included.
+- **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
-- [ ] Add more Understand interviews and participant usability evidence; two confirmed eligible external interviews (R01 and R02) are logged. Gather 1–3 more eligible interviews to reach the 3–5 target.
+- [ ] Complete remaining Understand work and participant usability evidence; three confirmed eligible external short-form interviews (R01, R02, and R03) meet the minimum target. Consider up to two additional full-guide interviews for broader coverage; participant Test sessions remain pending.
 - [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.

@@ -27,7 +27,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is dated; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Two external short-form interviews are logged; both participants are confirmed adults. One to three more interviews are needed to reach the 3–5 target. Two-person plan review, participant testing, post-feedback review, remaining native-device checks, and exact Codex selector details remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release readiness](docs/release-readiness.md).
+The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is dated; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Three external short-form interviews are logged, all with adult eligibility confirmed; the minimum 3-person target is met, with up to two more interviews planned for broader coverage. Two-person plan review, participant testing, post-feedback review, remaining native-device checks, and exact Codex selector details remain open. See the dated [evidence pack](docs/evidence-pack.md) and [release readiness](docs/release-readiness.md).
 
 The workshop date supplied for the challenge is **December 8, 2026**. The one-month anniversary is **January 8, 2027**; the organizer's exact cutoff time is not stated in the brief.
 

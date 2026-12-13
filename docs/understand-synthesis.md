@@ -1,7 +1,7 @@
 # Understand — preliminary synthesis
 
 **Updated:** 2026-12-13
-**Status:** One project-owner account and two external short-form interviews logged; both R01 and R02 are confirmed 18+. R02 consented to anonymous paraphrase. Count two eligible external interviews toward the 3–5 adult target; more research is pending.
+**Status:** One project-owner account and three external short-form interviews logged; R01, R02, and R03 are confirmed 18+. R02 and R03 consented to anonymous paraphrase. Count three eligible external interviews toward the 3–5 adult target; more research is pending.
 
 ## Anonymous account P01
 
@@ -38,10 +38,22 @@
 - **Researcher interpretation:** This account adds delayed work payments and budget-planning uncertainty to the hypothesis. A local tracker could organize commitments and reminders, but cannot confirm payment status or make an organization pay.
 - **Privacy:** No name, organization, amount, contact, account details, or private messages are recorded. The participant consented to anonymous paraphrase.
 
+## Anonymous external account R03
+
+- **Method/date:** Eight-prompt chat interview adapted from the guide on 2026-12-13. The participant confirmed they are 18 or older and agreed to anonymous public notes. This was not a full 15-minute session using every guide prompt.
+- **Situation:** Waiting for an organization to review and clear a submitted application.
+- **Expectation and outcome:** The participant expected approval and next-step information; the organization estimated 7–10 working days. Clearance took about three weeks, after which approval and next steps arrived following multiple follow-ups.
+- **Current reminder/workaround:** Recorded the submission date, expected approval date, and follow-up details in a notebook.
+- **Follow-up experience:** The organization first said the application was still under review without a date, then gave a 3–5 working-day estimate that was missed. The participant waited a few more days, followed up again, and eventually received approval.
+- **Friction and impact:** Delayed approval postponed dependent activities and made it harder to plan other commitments. The participant estimated spending 1–2 hours checking status, contacting the organization, and updating the notebook.
+- **Participant's stated preference:** When asked how they would manage a similar wait, they said they would prefer to use Await for reminders, deadline tracking, status management, and communication history. This is stated interest after concept exposure, not observed use or proof of future adoption.
+- **Researcher interpretation:** This account adds application clearance and blocked next steps to the hypothesis. Await can organize the user's dates and follow-ups, but cannot verify an organization's internal status or accelerate its decision.
+- **Privacy:** No name, organization, application identifier, or private correspondence is recorded. The participant consented to anonymous public notes.
+
 ## What this changes
 
-Across these three accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, and difficulty planning expenses. R02 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. These small interviews do not establish broad demand or show that an app would shorten a wait. Do not imply automatic payment-status syncing or proactive organization updates; those capabilities do not exist in Await.
+Across these four accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, difficulty planning expenses, and postponed activities dependent on an application decision. R02 and R03 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. These small interviews do not establish broad demand or show that an app would shorten a wait. Do not imply automatic status syncing or proactive organization updates; those capabilities do not exist in Await.
 
 ## Next evidence
 
-R01 and R02 are two confirmed eligible adult interviews; recruit 1–3 more adults to reach 3–5 total. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+R01, R02, and R03 are three confirmed eligible adult interviews, meeting the minimum target; recruit up to two more adults for broader coverage. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
