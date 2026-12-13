@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Materials prepared; one owner account and four external short-form interviews are logged in [`understand-synthesis.md`](understand-synthesis.md). R01–R04 are confirmed adults. The 3–5 numeric interview target is met, but all four came through the project owner's existing network. Outside-network interviews, plan reviews, and observed usability sessions remain pending.
+**Status:** Materials prepared; one owner account and five external short-form interviews are logged in [`understand-synthesis.md`](understand-synthesis.md). R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all five came through the project owner's existing network. Outside-network interviews, plan reviews, and observed usability sessions remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 

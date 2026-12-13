@@ -8,7 +8,7 @@
 
 ## Objective
 
-Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. Four external adult short-form interviews are now recorded, meeting the 3–5 numeric target; all came through the project owner's existing network, so the product hypothesis remains provisional and independent market validation is still needed.
+Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. Five external adult short-form interviews are now recorded, meeting the 3–5 numeric target; all came through the project owner's existing network, so the product hypothesis remains provisional and independent market validation is still needed.
 
 ## Decisions and constraints
 
@@ -35,7 +35,7 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 ## 30-day sequence
 
-**Schedule check (2026-12-13 update):** The planned Understand window (Dec 8–10) elapsed before interviews were gathered. By Dec 13, four adults had completed short-form chat interviews about a repair delay, two payment delays, and an application delay. This meets the numeric target; the sessions were not full 15-minute guide interviews and all participants came through the project owner's existing network, so independent market validation remains open. Continue plan review and participant testing; do not imply validation beyond the evidence. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
+**Schedule check (2026-12-13 update):** The planned Understand window (Dec 8–10) elapsed before interviews were gathered. By Dec 13, five adults had completed short-form chat interviews about a repair delay, two payment delays, an application delay, and meeting coordination. This meets the numeric target; the sessions were not full 15-minute guide interviews and all participants came through the project owner's existing network, so independent market validation remains open. Continue plan review and participant testing; do not imply validation beyond the evidence. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
 
 | Stage | Relative days | Work | Evidence / exit condition |
 | --- | --- | --- | --- |

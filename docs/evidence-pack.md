@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed:** four external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); all are confirmed eligible adults and meet the numeric target. All came through the project owner's existing network; seek at least one outside-network participant before claiming independent market validation. The current app examples are sample records, not research findings.
+**Research still needed:** five external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); all are confirmed eligible adults and meet the numeric target. All came through the project owner's existing network; seek outside-network participants before claiming independent market validation. The current app examples are sample records, not research findings.
 
 ## Lifecycle evidence
 
@@ -21,7 +21,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | Owner account plus four external short-form interviews; numeric target met, independent validation pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01–R04. All four are confirmed 18+; R02–R04 consented to anonymous public notes. The interviews are short-form and were recruited through the owner's existing network, so they are not independent market validation. |
+| 1. Understand | Owner account plus five external short-form interviews; numeric target met, independent validation pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01–R05. All five are confirmed 18+; R02–R05 consented to anonymous public notes. The interviews are short-form and were recruited through the owner's existing network, so they are not independent market validation. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
@@ -293,12 +293,21 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Release verification:** Workflow [49086013063](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49086013063) passed automated tests, lint, web export, and Pages deployment; live root returned HTTP 200.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
 
+### 2026-12-13 — External meeting-confirmation interview R05
+
+- **Stage:** Understand
+- **Method:** Seven-prompt short-form chat interview about a meeting confirmation wait approximately two weeks earlier. The participant confirmed age 18+ and agreed to anonymous public notes; the full 15-minute guide was not used.
+- **Evidence:** The participant expected a response within a day but waited 3–4 days despite follow-ups. They used WhatsApp history and a phone reminder, kept time slots open, postponed other plans, and spent an estimated 30–45 minutes checking and following up. The meeting eventually occurred but had to be rescheduled.
+- **Decision:** Add personal coordination and schedule churn as another context. Record stated preference for a dedicated app as interest after concept exposure, not actual use or adoption.
+- **Sampling/privacy boundary:** R05 came through the project owner's existing network; the combined five-person sample is convenience sampling, not independent market validation. No names, meeting details, or private message contents are included; the participant consented to anonymous notes.
+- **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
-- [ ] Complete remaining Understand work and participant usability evidence; four confirmed eligible external short-form interviews (R01–R04) meet the numeric target, but all came through the project owner's existing network. Recruit outside that network before calling it independent validation; participant Test sessions remain pending.
+- [ ] Complete remaining Understand work and participant usability evidence; five confirmed eligible external short-form interviews (R01–R05) meet the numeric target, but all came through the project owner's existing network. Recruit outside that network before calling it independent validation; participant Test sessions remain pending.
 - [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.

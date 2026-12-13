@@ -1,7 +1,7 @@
 # Understand — interview guide
 
 **Prepared:** 2026-12-11  
-**Research status:** Four external short-form chat interviews (R01–R04) are summarized in `understand-synthesis.md`; none was a full 15-minute session using every guide prompt. All four participants are confirmed adults; R02–R04 consented to anonymous public notes. The 3–5 numeric target is met, but all were recruited through the project owner's existing network; seek an outside-network participant before claiming independent validation.
+**Research status:** Five external short-form chat interviews (R01–R05) are summarized in `understand-synthesis.md`; none was a full 15-minute session using every guide prompt. All five participants are confirmed adults; R02–R05 consented to anonymous public notes. The 3–5 numeric target is met, but all were recruited through the project owner's existing network; seek outside-network participants before claiming independent validation.
 
 ## Goal
 

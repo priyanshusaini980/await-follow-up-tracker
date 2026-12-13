@@ -13,7 +13,7 @@
 - [ ] Complete remaining native reminder lifecycle checks (reschedule, cancel, recurrence, reliability) using [`native-device-checklist.md`](native-device-checklist.md); basic scheduled delivery is owner-confirmed on both phones.
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
-- [ ] Complete remaining Understand work and participant Test sessions; R01–R04 are four confirmed eligible adults and meet the numeric interview target through short-form chats. All were recruited through the owner's existing network; seek at least one outside-network participant before claiming independent validation. Participant Test sessions remain open.
+- [ ] Complete remaining Understand work and participant Test sessions; R01–R05 are five confirmed eligible adults and meet the numeric interview target through short-form chats. All were recruited through the owner's existing network; seek outside-network participants before claiming independent validation. Participant Test sessions remain open.
 - [ ] Review the plan and core flow with at least two people and record changes.
 - [ ] Complete keyboard/accessibility spot checks and revisit Review after real user feedback.
 - [ ] Record the exact Codex model variant and reasoning-effort value from session details if available; do not infer them.

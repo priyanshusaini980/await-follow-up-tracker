@@ -8,7 +8,7 @@
 
 | Area | Finding | Decision / follow-up |
 | --- | --- | --- |
-| Problem fit | The owner refund account and four external short-form interviews describe effort and uncertainty around delayed promises. All four external participants are confirmed adults, but were recruited through the owner's existing network. This is a convenience sample, not independent market validation. | Keep the hypothesis provisional; recruit at least one person outside the owner's network and run participant usability sessions before adding integrations. |
+| Problem fit | The owner refund account and five external short-form interviews describe effort and uncertainty around delayed promises. All five external participants are confirmed adults, but were recruited through the owner's existing network. This is a convenience sample, not independent market validation. | Keep the hypothesis provisional; recruit outside the owner's network and run participant usability sessions before adding integrations. |
 | Local-first behavior | Native records use Expo SQLite key/value storage; web records use browser local storage. | Keep offline behavior. Tell users not to store highly sensitive data because this prototype does not encrypt records. |
 | Sample data | Four generic examples appear when storage is empty and can be restored through Reset sample data. | Keep examples clearly illustrative; never cite them as research evidence. |
 | Reminder precision | Reminders are local device notifications scheduled for 9 AM after permission; they are not remote push. The owner reports the 9:00 AM alerts arrived on both Expo Go devices on 2026-12-13. | Keep copy explicit; verify reschedule, cancellation, recurrence, restart/reboot behavior, and standalone native builds. |

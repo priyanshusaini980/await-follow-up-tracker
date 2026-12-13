@@ -1,7 +1,7 @@
 # Understand — preliminary synthesis
 
 **Updated:** 2026-12-13
-**Status:** One project-owner account and four external short-form interviews logged; R01–R04 are confirmed 18+. R02–R04 consented to anonymous public notes. The minimum 3-person interview count is met. All four interviewees came through the project owner's existing network, so these accounts are exploratory convenience-sample evidence, not independent market validation.
+**Status:** One project-owner account and five external short-form interviews logged; R01–R05 are confirmed 18+. R02–R05 consented to anonymous public notes. The full 3–5 numeric interview target is met. All five interviewees came through the project owner's existing network, so these accounts are exploratory convenience-sample evidence, not independent market validation.
 
 ## Anonymous account P01
 
@@ -63,10 +63,21 @@
 - **Researcher interpretation:** This account reinforces payment-delay costs and fragmented follow-up records, but it comes from the owner's existing network. It is not independent market validation.
 - **Privacy:** No client name, payment amount, account details, or private messages are recorded. The participant consented to anonymous public notes.
 
+## Anonymous external account R05
+
+- **Method/date:** Seven-prompt short-form chat interview on 2026-12-13. The participant confirmed they are 18 or older and agreed to anonymous public notes. The full 15-minute guide was not used.
+- **Situation:** Waiting for another person to confirm availability for a planned meeting.
+- **Expectation and outcome:** The participant expected a response within a day but waited about 3–4 days despite multiple follow-ups. The meeting eventually happened but had to be rescheduled.
+- **Current reminder/workaround:** Used prior WhatsApp conversation history, set a phone reminder to follow up, and checked messages regularly.
+- **Friction and impact:** Kept time slots open without confirmation, postponed other plans, and spent an estimated 30–45 minutes checking and following up.
+- **Participant's stated preference:** They said they would prefer a dedicated app for confirmation deadlines, automatic reminders, and meeting updates. This is stated interest after concept exposure, not observed use or adoption evidence.
+- **Researcher interpretation:** This adds delayed personal coordination and schedule churn to the problem hypothesis. The participant was recruited through the project owner's existing network, so it is part of a convenience sample rather than independent market validation.
+- **Privacy:** No name, meeting details, or private message content is recorded. The participant consented to anonymous public notes.
+
 ## What this changes
 
-Across these five accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, difficulty planning expenses, and postponed activities dependent on an application decision. R02–R04 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. The four external participants were recruited through the project owner's existing network; these interviews are a convenience sample, not independent or representative market validation. They do not show that an app would shorten a wait. Do not imply automatic status syncing or proactive organization updates; those capabilities do not exist in Await.
+Across these six accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, difficulty planning expenses, postponed activities dependent on an application decision, and meeting rescheduling. R02–R05 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. All five external participants were recruited through the project owner's existing network; these interviews are a convenience sample, not independent or representative market validation. They do not show that an app would shorten a wait. Do not imply automatic status syncing or proactive organization updates; those capabilities do not exist in Await.
 
 ## Next evidence
 
-R01–R04 are four confirmed eligible adult interviews, within the 3–5 target. All came through the project owner's existing network, so recruit one or more people outside that network before calling the evidence independent market validation. Use the full interview guide, compare contradictions across contexts, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+R01–R05 are five confirmed eligible adult interviews, meeting the numeric target. All came through the project owner's existing network, so recruit people outside that network before calling the evidence independent market validation. Use the full interview guide, compare contradictions across contexts, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
