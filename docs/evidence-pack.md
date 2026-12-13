@@ -335,3 +335,12 @@ For each future work session, append the date, task, exact model identifier, rea
 - [x] Publish and verify the web release at the URL recorded in both READMEs.
 - [x] Maintain the dated Codex evidence pack and record the active project thread's model `gpt-6-luna` and reasoning effort `high` from Codex metadata.
 - [x] Record the exact Codex model variant and reasoning-effort setting from session details; note that the metadata is thread-level, not per-turn.
+
+### 2026-12-13 — Codex capability rubric status shown in app
+
+- **Stage:** Document
+- **Task:** Reflect the completed Codex capability evidence record in the in-app challenge rubric.
+- **Change:** The “Codex capability use and fit” row now displays “Evidence complete” beside its 25-point rubric weight.
+- **Boundary:** This marks completion of the supporting evidence entry, not a judge award or a claimed score. The separately listed model and reasoning-effort criterion remains distinct.
+- **Artifacts:** `await-mobile/App.js`, [`docs/codex-capability-fit.md`](codex-capability-fit.md), this evidence pack.
+- **Tools/models:** Codex repository editing; thread metadata records `gpt-6-luna`, reasoning effort `high`.
