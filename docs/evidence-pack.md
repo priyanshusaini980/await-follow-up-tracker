@@ -32,6 +32,8 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 ## Codex and model record
 
+**Model/effort discipline record:** [`model-and-effort-discipline.md`](model-and-effort-discipline.md) documents the confirmed thread-level selector, the historical and image-model attribution limits, and the logging practice for future sessions.
+
 **Capability-fit summary:** [Codex capability use and fit](codex-capability-fit.md) maps Codex use to concrete artifacts across research, planning, implementation, testing, visual work, and shipping. It distinguishes participant-provided evidence from model output and records capability limits.
 
 - **Coding environment:** Codex, working in this repository.
@@ -321,6 +323,16 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Scope:** Thread-level selector state; no per-turn historical selector changes are provided. Image-generation backends still do not expose exact model IDs.
 - **Decision:** Record the confirmed Codex values and keep unavailable image-model IDs explicitly unknown.
 - **Tools/models:** Codex desktop `list_threads` metadata; model `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-13 — Model and reasoning-effort evidence audit
+
+- **Stage:** Document
+- **Task:** Resolve the weak Model and Reasoning-Effort Discipline evidence without inventing unavailable historical settings.
+- **Confirmed:** Active project-thread metadata reports `gpt-6-luna` and `high`. The `read_thread` output includes turn content but does not expose a per-turn model/effort history.
+- **Other tools:** Codex image-generation and Canva image-generation outputs used for project artwork do not expose the backend model identifiers.
+- **Decision:** Add a model/effort evidence ledger and a future-session logging practice. Mark the rubric “Logged · history limits noted” to show the evidence is documented while keeping the historic attribution gap visible.
+- **Artifacts:** [`model-and-effort-discipline.md`](model-and-effort-discipline.md), this evidence pack, `await-mobile/App.js`.
+- **Tools/models:** Codex desktop `list_threads` and `read_thread`; current thread metadata `gpt-6-luna`, reasoning effort `high`. Exact historical per-turn settings and image-generation model IDs remain not exposed.
 
 ## Release checklist
 

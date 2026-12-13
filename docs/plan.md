@@ -52,7 +52,7 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 - For each lifecycle session, record the date, official stage name, question, decision, artifact, and next evidence needed in `docs/evidence-pack.md`.
 - Keep participant notes anonymous and record only what is needed to understand the workflow; do not add personal details or private attachments to the repo.
-- Record the exact model and reasoning-effort setting for Codex sessions when visible. Use lighter effort for routine edits and documentation, and reserve higher effort for architecture or difficult tradeoffs. Never infer a model identifier or setting that the session does not expose.
+- Record the exact model and reasoning-effort setting for Codex sessions when visible, with whether the evidence is thread-level or turn-level and why the effort fit the task. Use lighter effort for routine edits and documentation, and reserve higher effort for architecture or difficult tradeoffs. Never infer a model identifier or setting that the session does not expose. See [`model-and-effort-discipline.md`](model-and-effort-discipline.md) for the current limits and logging format.
 - Keep changes small and commit them with clear messages. Run checks when requested or required by the project workflow and record their actual results.
 
 ## Risks and responses
@@ -69,4 +69,4 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 **Status:** Plan drafted and date-anchored on 2026-12-11; peer flow review remains pending. Understand's 3–5 numeric interview target was met on 2026-12-13 through short-form chat sessions; outside-network validation remains open.
 **Artifact:** This document.  
-**Open inputs:** Two plan reviewers; outside-network interviews; participant usability sessions; remaining native device evidence; exact image-generation model IDs if the tools expose them.
+**Open inputs:** Two plan reviewers; outside-network interviews; participant usability sessions; remaining native device evidence. Historic per-turn Codex selector details and exact image-generation model IDs are unavailable from the current tool metadata; their limits are recorded in [`model-and-effort-discipline.md`](model-and-effort-discipline.md).
