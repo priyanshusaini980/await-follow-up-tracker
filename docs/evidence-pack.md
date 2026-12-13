@@ -280,6 +280,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Task:** Reconcile challenge status after three adult short-form interviews were recorded.
 - **Decision:** Mark the numeric minimum of three interviews as met while keeping the hypothesis provisional; update the in-app challenge view to say “Minimum met” and identify the remaining broader-research and other lifecycle gates.
 - **Artifacts:** `await-mobile/App.js`, [`docs/plan.md`](plan.md), this evidence pack, README, review, field-validation pack, interview guide, and release readiness.
+- **Release evidence:** GitHub Actions workflow [49084469401](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49084469401) passed its build, tests, lint, and web export; Pages deployment succeeded and the live root returned HTTP 200.
 - **Tools/models:** Codex repository inspection and editing; GPT-6 runtime, exact model variant and reasoning-effort setting not exposed.
 
 ## Release checklist
