@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-13
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. Reschedule, cancellation, recurrence, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. Reschedule, cancellation, recurrence, and broader native checks remain open. An additional iPhone automation attempt on 2026-12-13 reached the form but could not submit it because Mirroring taps did not activate controls.
 
 ## Run prerequisite
 
@@ -86,3 +86,10 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 
 - No confirmed failures are recorded for rescheduling, disabling, resolution cancellation, recurrence, or restart persistence; those scenarios have not been observed yet.
 - The owner can complete the numbered checks above in Expo Go. Standalone iOS/Android build installation and calendar access require a development build; no such build has been created or installed.
+
+### 2026-12-13 — Attempted follow-up through iPhone Mirroring
+
+- **Environment:** Expo Go session on the owner's iPhone; iOS 27.2.1 was previously reported. The mirrored app showed the New follow-up form with a synthetic title, `qa ios lifecycle test`, and a future check-in date.
+- **Result:** The title was entered, but taps on the visible Save follow-up control only moved the pointer; the form stayed open and no saved item was confirmed. No reminder lifecycle result is claimed from this attempt.
+- **Automation availability:** Expo's local device automation tool reported that no local expo-mcp tunnel/device target was connected. Expo Simulators availability returned `available: false` for the linked `1saini1` account, so no cloud simulator session was started.
+- **Boundary:** This is a test-environment blocker, not a confirmed app defect. Manual VoiceOver and TalkBack behavior was not observed. Continue from step 3 above when a working device-control path is available.

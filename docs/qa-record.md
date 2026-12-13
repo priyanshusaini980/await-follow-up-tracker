@@ -45,6 +45,8 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - A browser accessibility-tree spot check confirmed named controls and modal fields. This is not a VoiceOver, TalkBack, or formal accessibility review.
 - A source-level accessibility audit now finds explicit roles and names on all `Pressable` and `Switch` controls in the three app UI files; form fields have explicit labels or receive one through `FormField`. Labels were added for the welcome continuation, auth actions, agenda action, theme switch, and reminder switch hint. This source audit is not a native screen-reader pass.
 - Standalone iOS/Android builds and reminder rescheduling, disabling, cancellation on resolve, recurrence, and restart persistence remain unverified. Expo Go delivery at 9 AM is owner-reported, not a standalone build result. These open checks have not produced a known failure.
+- On 2026-12-13, an iPhone Mirroring attempt showed the new-item form and accepted a synthetic title, but taps did not activate Save. Expo local device automation had no connected device target, and Expo Simulators was unavailable on the linked account plan. No item save or reminder lifecycle pass is inferred from that attempt.
+- `npm test` (4/4), `npm run lint`, `npx expo install --check`, and `npx expo-doctor` (20/20) were rerun on 2026-12-13 and passed. These code and dependency checks do not replace native device or screen-reader testing.
 - The web preferences screen now labels reminders “Mobile only” and states that 9:00 AM device alerts are supported in the iOS and Android app. Web code skips notification scheduling APIs, avoiding unsupported browser calls.
 
 ## Remaining test work
