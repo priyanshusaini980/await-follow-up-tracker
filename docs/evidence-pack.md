@@ -349,6 +349,7 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Finding and fix:** Expo Doctor found three Expo SDK package version mismatches. Updated `expo`, `expo-router`, and `expo-sqlite` to the SDK-compatible versions; added `npx expo install --check` to the Pages CI workflow.
 - **Verification:** Expo Doctor 20/20; SDK package check passed; four recurrence tests passed; lint passed; web export completed. GitHub Pages workflow will run the dependency check before build/deploy.
 - **Known audit result:** `npm audit` reports three moderate findings in Expo build tooling through `@expo/fingerprint` / `minimatch`. Expo's [SDK 58 advisory investigation](https://github.com/expo/expo/issues/52735) states the affected code is not shipped in the app; no potentially breaking override was applied. Revisit when upstream package updates are available.
+- **Accessibility craft fix:** Added missing button roles and accessible names to voice/calendar/admin/privacy/reset/agenda controls and attachment removal; increased the remove target to 44 × 44 px. A source audit reports no `Pressable` without a button role across the app's three UI files.
 - **Open craft evidence:** Participant Test sessions, standalone native builds, full native notification lifecycle tests, screen-reader checks, and very-small/large viewport checks remain pending. See [`qa-record.md`](qa-record.md).
 - **Tools/models:** Expo SDK 58 CLI and Expo Doctor, npm, GitHub Actions; model/effort details are in [`model-and-effort-discipline.md`](model-and-effort-discipline.md).
 

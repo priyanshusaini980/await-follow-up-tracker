@@ -36,11 +36,12 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - `npm test`: all 4 recurrence cases passed; `npm run lint` passed; `npx expo export --platform web` completed.
 - Added `npx expo install --check` to the Pages workflow so CI catches future SDK package drift.
 - `npm audit` reports 3 moderate findings through Expo's build tooling dependency tree (`@expo/fingerprint` / `minimatch`). Expo's [SDK 58 advisory investigation](https://github.com/expo/expo/issues/52735) says the affected tooling is not included in the production app bundle and does not constitute an app runtime vulnerability. No broad override was added because it risks breaking Expo or lint tooling; recheck after upstream SDK package updates.
+- Static control audit found missing button roles/names on voice information, agenda opening, calendar/admin/privacy information, sample reset, and attachment removal controls. Added explicit button roles and accessible labels; the attachment removal target is now at least 44 × 44 px. Source scan now finds no `Pressable` without a button role in `App.js`, `WelcomeScreen.js`, or `AuthFlow.js`.
 
 ## Remaining engineering verification
 
 - Core web flow has an isolated browser smoke record and a deployed keyboard spot check. Automated unit coverage remains narrow (four recurrence cases); participant Test sessions are still pending.
-- Standalone iOS/Android builds, platform-specific notification lifecycle behavior, screen-reader testing, and representative very-small/large viewport checks remain open. Expo Go reminder delivery is owner-reported, not a standalone build result.
+- Standalone iOS/Android builds, platform-specific notification lifecycle behavior, screen-reader testing, and representative very-small/large viewport checks remain open. Expo Go reminder delivery is owner-reported, not a standalone build result. The earlier single web keyboard spot check is not a substitute for these checks.
 
 ## Remaining test work
 
