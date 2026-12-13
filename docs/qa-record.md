@@ -28,6 +28,20 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - `npx tsc --noEmit`: not applicable; the project contains JavaScript and no `tsconfig.json`, so TypeScript printed its usage rather than type-checking the app.
 - `npx expo-doctor`: 20/20 checks passed on 2026-12-11.
 
+## Engineering verification — 2026-12-13
+
+- `npx expo install --fix` aligned Expo SDK 58 packages after Expo Doctor found version drift: `expo` `~58.1.3`, `expo-router` `~58.1.0`, and `expo-sqlite` `~58.0.19`.
+- `npx expo install --check`: dependencies up to date.
+- `npx expo-doctor`: 20/20 checks passed.
+- `npm test`: all 4 recurrence cases passed; `npm run lint` passed; `npx expo export --platform web` completed.
+- Added `npx expo install --check` to the Pages workflow so CI catches future SDK package drift.
+- `npm audit` reports 3 moderate findings through Expo's build tooling dependency tree (`@expo/fingerprint` / `minimatch`). Expo's [SDK 58 advisory investigation](https://github.com/expo/expo/issues/52735) says the affected tooling is not included in the production app bundle and does not constitute an app runtime vulnerability. No broad override was added because it risks breaking Expo or lint tooling; recheck after upstream SDK package updates.
+
+## Remaining engineering verification
+
+- Core web flow has an isolated browser smoke record and a deployed keyboard spot check. Automated unit coverage remains narrow (four recurrence cases); participant Test sessions are still pending.
+- Standalone iOS/Android builds, platform-specific notification lifecycle behavior, screen-reader testing, and representative very-small/large viewport checks remain open. Expo Go reminder delivery is owner-reported, not a standalone build result.
+
 ## Remaining test work
 
 - Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Screen-reader review, focus containment, and small/large viewport keyboard checks remain open.

@@ -30,6 +30,7 @@ jobs:
       - name: Check code
         working-directory: await-mobile
         run: |
+          npx expo install --check
           npm test
           npm run lint
       - name: Export web release

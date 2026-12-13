@@ -1,6 +1,6 @@
 # Ship — release readiness
 
-**Updated:** 2026-12-12
+**Updated:** 2026-12-13
 **Workshop date:** 2026-12-08; nominal one-month anniversary 2027-01-08 (exact organizer cutoff time/time zone not provided).
 **Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). Original workflow [48823831154](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48823831154) succeeded; the refreshed welcome release deployed in [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502). The launcher icon update deployed in [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241). The four-to-five interview status update deployed in [49089927865](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49089927865), and the live root returned HTTP 200 after that update.
 
@@ -18,6 +18,7 @@
 - [ ] Complete keyboard/accessibility spot checks and revisit Review after real user feedback.
 - [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
 - [x] Maintain the dated evidence pack and link stage artifacts.
+- [x] Align Expo SDK package versions, pass Expo Doctor 20/20, and add SDK version validation to the Pages workflow. The moderate npm audit findings are documented as Expo build-tooling advisories; see [`qa-record.md`](qa-record.md).
 
 ## Local web build
 
