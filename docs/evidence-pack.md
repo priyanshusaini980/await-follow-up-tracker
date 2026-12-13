@@ -35,12 +35,12 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 **Capability-fit summary:** [Codex capability use and fit](codex-capability-fit.md) maps Codex use to concrete artifacts across research, planning, implementation, testing, visual work, and shipping. It distinguishes participant-provided evidence from model output and records capability limits.
 
 - **Coding environment:** Codex, working in this repository.
-- **Model record:** GPT-6 Codex runtime; exact model variant and reasoning-effort setting are not surfaced in the available session record. Record the full selector values before submission.
+- **Codex thread selector (retrieved 2026-12-13):** model `gpt-6-luna`; reasoning effort `high`. These values came from Codex thread metadata for this project conversation.
 - **Implementation tools used:** Expo `create-expo-app`, Expo package installer and CLI, repository editing, Node's built-in test runner, Codex browser UI, and official Expo SDK documentation.
-- **Reasoning-effort setting:** not surfaced in the available session record; record it from the session details before submission.
+- **Scope and limits:** The metadata is thread-level, not a per-message execution log; it cannot reveal whether selectors changed during earlier turns. Image-generation tool outputs do not expose their underlying model identifiers.
 - **Checks performed:** `npm test` passed (4 recurrence cases), `npm run lint` passed, and `npx expo-doctor` reported 20/20 checks passed. Isolated web smoke checks and static export route checks passed. The owner reports Expo Go sessions on iOS and Android; no standalone native build has been run here.
 
-For each future work session, append the date, task, model identifier, reasoning-effort setting, files changed, and the relevant Codex evidence (prompt or plan, code diff, decision, and resulting artifact). The current runtime identifies as GPT-6, but the exact variant and reasoning-effort setting are not surfaced here; enter them from Codex session details before submission. Do not infer a setting.
+For each future work session, append the date, task, exact model identifier, reasoning-effort setting, files changed, and the relevant Codex evidence (prompt or plan, code diff, decision, and resulting artifact). Do not infer values when the session metadata does not expose them.
 
 ## Build decisions recorded so far
 
@@ -311,7 +311,16 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Task:** Make the actual Codex capabilities and their fit to Await easy to audit against the judging rubric.
 - **Artifact:** [`docs/codex-capability-fit.md`](codex-capability-fit.md), linked from the README and this pack.
 - **Decision:** Map only capabilities supported by existing artifacts and logged activity; summarize representative task instructions as paraphrases, distinguish human interview evidence from model output, and leave unavailable model/effort values unspecified.
-- **Tools/models:** Codex repository search and editing; GPT-6 Codex runtime, exact model variant and reasoning-effort setting not exposed.
+- **Tools/models:** Codex repository search and editing; session metadata lookup reported `gpt-6-luna` with reasoning effort `high` for this project thread. Image-generation tool model IDs remain unavailable.
+
+### 2026-12-13 — Codex model and reasoning-effort metadata recorded
+
+- **Stage:** Document
+- **Task:** Retrieve the exact Codex selector values from the desktop thread metadata rather than infer them.
+- **Evidence:** `list_threads` recent metadata for the active project thread reports model `gpt-6-luna` and `reasoningEffort: high`.
+- **Scope:** Thread-level selector state; no per-turn historical selector changes are provided. Image-generation backends still do not expose exact model IDs.
+- **Decision:** Record the confirmed Codex values and keep unavailable image-model IDs explicitly unknown.
+- **Tools/models:** Codex desktop `list_threads` metadata; model `gpt-6-luna`, reasoning effort `high`.
 
 ## Release checklist
 
@@ -324,5 +333,5 @@ For each future work session, append the date, task, model identifier, reasoning
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
 - [ ] Validate permission, schedule, reschedule, disable/cancel, and recurring reminder behavior on native devices.
 - [x] Publish and verify the web release at the URL recorded in both READMEs.
-- [x] Maintain the dated Codex evidence pack; exact model/reasoning selector details remain open if they cannot be retrieved from session details.
-- [ ] Record the exact Codex model variant and reasoning-effort setting from session details if available; do not infer them.
+- [x] Maintain the dated Codex evidence pack and record the active project thread's model `gpt-6-luna` and reasoning effort `high` from Codex metadata.
+- [x] Record the exact Codex model variant and reasoning-effort setting from session details; note that the metadata is thread-level, not per-turn.

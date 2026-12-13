@@ -281,7 +281,7 @@ function AwaitApp({ initialTab }) {
       { name: 'Build', status: 'Built', detail: 'Core local-first flow is runnable; overdue recurring dates now advance from today.' },
       { name: 'Test', status: 'Web checked', detail: 'Isolated browser smoke checks passed; participant and native-device testing remain open.' },
       { name: 'Review', status: 'Reviewed', detail: 'Desk and code-based label/contrast review recorded; post-feedback and manual keyboard/screen-reader checks remain open.' },
-      { name: 'Document', status: 'Updated', detail: 'READMEs and evidence pack include the release URL; exact model and reasoning-effort details remain open.' },
+      { name: 'Document', status: 'Updated', detail: 'READMEs and evidence pack include the release URL; Codex thread model gpt-6-luna and reasoning high are recorded.' },
       { name: 'Ship', status: 'Live web', detail: 'Public source and GitHub Pages release are deployed; the live home screen was opened in a clean browser.' },
       { name: 'Automate', status: 'Implemented', detail: 'Opt-in 9 AM local reminder scheduling and cancellation are in code; validate on native devices.' },
     ];

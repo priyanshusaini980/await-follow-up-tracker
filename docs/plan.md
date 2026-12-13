@@ -69,4 +69,4 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 **Status:** Plan drafted and date-anchored on 2026-12-11; peer flow review remains pending. Understand's 3–5 numeric interview target was met on 2026-12-13 through short-form chat sessions; outside-network validation remains open.
 **Artifact:** This document.  
-**Open inputs:** Two plan reviewers; an outside-network interview; participant usability sessions; remaining native device evidence; exact model/reasoning details.
+**Open inputs:** Two plan reviewers; outside-network interviews; participant usability sessions; remaining native device evidence; exact image-generation model IDs if the tools expose them.

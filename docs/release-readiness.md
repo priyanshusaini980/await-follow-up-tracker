@@ -16,7 +16,7 @@
 - [ ] Complete remaining Understand work and participant Test sessions; R01–R05 are five confirmed eligible adults and meet the numeric interview target through short-form chats. All were recruited through the owner's existing network; seek outside-network participants before claiming independent validation. Participant Test sessions remain open.
 - [ ] Review the plan and core flow with at least two people and record changes.
 - [ ] Complete keyboard/accessibility spot checks and revisit Review after real user feedback.
-- [ ] Record the exact Codex model variant and reasoning-effort value from session details if available; do not infer them.
+- [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
 - [x] Maintain the dated evidence pack and link stage artifacts.
 
 ## Local web build

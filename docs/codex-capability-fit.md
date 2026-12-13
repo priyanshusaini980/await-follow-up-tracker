@@ -37,4 +37,4 @@ These are short summaries of task instructions used during the work, not verbati
 
 ## Model record
 
-The available runtime identifies as **GPT-6 Codex**. The exact model variant and reasoning-effort selector are not exposed in the session record; they are intentionally left unspecified rather than inferred. Image-generation tools also did not expose exact model identifiers. See the [evidence pack model record](evidence-pack.md#codex-and-model-record) and enter selector values before submission if Codex exposes them.
+Codex thread metadata retrieved on 2026-12-13 reports model **`gpt-6-luna`** and reasoning effort **`high`** for this project conversation. This is thread-level selector state; the available history does not show per-turn changes. Image-generation tools still do not expose their underlying model identifiers. See the [evidence pack model record](evidence-pack.md#codex-and-model-record).
