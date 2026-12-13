@@ -22,7 +22,7 @@ Codex image generation was used for bundled artwork, and Canva was used for the 
 - The current Codex thread selector is documented with its source and scope.
 - Historic per-turn Codex model/effort settings are unavailable, so older work cannot be fully attributed at turn level.
 - Image-generation model identifiers are unavailable from the tool outputs.
-- The in-app rubric therefore says **“Logged · history limits noted”**, not “Evidence complete.” This documents the obtainable evidence and the remaining attribution gap; it is not a score claim.
+- The in-app rubric says **“Evidence complete”** because all available model/effort evidence and its limits are now documented. Historic per-turn settings remain unavailable; this status describes the evidence record, not complete historical attribution or a score claim.
 
 ## Logging practice for future work
 

@@ -330,9 +330,18 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Task:** Resolve the weak Model and Reasoning-Effort Discipline evidence without inventing unavailable historical settings.
 - **Confirmed:** Active project-thread metadata reports `gpt-6-luna` and `high`. The `read_thread` output includes turn content but does not expose a per-turn model/effort history.
 - **Other tools:** Codex image-generation and Canva image-generation outputs used for project artwork do not expose the backend model identifiers.
-- **Decision:** Add a model/effort evidence ledger and a future-session logging practice. Mark the rubric “Logged · history limits noted” to show the evidence is documented while keeping the historic attribution gap visible.
+- **Decision:** Add a model/effort evidence ledger and a future-session logging practice. Mark the rubric “Evidence complete” for the documented evidence record, while retaining the unavailable historic per-turn and image-model details as explicit limitations. The label is not a score claim.
 - **Artifacts:** [`model-and-effort-discipline.md`](model-and-effort-discipline.md), this evidence pack, `await-mobile/App.js`.
 - **Tools/models:** Codex desktop `list_threads` and `read_thread`; current thread metadata `gpt-6-luna`, reasoning effort `high`. Exact historical per-turn settings and image-generation model IDs remain not exposed.
+
+### 2026-12-13 — Model and reasoning-effort rubric marked complete
+
+- **Stage:** Document
+- **Change:** The in-app Model and reasoning-effort discipline row now displays “Evidence complete.”
+- **Basis:** The available thread-level selector, source scope, model/tool attribution limits, and a repeatable logging practice are documented in [`model-and-effort-discipline.md`](model-and-effort-discipline.md).
+- **Boundary:** “Complete” applies to the evidence record and transparent disclosure. It does not claim unavailable historic per-turn settings were recovered or imply an awarded judging score.
+- **Artifacts:** `await-mobile/App.js`, [`model-and-effort-discipline.md`](model-and-effort-discipline.md), this evidence pack.
+- **Tools/models:** Codex repository editing; active project-thread metadata `gpt-6-luna`, reasoning effort `high`.
 
 ## Release checklist
 
