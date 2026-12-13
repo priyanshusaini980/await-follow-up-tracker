@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Materials prepared; one short-form owner account is logged in [`understand-synthesis.md`](understand-synthesis.md). No external interview, plan review, or observed usability session has been conducted.
+**Status:** Materials prepared; one owner account and one external short-form interview are logged in [`understand-synthesis.md`](understand-synthesis.md). R01's adult eligibility is unconfirmed; additional interviews, plan reviews, and observed usability sessions remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 

@@ -8,7 +8,7 @@
 
 ## Objective
 
-Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. The product hypothesis is not yet validated with interviews.
+Build and validate a focused, local-first version of Await: a place to capture what someone is waiting on, the context, and when to follow up. One external short-form interview is now recorded; the product hypothesis remains unvalidated.
 
 ## Decisions and constraints
 
@@ -35,7 +35,7 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 ## 30-day sequence
 
-**Schedule check (2026-12-11):** The planned Understand window (Dec 8–10) elapsed without interviews. Stage 1 remains open. Conduct research now and re-sequence the remaining work inside the challenge window; do not skip validation to preserve the original dates. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
+**Schedule check (2026-12-13):** The planned Understand window (Dec 8–10) elapsed without interviews. One external short-form repair interview was gathered on Dec 13; adult eligibility is unconfirmed and more interviews remain. Stage 1 remains open. Continue research and re-sequence the remaining work inside the challenge window; do not skip validation to preserve the original dates. The calendar-month anniversary is Jan 8, 2027, but the organizer's exact cutoff is unknown.
 
 | Stage | Relative days | Work | Evidence / exit condition |
 | --- | --- | --- | --- |

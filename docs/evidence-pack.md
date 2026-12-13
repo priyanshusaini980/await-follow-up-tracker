@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed:** interview people from the intended audiences; record their actual examples, existing workarounds, and which items are most painful to track. The current examples in the app are sample records, not research findings.
+**Research still needed:** one external short-form repair interview is recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); confirm R01's adult eligibility, then interview 2–4 more eligible adults (or 3–5 if R01 is not eligible). The current app examples are sample records, not research findings.
 
 ## Lifecycle evidence
 
@@ -21,7 +21,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence to capture |
 | --- | --- | --- |
-| 1. Understand | One owner account; external research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) records one anonymous short-form owner account, including a within-three-month timeframe and estimated 1–2 hour effort cost. It is preliminary, not external validation; conduct and record 3–5 interviews. |
+| 1. Understand | Owner account plus one external short-form repair interview; more research pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01. R01 described a five-day home repair wait after a 48-hour promise; adult eligibility is unconfirmed and the full guide was not used. Confirm eligibility, then gather 2–4 more eligible interviews (or 3–5 if R01 is not eligible). |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
 | 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
@@ -105,7 +105,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Changes:** Converted the 30-day plan to dated ranges and created [`docs/field-validation-pack.md`](field-validation-pack.md) with a two-person plan walkthrough, anonymized interview/usability note templates, usability tasks, and native reminder evidence fields.
 - **Evidence boundary:** At this point no plan review, external interview, participant test, or native device session had been conducted. The new guides are preparation only; the separate owner account below is preliminary.
 - **Tools/model:** Codex repository inspection and editing; GPT-6 runtime, exact model variant/reasoning effort not exposed.
-- **Next evidence needed:** Two plan reviews; 3–5 interviews and synthesis; 3–5 usability sessions; post-feedback review; iOS/Android reminder validation; exact model/reasoning selector if available.
+- **Next evidence needed:** Two plan reviews; confirm R01's adult eligibility and complete 2–4 more eligible interviews; 3–5 usability sessions; post-feedback review; remaining iOS/Android reminder lifecycle checks; exact model/reasoning selector if available.
 
 ### 2026-12-11 — Preliminary owner account
 
@@ -239,12 +239,21 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Tools/models:** Expo Go and device-local notifications; observation supplied by the owner. Exact model identifiers are not applicable to the device event.
 - **Boundary:** Delivery is confirmed by owner report. No screenshot, notification-center inspection, reschedule, resolve/cancel, recurrence, or reboot test was supplied.
 
+### 2026-12-13 — External repair interview R01
+
+- **Stage:** Understand
+- **Method:** Five-prompt short-form chat interview about a repair wait from approximately one month earlier. The full 15-minute guide was not used; adult eligibility was not collected.
+- **Evidence:** A provider promised a technician in 48 hours; the visit took five days. The participant contacted support three times, updated a phone reminder when new dates were given, rearranged their schedule after missed visits, and repeated the issue to different representatives. The repair was completed on the visit day.
+- **Decision:** Add changing service promises and schedule disruption to the problem hypothesis. Do not infer that the participant wants an app or that Await can prevent missed appointments.
+- **Privacy boundary:** Coded R01; only an anonymous paraphrase is stored. No provider, name, address, contact details, or private messages are included.
+- **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
+
 ## Release checklist
 
 - [x] Record official lifecycle names supplied by the user on 2026-12-11.
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
-- [ ] Add real interview research and participant usability evidence; guides are prepared, but no human sessions have been conducted.
+- [ ] Add more Understand interviews and participant usability evidence; one external short-form interview is logged, but R01's adult eligibility is unconfirmed. Gather 2–4 more eligible interviews if R01 qualifies, otherwise 3–5.
 - [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.

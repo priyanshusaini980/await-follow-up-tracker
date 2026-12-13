@@ -8,7 +8,7 @@
 
 | Area | Finding | Decision / follow-up |
 | --- | --- | --- |
-| Problem fit | One anonymous short-form project-owner account describes a delayed online-shopping refund; external interview findings do not yet exist. | Keep the hypothesis unvalidated; compare with external contexts using the interview guide before adding integrations. |
+| Problem fit | The owner refund account and one external short-form repair interview describe lost time around delayed promises. R01's adult eligibility is unconfirmed; this is not broad validation. | Keep the hypothesis provisional; collect 2–4 more eligible interviews and test across contexts before adding integrations. |
 | Local-first behavior | Native records use Expo SQLite key/value storage; web records use browser local storage. | Keep offline behavior. Tell users not to store highly sensitive data because this prototype does not encrypt records. |
 | Sample data | Four generic examples appear when storage is empty and can be restored through Reset sample data. | Keep examples clearly illustrative; never cite them as research evidence. |
 | Reminder precision | Reminders are local device notifications scheduled for 9 AM after permission; they are not remote push. The owner reports the 9:00 AM alerts arrived on both Expo Go devices on 2026-12-13. | Keep copy explicit; verify reschedule, cancellation, recurrence, restart/reboot behavior, and standalone native builds. |

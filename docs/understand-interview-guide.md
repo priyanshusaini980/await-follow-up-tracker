@@ -1,7 +1,7 @@
 # Understand — interview guide
 
 **Prepared:** 2026-12-11  
-**Research status:** Not conducted. No participant findings are recorded in this guide.
+**Research status:** One external short-form chat interview (R01) is summarized in `understand-synthesis.md`; this is not the full interview protocol. Adult eligibility has not been confirmed. Additional interviews remain pending.
 
 ## Goal
 
@@ -33,7 +33,7 @@ Ask for a recent concrete example. Do not suggest a tracker, notifications, AI, 
 ## Anonymous note template
 
 ```text
-Participant code: P01 (no name)
+Participant code: R02 (increment for each interview; no name)
 Date / broad context:
 Waiting situation (general category only):
 Expected action and timing:
