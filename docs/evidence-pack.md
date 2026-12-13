@@ -290,6 +290,7 @@ For each future work session, append the date, task, model identifier, reasoning
 - **Evidence:** The agreed 7–10 day payment window stretched to about three weeks. The participant tracked commitments in phone notes/calendar and prior messages; received an initial “processing” status and a missed 3–5 working-day revised estimate; sent additional reminders; and verified receipt in bank history. They reported postponed commitments and 1–2 hours spent checking and following up.
 - **Decision:** The account reinforces cash-flow and follow-up-history friction. Record the stated preference for a dedicated tracker as interest after concept exposure, not use or adoption evidence.
 - **Sampling/privacy boundary:** R04 came through the project owner's existing network; classify the set as convenience sampling, not independent market validation. No name, client name, amount, account details, or private messages are stored; the participant consented to anonymous notes.
+- **Release verification:** Workflow [49086013063](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49086013063) passed automated tests, lint, web export, and Pages deployment; live root returned HTTP 200.
 - **Tools/models:** Codex chat interview and evidence editing; exact model variant and reasoning setting were not exposed.
 
 ## Release checklist
