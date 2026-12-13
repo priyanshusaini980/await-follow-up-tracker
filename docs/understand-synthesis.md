@@ -1,7 +1,7 @@
 # Understand — preliminary synthesis
 
 **Updated:** 2026-12-13
-**Status:** One project-owner account and one external short-form interview logged; more external research is pending. R01's adult eligibility was not recorded, so do not yet count it toward the guide's target of 3–5 adult interviews.
+**Status:** One project-owner account and two external short-form interviews logged; R02 is confirmed 18+ and consented to anonymous paraphrase. R01's adult eligibility remains unknown, so count one eligible external interview toward the 3–5 adult target; more research is pending.
 
 ## Anonymous account P01
 
@@ -26,10 +26,22 @@
 - **Researcher interpretation:** This account adds service-visit uncertainty and schedule disruption to the hypothesis. A tracker could preserve changing promises and contact history, but cannot make a provider arrive sooner or guarantee proactive updates.
 - **Privacy:** No name, provider, address, contact detail, or private message is recorded.
 
+## Anonymous external account R02
+
+- **Method/date:** Seven-prompt short-form chat interview in this chat on 2026-12-13 about an event approximately two months earlier. The participant confirmed they are 18 or older and agreed to an anonymous paraphrase in the public project notes. The full eight-question, 15-minute guide was not used.
+- **Situation:** Waiting for an organization to pay for completed work.
+- **Expectation and outcome:** Payment was expected within 15 days, but the total wait was approximately one month. The participant said it eventually arrived after multiple follow-ups; no explanation for the delay was given.
+- **Current reminder/workaround:** Recorded the expected date in a phone notepad, checked emails and messages for commitments, and manually updated a reminder when given a revised date.
+- **Follow-up experience:** The first response said payment was in internal approval without a date. A later 5–7 working-day estimate was missed, prompting another follow-up.
+- **Friction and impact:** Uncertainty made expense planning difficult; the participant postponed planned purchases and adjusted their budget. They estimated spending 1–2 hours on messages, calls, and status checks.
+- **Participant's stated preference:** In response to what they would do if it happened again, they said they would prefer an app like Await to record commitments, revised dates, reminders, communication history, and overdue payments. This is stated interest, not observed use, a usability result, or proof of future adoption.
+- **Researcher interpretation:** This account adds delayed work payments and budget-planning uncertainty to the hypothesis. A local tracker could organize commitments and reminders, but cannot confirm payment status or make an organization pay.
+- **Privacy:** No name, organization, amount, contact, account details, or private messages are recorded. The participant consented to anonymous paraphrase.
+
 ## What this changes
 
-Across these two accounts, late or changing promises led to manual follow-up and uncertainty. The impact differed: the refund account described repeated checking and temporarily unavailable money; the repair account described lost productive time, disrupted plans, and being without an appliance. A shared tracker might reduce memory and context-retrieval effort, but these accounts do not establish demand across other people or show that an app would shorten the wait. Do not add automatic service-provider syncing or imply proactive status updates; those capabilities do not exist in Await.
+Across these three accounts, late or changing promises led to manual follow-up and uncertainty. Impacts included repeated checking and temporarily unavailable money, disrupted schedules and lost productive time, and difficulty planning expenses. R02 expressed interest in a tracker after the app concept was known, so treat that as stated preference rather than independent evidence of demand. These small interviews do not establish broad demand or show that an app would shorten a wait. Do not imply automatic payment-status syncing or proactive organization updates; those capabilities do not exist in Await.
 
 ## Next evidence
 
-Confirm R01 is an adult before counting this short-form interview toward the 3–5 adult target. If eligible, recruit 2–4 more adults; otherwise recruit 3–5. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+R02 is one confirmed eligible adult interview. Confirm whether R01 is 18+; if yes, recruit 1–3 more adults to reach 3–5 total, and if not, recruit 2–4 more. Use the full interview guide across varied contexts, compare contradictions, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.

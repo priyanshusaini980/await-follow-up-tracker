@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Materials prepared; one owner account and one external short-form interview are logged in [`understand-synthesis.md`](understand-synthesis.md). R01's adult eligibility is unconfirmed; additional interviews, plan reviews, and observed usability sessions remain pending.
+**Status:** Materials prepared; one owner account and two external short-form interviews are logged in [`understand-synthesis.md`](understand-synthesis.md). R02 is a confirmed adult; R01's adult eligibility is unconfirmed. More interviews, plan reviews, and observed usability sessions remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 
@@ -23,7 +23,7 @@ Do not teach the flow before observing it. Ask the reviewer to think aloud, then
 ### Plan review note
 
 ```text
-Reviewer code: R01 (no name)
+Reviewer code: V01 (no name)
 Date / broad context:
 Recent follow-up experience? (yes/no; broad category only)
 Problem they understood (paraphrase):
