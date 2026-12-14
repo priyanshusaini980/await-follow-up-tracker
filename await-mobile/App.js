@@ -139,20 +139,21 @@ function AwaitApp({ initialTab }) {
     } catch { /* Some preview clients do not expose system notifications. */ }
   }
   async function scheduleReminder(item, force = false) {
-    if (Platform.OS === 'web') return;
+    if (Platform.OS === 'web') return false;
     await cancelReminder(item.id);
-    if ((!reminders && !force) || item.status === 'done' || daysAway(item.dueDate) < 0) return;
+    if ((!reminders && !force) || item.status === 'done' || daysAway(item.dueDate) < 0) return false;
     try {
       const permission = await Notifications.getPermissionsAsync();
       const granted = permission.granted ? permission : await Notifications.requestPermissionsAsync();
       if (!granted.granted) {
         showToast('Reminder saved. Allow notifications in device settings to receive alerts.');
-        return;
+        return false;
       }
       const when = new Date(`${item.dueDate}T09:00:00`);
-      if (when.getTime() <= Date.now()) return;
+      if (when.getTime() <= Date.now()) return false;
       await Notifications.scheduleNotificationAsync({ content: { title: 'Await: time for a follow-up', body: item.title, data: { itemId: item.id }, sound: false }, trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: 'followups' } });
-    } catch { showToast('Follow-up saved, but the device reminder could not be scheduled. Check notification permission and try again.'); }
+      return true;
+    } catch { showToast('Follow-up saved, but the device reminder could not be scheduled. Check notification permission and try again.'); return false; }
   }
   function startNew() { setEditing(null); setFormOpen(true); }
   function startEdit(item) { setSelected(null); setEditing(item); setFormOpen(true); }
@@ -160,7 +161,15 @@ function AwaitApp({ initialTab }) {
     const existing = editing;
     const item = { ...value, id: existing?.id || uid(), createdAt: existing?.createdAt || Date.now(), events: addEvent({ events: existing?.events || [] }, existing ? 'Details updated' : 'Follow-up added').events };
     setRecords(prev => existing ? prev.map(x => x.id === existing.id ? item : x) : [item, ...prev]);
-    setFormOpen(false); setEditing(null); scheduleReminder(item); showToast(existing ? 'Follow-up updated' : 'Follow-up saved');
+    setFormOpen(false); setEditing(null);
+    const checkInDate = prettyDate(item.dueDate, { month: 'short', day: 'numeric', year: 'numeric' });
+    const reminderScheduled = scheduleReminder(item);
+    showToast(existing ? `Follow-up updated · next check-in ${checkInDate}` : 'Follow-up saved');
+    if (existing && Platform.OS !== 'web' && reminders && item.status !== 'done') {
+      reminderScheduled.then(scheduled => {
+        if (scheduled) showToast(`Device reminder set for ${checkInDate} at 9:00 AM.`);
+      });
+    }
   }
   function updateStatus(item, status) {
     const label = status === 'done' ? 'Marked as resolved' : `Status changed to ${status === 'follow-up' ? 'follow-up needed' : 'waiting'}`;

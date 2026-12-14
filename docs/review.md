@@ -1,8 +1,8 @@
 # Review — product and engineering review
 
-**Review date:** 2026-12-13
-**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; welcome and responsive-layout preview plus deployed-web keyboard navigation spot check on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13; responsive web viewport and accessibility-tree spot check on 2026-12-13.
-**Not covered:** External participant review, VoiceOver/TalkBack session, formal accessibility audit, threat model, or standalone native-build review. Open checks are not recorded defects.
+**Review date:** 2026-12-14
+**Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; deployed-web keyboard navigation on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13; responsive and accessibility-tree checks on 2026-12-13; iPhone/Android screen-reader spot checks and one consented anonymous usability session on 2026-12-14.
+**Not covered:** Two-person plan review, additional usability sessions, full focus-order testing, formal accessibility audit, threat model, or standalone native-build review. Open checks are not recorded defects.
 
 ## Findings and decisions
 
@@ -21,7 +21,9 @@
 | Responsive layout | Browser viewport checks at 320×740, 768×900, and 1440×900 showed no horizontal overflow; content remained readable. | Spot check only. Test more devices, browser zoom, landscape, and assistive text scaling. |
 | Accessibility names | Source audit confirms all `Pressable` and `Switch` controls in the three UI files have explicit accessible roles/names; form fields use explicit or injected labels. | Runtime assistive-technology behavior still requires VoiceOver and TalkBack sessions. |
 | Reminder platform support | Web now labels local reminders as mobile-only and skips notification APIs. | Web browser alerts are unsupported by this implementation; iOS/Android lifecycle behavior is only partly owner-tested in Expo Go. |
+| Reschedule confirmation | T01 completed the public web core flow and expected a date-specific confirmation after editing the check-in. | The save toast now names the updated date; native success feedback also confirms the 9:00 AM device reminder only when scheduling succeeds. Additional participant feedback and a native-device observation of this message remain open. |
+| Screen readers | Owner-reported VoiceOver and TalkBack spot checks on 2026-12-14 found named navigation and form controls. | Continue broader focus-order checks; this is not a formal accessibility audit. |
 
 ## Release decision
 
-**Decision:** Public source and static web release are deployed and verified; Stage 7 Ship is complete for the web release. The challenge entry is not complete until real research, two-person plan review, participant testing, native notification checks, screen-reader/focus testing, and evidence details are recorded. This workstation has no iOS simulator or Android emulator setup. No critical data-loss issue surfaced in the isolated smoke run; that run is not a security or reliability guarantee.
+**Decision:** Public source and static web release are deployed and verified; Stage 7 Ship is complete for the web release. One anonymous usability session is recorded; the planned 3–5 sample and two-person plan review are still open. Native notification lifecycle and broader focus-order checks remain incomplete. This workstation has no iOS simulator or Android emulator setup. No critical data-loss issue surfaced in the isolated smoke run; that run is not a security or reliability guarantee.

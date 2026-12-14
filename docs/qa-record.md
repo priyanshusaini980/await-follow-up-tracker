@@ -95,3 +95,11 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 
 - After closing Expo Go from Recents and reopening Await, the owner confirmed the generic `QA reminder Android` item remained resolved.
 - This verifies persisted app state, not scheduled-notification retention or delivery after restart; those OS-level results remain unverified.
+
+## 2026-12-14 — T01 observed web usability session
+
+- **Consent/environment:** T01 consented to anonymous notes and used the public web release with fictional data. The participant's exact device and browser were not recorded.
+- **Tasks:** Correctly described Await's purpose; created a fictional refund follow-up due Dec 16; found that check-in date; changed it to Dec 17 and resolved the item. T01 confirmed creation, finding, editing, and resolution were completed without UI help.
+- **Feedback:** No confusing task step was reported. T01 expected the reminder to move to Dec 17 and the old reminder to be cancelled; a date-specific confirmation would be clearer and more reassuring.
+- **Decision/change:** The save toast now includes the updated check-in date. On native platforms, a second confirmation reports the reminder date only after scheduling succeeds.
+- **Limit:** One session is an initial signal only. It does not meet the planned 3–5 session sample or the 4-of-5 success target. The native reminder update confirmation has not yet been observed on a phone.

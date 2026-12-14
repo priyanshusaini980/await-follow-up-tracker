@@ -1,7 +1,7 @@
 # Automate — implementation record
 
-**Review date:** 2026-12-13
-**Status:** Local reminder delivery at 9:00 AM was confirmed by the owner on iPhone and Android; rescheduling, cancellation, recurrence, and background reliability checks remain open.
+**Review date:** 2026-12-14
+**Status:** Local reminder delivery at 9:00 AM was reported by the owner on iPhone and Android. App-level iPhone reschedule/repeat and Android reschedule/resolve/relaunch checks are recorded; OS queue, cancellation, repeat delivery, and post-restart alert behavior remain open.
 
 ## Workflow
 
@@ -18,6 +18,12 @@
 Code paths are in `await-mobile/App.js` (`scheduleReminder`, `cancelReminder`, `saveRecord`, and `complete`). The web smoke test verified recurring record creation and local persistence, not operating-system notification delivery. Before marking this stage fully verified, exercise enable, schedule, edit/reschedule, disable, resolve/cancel, and recurring reschedule on iOS and Android, recording OS/build and permission outcomes.
 
 The project owner confirmed an iPhone and Android device are available on 2026-12-12. In Expo Go, a generic reminder due 2026-12-13 was saved on each platform, and notifications are allowed. iOS 27.2.1 and Android 17 are recorded; Android permission was already allowed (no fresh prompt). On 2026-12-13, the owner reported that both devices displayed the reminder alert at 9:00 AM as scheduled. This confirms delivery by owner report; it does not establish rescheduling, cancellation, recurrence, or background reliability. EAS is linked to `@1saini1/await-mobile`; no standalone build has yet been produced. The run sheet is in [`native-device-checklist.md`](native-device-checklist.md). Full Xcode and Android SDK tools are still not installed, so calendar integration remains untested.
+
+### 2026-12-14 — Participant feedback on rescheduling
+
+- In a consented anonymous web usability session, T01 expected a reminder to move to the new check-in date and the old reminder to be cancelled.
+- The save confirmation now includes the updated check-in date. Native builds show a second confirmation with the scheduled date/time only after the scheduling API succeeds.
+- This UI feedback does not replace OS-level verification. Cancellation and delivery on both devices remain open.
 
 ### 2026-12-13 — Clarify web reminder support
 

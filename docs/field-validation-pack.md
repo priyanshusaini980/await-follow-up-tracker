@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Materials prepared; one owner account and five external short-form interviews are logged in [`understand-synthesis.md`](understand-synthesis.md). R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all five came through the project owner's existing network. Outside-network interviews, plan reviews, and observed usability sessions remain pending.
+**Status:** Materials prepared; one owner account, five external short-form interviews, and one observed usability session (T01) are logged. R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all five interviews came through the project owner's existing network. T01 completed all four usability tasks without UI help; the planned 3–5 person usability sample and two plan reviews remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 
@@ -78,6 +78,17 @@ Follow-up decision:
 ```
 
 The plan's success target is that at least 4 of 5 participants create an item and find its next check-in without help. It is a target, not a result. Report the actual count, task failures, and changes made; do not round a result up to the target.
+
+### 2026-12-14 — T01 usability session
+
+- **Consent:** T01 agreed to anonymous notes. No identifying information was collected.
+- **Environment:** Public GitHub Pages web release in the participant's own browser; exact device/browser not reported. Only a fictional refund follow-up was used.
+- **Task 1 — Understand:** T01 described Await as a way to track pending payments, refunds, application approvals, service requests, and replies, including deadlines.
+- **Task 2 — Create:** Completed without UI help; the fictional refund follow-up was due Dec 16, 2026.
+- **Task 3 — Find:** Located the item and reported the Dec 16, 2026 check-in without UI help.
+- **Task 4 — Edit and resolve:** Changed the date to Dec 17 and resolved the item; both actions were described as straightforward and completed without help.
+- **Friction and suggestion:** T01 reported no confusing step, but expected the reminder to move to Dec 17 and the previous reminder to be cancelled. A confirmation showing the updated reminder date would make the behavior clearer. The update toast was changed to show the next check-in date; native builds also show a reminder-set confirmation when scheduling succeeds.
+- **Result:** One participant completed all four tasks; this is an initial observation, not the planned 3–5 person sample or a 4-of-5 success result. Additional participants and plan reviews remain needed.
 
 ## Stage 8 — native reminder verification
 
