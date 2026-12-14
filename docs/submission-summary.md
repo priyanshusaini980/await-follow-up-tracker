@@ -17,11 +17,11 @@ People often wait on refunds, repairs, applications, payments, documents, or rep
 | Understand | Five adult short-form interviews meet the numeric target. Participants came through the owner's network, so this is exploratory convenience-sample evidence, not independent market validation. |
 | Plan | A dated 30-day plan and success measures are recorded. Two-person plan review remains open. |
 | Build | Expo app, local persistence, follow-up workflow, history, categories, reminders, and public web release are implemented. External integrations require setup and are labeled accordingly. |
-| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. An iPhone Expo Go smoke confirmed a generic follow-up saves and renders. Participant usability sessions and Android device checks remain open. |
-| Review | Desk review and source-level accessibility audit are recorded. Actual VoiceOver/TalkBack traversal and participant-feedback review remain open. |
+| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. Two anonymous usability sessions are logged: T01 completed all tasks without help; T02 reported all four tasks on the public web app, with assistance level not captured. The 3–5 sample target and remaining Android/native notification lifecycle checks remain open. |
+| Review | Desk review, source-level accessibility checks, and owner-reported VoiceOver/TalkBack spot checks are recorded. One participant feedback loop led to clearer date confirmation; broader review, formal accessibility audit, and plan reviews remain open. |
 | Document | README, AGENTS.md, release readiness, QA records, and this dated evidence pack are in the public repository. |
 | Ship | Public GitHub source and live GitHub Pages web release are available at the links above. Standalone mobile store builds were not produced. |
-| Automate | Local reminder scheduling is implemented. The owner reports 9:00 AM alerts on both Expo Go phones; notification lifecycle cases such as reschedule, disable, resolve, recurrence, and restart have not been fully verified. |
+| Automate | Local reminder scheduling is implemented. The owner reports 9:00 AM alerts on both Expo Go phones; an iPhone scheduling confirmation and Android reschedule/resolve/relaunch state were observed or reported. OS queue cancellation, disable/re-enable, new-alert delivery, and repeat/restart delivery remain unverified. |
 
 ## Codex and model record
 
@@ -29,4 +29,4 @@ Codex was used for repository inspection, implementation, debugging, tests, brow
 
 ## Submission boundaries
 
-Await is a local-first prototype. It supports device-local account registration and username/password login; email verification and remote account recovery are not provided. Profile fields are encrypted at rest with AES-GCM, and the password is stored as a bcrypt hash. Accounts do not sync between devices, and follow-up records remain unencrypted on-device. Calendar integration requires a development build. Native screen-reader behavior, standalone iOS/Android builds, and several notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.
+Await is a local-first prototype. It supports device-local account registration and username/password login; email verification and remote account recovery are not provided. Profile fields are encrypted at rest with AES-GCM, and the password is stored as a bcrypt hash. Accounts do not sync between devices, and follow-up records remain unencrypted on-device. Calendar integration requires a development build. Owner-reported VoiceOver/TalkBack spot checks are not a formal accessibility audit. Standalone iOS/Android builds and several OS notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.

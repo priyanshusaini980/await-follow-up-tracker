@@ -105,6 +105,13 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Verification:** Four unit tests passed, lint passed, and Expo web export completed. Pages workflow [49282140433](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49282140433) succeeded; the live root returned HTTP 200. On iPhone Expo Go, the date-specific native confirmation was observed on 2026-12-14; a participant retest of the web message remains open.
 - **Limit:** One session is an initial signal only. It does not meet the planned 3–5 session sample or the 4-of-5 success target. Native confirmation was observed separately on iPhone; participant retesting of the web copy remains open.
 
+## 2026-12-14 — T02 participant-reported web usability session
+
+- **Consent/environment:** T02 agreed to anonymous notes and reported using the public web app with fictional data. Exact device/browser and direct observation were not established.
+- **Tasks:** T02 reported completing all four core tasks (understand, create, find, edit and resolve); the report identifies Dec 14 as the original check-in and Dec 15 as the edited date. Assistance level and individual task outcomes were not captured.
+- **Confirmation:** T02's sentence about the updated date and rescheduled reminder was a paraphrase. The current web toast is “Follow-up updated · next check-in [date]”; the public web app does not schedule device-local reminders.
+- **Limit:** This is participant-reported completion, not independently observed task performance. Combined evidence is two sessions, below the planned 3–5 and insufficient to claim the 4-of-5 success target.
+
 ## 2026-12-14 — iPhone local reminder confirmation
 
 - In Expo Go on iPhone 15 Pro, edited the generic open `QA` item's check-in from Dec 15 to Dec 16, 2026.

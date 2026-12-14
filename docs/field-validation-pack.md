@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Materials prepared; one owner account, five external short-form interviews, and one observed usability session (T01) are logged. R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all five interviews came through the project owner's existing network. T01 completed all four usability tasks without UI help; the planned 3–5 person usability sample and two plan reviews remain pending.
+**Status:** Five external short-form interviews and two anonymous public-web usability sessions (T01 observed, T02 participant-reported) are logged. R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all interviews came through the project owner's existing network. T01 completed all four tasks without help; T02 reported completing all four, but assistance level was not captured. The planned 3–5 usability sample and two plan reviews remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 
@@ -89,6 +89,13 @@ The plan's success target is that at least 4 of 5 participants create an item an
 - **Task 4 — Edit and resolve:** Changed the date to Dec 17 and resolved the item; both actions were described as straightforward and completed without help.
 - **Friction and suggestion:** T01 reported no confusing step, but expected the reminder to move to Dec 17 and the previous reminder to be cancelled. A confirmation showing the updated reminder date would make the behavior clearer. The update toast was changed to show the next check-in date; native builds also show a reminder-set confirmation when scheduling succeeds.
 - **Result:** One participant completed all four tasks; this is an initial observation, not the planned 3–5 person sample or a 4-of-5 success result. Additional participants and plan reviews remain needed.
+
+### 2026-12-14 — T02 public-web usability session (participant report)
+
+- **Consent/environment:** T02 agreed to anonymous notes and reported using the public web app with fictional data. Exact browser/device and whether the session was directly observed were not recorded.
+- **Tasks:** T02 confirmed all four tasks were completed: explain Await, create a follow-up, find its date, then change the date and resolve it. The session report gave Dec 14, 2026 as the original date and Dec 15, 2026 as the new check-in date. Assistance level and task-by-task friction were not captured.
+- **Confirmation feedback:** T02 paraphrased the confirmation as saying the check-in changed to Dec 15 and the reminder was rescheduled. This was explicitly a paraphrase, not a verbatim UI quote. The current web release displays “Follow-up updated · next check-in [date]”; web reminders are not device notifications.
+- **Result:** Two participants now report completing the core tasks; only T01 has detailed unaided task evidence. This remains an early signal, not the planned 3–5 sample or a 4-of-5 success result. Recruit another participant and record help level and task outcomes individually.
 
 ## Stage 8 — native reminder verification
 
