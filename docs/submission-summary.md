@@ -1,0 +1,32 @@
+# Await — submission summary
+
+**Build challenge:** 1-Month Build Challenge  
+**Workshop date:** December 8, 2026  
+**Runnable release:** [Open Await](https://priyanshusaini980.github.io/await-follow-up-tracker/)  
+**Public source:** [GitHub repository](https://github.com/priyanshusaini980/await-follow-up-tracker)  
+**Evidence:** [Eight-stage evidence pack](evidence-pack.md)
+
+## The problem and build
+
+People often wait on refunds, repairs, applications, payments, documents, or replies, then spend time remembering when to check in and what they have already tried. Await is a local-first follow-up tracker that puts the expected date, status, progress, and contact history in one place. On iOS and Android it can schedule opt-in 9:00 AM device-local reminders; it does not send remote push notifications. A responsive web release is available for review.
+
+## Lifecycle evidence
+
+| Stage | Evidence and status |
+| --- | --- |
+| Understand | Five adult short-form interviews meet the numeric target. Participants came through the owner's network, so this is exploratory convenience-sample evidence, not independent market validation. |
+| Plan | A dated 30-day plan and success measures are recorded. Two-person plan review remains open. |
+| Build | Expo app, local persistence, follow-up workflow, history, categories, reminders, and public web release are implemented. External integrations require setup and are labeled accordingly. |
+| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. An iPhone Expo Go smoke confirmed a generic follow-up saves and renders. Participant usability sessions and Android device checks remain open. |
+| Review | Desk review and source-level accessibility audit are recorded. Actual VoiceOver/TalkBack traversal and participant-feedback review remain open. |
+| Document | README, AGENTS.md, release readiness, QA records, and this dated evidence pack are in the public repository. |
+| Ship | Public GitHub source and live GitHub Pages web release are available at the links above. Standalone mobile store builds were not produced. |
+| Automate | Local reminder scheduling is implemented. The owner reports 9:00 AM alerts on both Expo Go phones; notification lifecycle cases such as reschedule, disable, resolve, recurrence, and restart have not been fully verified. |
+
+## Codex and model record
+
+Codex was used for repository inspection, implementation, debugging, tests, browser smoke checks, accessibility source review, visual assets, and evidence writing. The current project-thread metadata reports **gpt-6-luna** with **high** reasoning effort. This is thread-level metadata, not a per-message execution log; historical selector changes and image-generation model identifiers are unavailable. Limits and artifact mapping are documented in [Codex capability fit](codex-capability-fit.md) and [Model and effort discipline](model-and-effort-discipline.md).
+
+## Submission boundaries
+
+Await is a working prototype, not a production account service. Supabase email authentication requires live configuration; email OTP delivery remains on hold until a sending domain is registered. Records are stored on-device and are not encrypted by this prototype. Calendar integration requires a development build. Native screen-reader behavior, standalone iOS/Android builds, and several notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.
