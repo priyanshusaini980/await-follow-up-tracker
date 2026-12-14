@@ -3,7 +3,7 @@
 **Date:** 2026-12-11  
 **Scope:** Isolated web smoke test and focused recurrence unit tests.  
 **Environment:** Expo web preview at `http://127.0.0.1:8082/` on an isolated `127.0.0.1` origin, plus the exported static build served from `await-mobile/dist/` at `http://127.0.0.1:8099/`. The isolated origins have separate browser storage from the user's `localhost` app tab.  
-**Evidence boundary:** No participant usability study, standalone iOS/Android build, screen-reader session, formal accessibility audit, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`. Open checks are unverified coverage, not confirmed bugs.
+**Evidence boundary:** An owner-observed iPhone VoiceOver spot check is recorded below; Android TalkBack and formal accessibility audit remain open. No participant usability study, standalone iOS/Android build, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`. Open checks are unverified coverage, not confirmed bugs.
 
 ## Browser smoke checks
 
@@ -78,3 +78,9 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 
 - Reviewed `await-mobile/App.js`: scheduling first cancels existing scheduled alerts for the same item, then checks the local-reminder preference, resolved status, and due date before requesting permission and scheduling the 9:00 AM alert. Resolving or deleting an item calls cancellation; resolving a repeating item also schedules the next occurrence. Turning reminders off cancels alerts for open and closed records; turning them on reschedules open records.
 - No missing app-level branch was found in this source review. The Expo notification queue and operating-system delivery were not inspected; the iPhone and Android runtime checks listed in `docs/native-device-checklist.md` remain open.
+
+## 2026-12-14 — iPhone VoiceOver spot check
+
+- **Environment:** Owner-operated iPhone 15 Pro with VoiceOver enabled; Await open in Expo Go.
+- **Observed announcements:** The home headline was spoken. The Agenda action was announced by name as a button. The bottom navigation labels were reported as Home, Calendar, Activity, Insight, and More. The new-follow-up title input had its field name and was identified as a text field. The remaining date, repeat, notes, and Save controls were reported to have clear names and roles.
+- **Limit:** Results were reported by the owner while operating the phone; no audio recording was captured. Android TalkBack, focus order beyond this path, and formal accessibility review remain open.

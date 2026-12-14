@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, and background/foreground persistence were observed. OS notification queue, cancellation, delivery after app restart, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, and a VoiceOver spot check were observed. OS notification queue, cancellation, delivery after app restart, Android lifecycle, TalkBack, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -109,3 +109,10 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Resolve recurring item:** Marked the original resolved. The app showed “Closed; next reminder created”; the closed count increased, and a new open occurrence due Dec 16 appeared with 0% progress.
 - **Background/foreground:** Opened iOS App Switcher and returned to Await. The resolved record and Dec 16 occurrence remained visible. The app was not force-closed or rebooted.
 - **Boundary:** These observations verify the app's save/edit/recurrence/list flow and background/foreground persistence. The iOS scheduled-notification queue was not inspected, so old-alert cancellation, exactly-one-new-alert scheduling, and delivery at 9:00 AM remain unverified. Reminder disable/re-enable, non-recurring resolve cancellation, force-close/reboot delivery, Android lifecycle, VoiceOver/TalkBack, and standalone builds remain open.
+
+### 2026-12-14 — iPhone VoiceOver spot check
+
+- **Environment:** Owner-operated iPhone 15 Pro with VoiceOver enabled; Await open in Expo Go.
+- **Home/navigation:** VoiceOver spoke the home headline, announced the Agenda action as a named button, and spoke the bottom navigation labels as Home, Calendar, Activity, Insight, and More.
+- **New follow-up form:** The title field was announced by name and as a text field. The owner reports the date, repeat, notes, and Save controls also had clear names and roles. No record was submitted during this check.
+- **Limit:** Owner-reported observations without an audio recording. Android TalkBack and broader screen-reader traversal remain to be checked.
