@@ -286,7 +286,7 @@ function AwaitApp({ initialTab }) {
       { name: 'Understand', status: 'Target met', detail: 'Five adult short-form interviews and a synthesis are logged. All came through the owner’s network, so independent market validation remains open.' },
       { name: 'Plan', status: 'Drafted', detail: 'Workshop date Dec 8, 2026; roadmap in docs/plan.md. Two-person flow review remains pending.' },
       { name: 'Build', status: 'Built', detail: 'Core local-first flow is runnable; overdue recurring dates now advance from today.' },
-      { name: 'Test', status: 'Web + iOS smoke', detail: 'Web smoke and an iPhone Expo Go item-save smoke passed; participant, Android, and reminder-lifecycle checks remain open.' },
+      { name: 'Test', status: 'Web + iOS smoke', detail: 'Web smoke passed. On iPhone Expo Go, a generic item saved, rescheduled, resolved, and created its next occurrence; Android lifecycle, OS notification queue, screen-reader, and participant checks remain open.' },
       { name: 'Review', status: 'Reviewed', detail: 'Desk and code-based label/contrast review recorded; post-feedback and manual keyboard/screen-reader checks remain open.' },
       { name: 'Document', status: 'Updated', detail: 'Evidence pack records Codex thread model gpt-6-luna and reasoning high, with historical per-turn and image-model limits stated.' },
       { name: 'Ship', status: 'Live web', detail: 'Public source and GitHub Pages release are deployed; the live home screen was opened in a clean browser.' },

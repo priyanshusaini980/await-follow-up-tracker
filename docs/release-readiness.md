@@ -9,13 +9,13 @@
 - [x] Obtain user approval and make `priyanshusaini980/await-follow-up-tracker` public.
 - [x] Push the source, root `AGENTS.md`, app instructions, and evidence pack to the public repository.
 - [x] Scan tracked project files for common secret/private-key patterns; no matches found. There are no participant notes in the repository. Public commit author email uses GitHub's no-reply address.
-- [ ] Build and run the native app on devices/development builds; record outcomes. The owner reports opening the Expo Go session on iPhone (iOS 27.2.1) and Android 17, allowing notifications, saving generic test items, and receiving both 9:00 AM alerts on 2026-12-13. On 2026-12-14, an iPhone 15 Pro Expo Go session independently confirmed the app opened and saved a generic follow-up. No standalone native build or launcher icon appearance is verified. This workstation lacks full Xcode/Android SDK tools.
-- [ ] Complete remaining native reminder lifecycle checks (reschedule, cancel, recurrence, reliability) using [`native-device-checklist.md`](native-device-checklist.md); basic scheduled delivery is owner-confirmed on both phones.
+- [x] Run the Expo Go app on iPhone and Android and record the basic outcomes. The owner reports both opened, saved generic items, and delivered their 9:00 AM alerts on 2026-12-13. On 2026-12-14, iPhone 15 Pro testing also confirmed save, reschedule, recurring resolution, and next-occurrence creation. Standalone builds and launcher-icon appearance were not produced; the challenge's runnable web release is live.
+- [ ] Finish native reminder verification using [`native-device-checklist.md`](native-device-checklist.md). iPhone app-level reschedule/resolve/repeat flows passed on 2026-12-14, but OS queued-notification inspection, cancel-on-resolve, disabling reminders, force-close/restart delivery, and repeat delivery remain unverified. Android's earlier save and delivery are owner-reported; lifecycle cases were not checked.
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete remaining Understand work and participant Test sessions; R01–R05 are five confirmed eligible adults and meet the numeric interview target through short-form chats. All were recruited through the owner's existing network; seek outside-network participants before claiming independent validation. Participant Test sessions remain open.
 - [ ] Review the plan and core flow with at least two people and record changes.
-- [ ] Complete keyboard/accessibility spot checks and revisit Review after real user feedback.
+- [x] Complete web keyboard navigation and source/DOM accessibility spot checks. Manual VoiceOver/TalkBack and user-feedback review remain open.
 - [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
 - [x] Maintain the dated evidence pack and link stage artifacts.
 - [x] Align Expo SDK package versions, pass Expo Doctor 20/20, and add SDK version validation to the Pages workflow. The moderate npm audit findings are documented as Expo build-tooling advisories; see [`qa-record.md`](qa-record.md).

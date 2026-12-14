@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. An iPhone smoke run on 2026-12-14 confirmed a generic follow-up saved and appeared in the list. OS notification scheduling, rescheduling, cancellation, recurrence completion, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, and background/foreground persistence were observed. OS notification queue, cancellation, delivery after app restart, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -100,3 +100,12 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Test item:** Generic `Qa lifecycle ios`, check-in Dec 17, 2026; repeat interval 1 day; default reminder time 9:00 AM.
 - **Observed:** “Follow-up saved” appeared, open count increased from 6 to 7, and the item appeared in the filtered Home list. This verifies native app launch, form save, and list rendering on iPhone.
 - **Not observed:** OS scheduled-notification list/delivery, item detail/edit, reschedule, disable/cancel, resolving a recurring item, restart persistence, VoiceOver, or standalone build behavior. No reminder pass is claimed from the save toast alone.
+
+### 2026-12-14 — iPhone reschedule and recurrence flow
+
+- **Environment:** iPhone 15 Pro in iPhone Mirroring; owner-reported iOS 27.2.1; Await running in Expo Go. This was a development session, not a standalone build.
+- **Test item:** Synthetic `Qa lifecycle ios`, initially due Dec 17, 2026, repeating every 1 day, with the 9:00 AM reminder setting.
+- **Reschedule:** Changed the check-in to Dec 15 using the Tomorrow control and saved. The app showed “Follow-up updated,” and the detail view showed Dec 15 and the 9:00 AM reminder. No scheduling-error message appeared.
+- **Resolve recurring item:** Marked the original resolved. The app showed “Closed; next reminder created”; the closed count increased, and a new open occurrence due Dec 16 appeared with 0% progress.
+- **Background/foreground:** Opened iOS App Switcher and returned to Await. The resolved record and Dec 16 occurrence remained visible. The app was not force-closed or rebooted.
+- **Boundary:** These observations verify the app's save/edit/recurrence/list flow and background/foreground persistence. The iOS scheduled-notification queue was not inspected, so old-alert cancellation, exactly-one-new-alert scheduling, and delivery at 9:00 AM remain unverified. Reminder disable/re-enable, non-recurring resolve cancellation, force-close/reboot delivery, Android lifecycle, VoiceOver/TalkBack, and standalone builds remain open.

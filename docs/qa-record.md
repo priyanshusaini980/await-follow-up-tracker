@@ -57,3 +57,13 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - Verify standalone iOS and Android builds, local notification rescheduling/cancellation, native document/photo selection, and calendar editing on devices or development builds. The owner reports that synthetic reminders delivered at 9:00 AM on both phones in Expo Go on 2026-12-13; iOS 27.2.1 and Android 17 are recorded. Android permission was already allowed before the test.
 - This workstation selects Xcode Command Line Tools, not full Xcode; `simctl`, Android `adb`, and emulator tools are unavailable. EAS is authenticated, but no builds exist and cloud simulator availability is false on the current plan. Calendar testing needs a development build. See [`native-device-checklist.md`](native-device-checklist.md).
 - No current screen-reader results exist. Run VoiceOver and TalkBack checks on physical devices, then record actual outcomes rather than treating this gap as a defect.
+
+## iOS native lifecycle smoke — 2026-12-14
+
+- **Platform:** iPhone 15 Pro in iPhone Mirroring; iOS 27.2.1 reported by the owner; Expo Go, not a standalone build.
+- **Reschedule:** Changed the synthetic daily `Qa lifecycle ios` follow-up from Dec 17 to Dec 15. “Follow-up updated” appeared, and the item detail showed Dec 15 with the 9:00 AM reminder setting.
+- **Resolve/repeat:** Marked it resolved. The closed count increased, “Closed; next reminder created” appeared, and a fresh occurrence due Dec 16 was visible.
+- **Background/foreground:** The two records remained visible after opening iOS App Switcher and returning to Await. The app was not force-closed.
+- **Limit:** This verifies the app's edit and recurrence UI flow, not the OS notification queue, cancellation, exact delivery, force-close/reboot, or Android lifecycle. VoiceOver/TalkBack and participant sessions remain open.
+- **Web account smoke:** A synthetic registration on the isolated local web origin entered the Await workspace. Username/password re-login and direct encrypted-storage inspection were not completed.
+- **Automated checks:** `npm test` passed 4/4 recurrence cases, `npm run lint` passed, `npx expo install --check` reported dependencies up to date, `npx expo-doctor` passed 20/20 checks, and Expo web export completed.

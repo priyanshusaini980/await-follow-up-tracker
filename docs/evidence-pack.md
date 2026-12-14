@@ -408,6 +408,14 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Stage:** Build / Document
 - **Request:** Simplify sign-up to name, phone, email, username, date of birth (`MM/DD/YY`), and password; sign in with username and password.
 - **Change:** Replaced email OTP screens with one-screen registration and username/password login. Registration enters Await immediately. Profile fields are encrypted with AES-GCM before local storage; native keys use SecureStore, while web uses a non-extractable CryptoKey in IndexedDB. Passwords are stored as bcrypt hashes.
-- **Boundary:** No remote auth provider or email delivery is used. One account is supported per device/browser profile; data does not sync, and password recovery is not available. The browser key is not hardware-backed, and follow-up records remain unencrypted. `npm run lint` and `npx expo export --platform web` passed after the encryption change. Pages workflow run #50 succeeded; the live URL returned HTTP 200 and its bundle contained the new account fields. Account creation, login, and encryption/decryption have not been manually exercised on a device or browser.
+- **Boundary:** No remote auth provider or email delivery is used. One account is supported per device/browser profile; data does not sync, and password recovery is not available. The browser key is not hardware-backed, and follow-up records remain unencrypted. `npm run lint` and `npx expo export --platform web` passed after the encryption change. Pages workflow run #50 succeeded; the live URL returned HTTP 200 and its bundle contained the new account fields. A synthetic local browser registration entered the workspace; username/password re-login and direct ciphertext readback remain unverified.
 - **Artifacts:** `await-mobile/src/components/AuthFlow.js`, `await-mobile/src/lib/auth.js`, `await-mobile/src/components/WelcomeScreen.js`, `await-mobile/App.js`, [`account-auth-setup.md`](account-auth-setup.md), and both READMEs.
 - **Tools/models:** Codex editing, Expo SDK 58 CLI for `expo-crypto` and `expo-secure-store`, npm for `bcryptjs` and removal of unused Supabase auth packages; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-14 — iPhone reschedule, resolve, and repeat smoke
+
+- **Stages:** Test / Automate
+- **Environment:** iPhone 15 Pro, owner-reported iOS 27.2.1, active Expo Go project tunnel.
+- **Observed:** Edited synthetic `Qa lifecycle ios` from Dec 17 to Dec 15 and saw “Follow-up updated”; marked the daily recurring item resolved and saw “Closed; next reminder created”; the next open occurrence due Dec 16 appeared. Returning from iOS App Switcher retained both records.
+- **Boundary:** App-level edit, recurrence, and background/foreground persistence passed. This did not inspect the iOS notification queue or prove cancellation/delivery; force-close/reboot, Android lifecycle, screen-reader, and participant checks remain open.
+- **Tools/models:** iPhone Mirroring, Expo Go, Codex; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
