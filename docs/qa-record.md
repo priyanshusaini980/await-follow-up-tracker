@@ -112,6 +112,11 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Confirmation:** T02's sentence about the updated date and rescheduled reminder was a paraphrase. The current web toast is “Follow-up updated · next check-in [date]”; the public web app does not schedule device-local reminders.
 - **Limit:** This is participant-reported completion, not independently observed task performance. Combined evidence is two sessions, below the planned 3–5 and insufficient to claim the 4-of-5 success target.
 
+## 2026-12-14 — T03 access-blocked attempt (not counted)
+
+- T03 agreed to anonymous notes but could not locate Await among open browser tabs. They described Await's intended purpose, but did not interact with the interface or attempt the four tasks.
+- The public URL was independently verified to return HTTP 200 and a clickable direct link was provided for retry. Until the participant confirms the page opened and completes tasks, this remains an access-blocked attempt excluded from usability completion and success counts.
+
 ## 2026-12-14 — iPhone local reminder confirmation
 
 - In Expo Go on iPhone 15 Pro, edited the generic open `QA` item's check-in from Dec 15 to Dec 16, 2026.

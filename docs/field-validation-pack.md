@@ -97,6 +97,12 @@ The plan's success target is that at least 4 of 5 participants create an item an
 - **Confirmation feedback:** T02 paraphrased the confirmation as saying the check-in changed to Dec 15 and the reminder was rescheduled. This was explicitly a paraphrase, not a verbatim UI quote. The current web release displays “Follow-up updated · next check-in [date]”; web reminders are not device notifications.
 - **Result:** Two participants now report completing the core tasks; only T01 has detailed unaided task evidence. This remains an early signal, not the planned 3–5 sample or a 4-of-5 success result. Recruit another participant and record help level and task outcomes individually.
 
+### 2026-12-14 — T03 access-blocked attempt (not counted)
+
+- **Consent/context:** T03 agreed to anonymous notes and received the public web release link.
+- **Result:** T03 could describe Await's intended purpose but reported they could not locate the app among their browser tabs; no create, find, edit, or resolve task was attempted. Do not count this as a usability session or evidence of product comprehension, because the participant did not experience the interface.
+- **Follow-up:** The public URL was independently checked and returned HTTP 200; a clickable direct link was provided for retry. The retry outcome is pending. Keep this attempt separate from task completion metrics.
+
 ## Stage 8 — native reminder verification
 
 Use the checklists in [`automation-record.md`](automation-record.md) and [`qa-record.md`](qa-record.md) on supported iOS and Android builds. Record device/OS version, app build type, permission choice, reminder delivery time, reschedule/cancel result, and recurrence result. Use synthetic follow-ups and dates. Do not mark device-local notifications as remote push. If a platform cannot be tested, record it as not run and why.
