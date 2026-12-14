@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, and a VoiceOver spot check were observed. OS notification queue, cancellation, delivery after app restart, Android lifecycle, TalkBack, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, and Android TalkBack spot checks were observed. OS notification queue, cancellation, delivery after app restart, Android reminder lifecycle, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -116,3 +116,9 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Home/navigation:** VoiceOver spoke the home headline, announced the Agenda action as a named button, and spoke the bottom navigation labels as Home, Calendar, Activity, Insight, and More.
 - **New follow-up form:** The title field was announced by name and as a text field. The owner reports the date, repeat, notes, and Save controls also had clear names and roles. No record was submitted during this check.
 - **Limit:** Owner-reported observations without an audio recording. Android TalkBack and broader screen-reader traversal remain to be checked.
+
+### 2026-12-14 — Android TalkBack spot check
+
+- **Environment:** Owner-operated Android phone with TalkBack enabled; Await open in Expo Go.
+- **Observed:** The owner reports that the navigation, new-follow-up form fields, and Save control all had clear spoken names and roles. No data was entered or saved during this check.
+- **Limit:** Owner report without an audio recording. This spot check does not cover full focus order, device notification lifecycle, or a formal accessibility audit.

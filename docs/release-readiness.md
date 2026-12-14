@@ -15,7 +15,7 @@
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [ ] Complete remaining Understand work and participant Test sessions; R01–R05 are five confirmed eligible adults and meet the numeric interview target through short-form chats. All were recruited through the owner's existing network; seek outside-network participants before claiming independent validation. Participant Test sessions remain open.
 - [ ] Review the plan and core flow with at least two people and record changes.
-- [x] Complete web keyboard navigation and source/DOM accessibility spot checks; record an owner-observed iPhone VoiceOver spot check on 2026-12-14. Android TalkBack and user-feedback review remain open.
+- [x] Complete web keyboard navigation and source/DOM accessibility spot checks, plus owner-observed iPhone VoiceOver and Android TalkBack spot checks on 2026-12-14. Formal accessibility and user-feedback reviews remain open.
 - [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
 - [x] Maintain the dated evidence pack and link stage artifacts.
 - [x] Align Expo SDK package versions, pass Expo Doctor 20/20, and add SDK version validation to the Pages workflow. The moderate npm audit findings are documented as Expo build-tooling advisories; see [`qa-record.md`](qa-record.md).

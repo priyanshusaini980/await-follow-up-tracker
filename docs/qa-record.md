@@ -3,7 +3,7 @@
 **Date:** 2026-12-11  
 **Scope:** Isolated web smoke test and focused recurrence unit tests.  
 **Environment:** Expo web preview at `http://127.0.0.1:8082/` on an isolated `127.0.0.1` origin, plus the exported static build served from `await-mobile/dist/` at `http://127.0.0.1:8099/`. The isolated origins have separate browser storage from the user's `localhost` app tab.  
-**Evidence boundary:** An owner-observed iPhone VoiceOver spot check is recorded below; Android TalkBack and formal accessibility audit remain open. No participant usability study, standalone iOS/Android build, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`. Open checks are unverified coverage, not confirmed bugs.
+**Evidence boundary:** Owner-observed iPhone VoiceOver and Android TalkBack spot checks are recorded below; a formal accessibility audit remains open. No participant usability study, standalone iOS/Android build, or security test was performed. The owner-reported Expo Go reminder delivery is recorded in `native-device-checklist.md`. Open checks are unverified coverage, not confirmed bugs.
 
 ## Browser smoke checks
 
@@ -52,11 +52,11 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 
 ## Remaining test work
 
-- Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Screen-reader review and focus containment remain open.
+- Keyboard navigation spot check on the deployed web build passed on 2026-12-12 after the modal close control received an accessible name. Owner-reported VoiceOver and TalkBack spot checks are recorded on 2026-12-14; broader focus-order review and formal accessibility audit remain open.
 - Run the same core tasks with 3–5 participants and log anonymous observations in the Understand/Test records.
 - Verify standalone iOS and Android builds, local notification rescheduling/cancellation, native document/photo selection, and calendar editing on devices or development builds. The owner reports that synthetic reminders delivered at 9:00 AM on both phones in Expo Go on 2026-12-13; iOS 27.2.1 and Android 17 are recorded. Android permission was already allowed before the test.
 - This workstation selects Xcode Command Line Tools, not full Xcode; `simctl`, Android `adb`, and emulator tools are unavailable. EAS is authenticated, but no builds exist and cloud simulator availability is false on the current plan. Calendar testing needs a development build. See [`native-device-checklist.md`](native-device-checklist.md).
-- No current screen-reader results exist. Run VoiceOver and TalkBack checks on physical devices, then record actual outcomes rather than treating this gap as a defect.
+- The physical-device screen-reader spot checks have owner-reported results; continue broader traversal if time allows and record actual outcomes rather than treating any untested area as a defect.
 
 ## iOS native lifecycle smoke — 2026-12-14
 
@@ -84,3 +84,9 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Environment:** Owner-operated iPhone 15 Pro with VoiceOver enabled; Await open in Expo Go.
 - **Observed announcements:** The home headline was spoken. The Agenda action was announced by name as a button. The bottom navigation labels were reported as Home, Calendar, Activity, Insight, and More. The new-follow-up title input had its field name and was identified as a text field. The remaining date, repeat, notes, and Save controls were reported to have clear names and roles.
 - **Limit:** Results were reported by the owner while operating the phone; no audio recording was captured. Android TalkBack, focus order beyond this path, and formal accessibility review remain open.
+
+## 2026-12-14 — Android TalkBack spot check
+
+- **Environment:** Owner-operated Android phone with TalkBack enabled; Await open in Expo Go.
+- **Observed:** The owner reports that the navigation controls, follow-up form fields, and Save control were all announced with clear names and roles. No record was submitted during this check.
+- **Limit:** Owner report without an audio recording. Focus-order coverage beyond the traversed path and formal accessibility review remain open.
