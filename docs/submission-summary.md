@@ -20,7 +20,7 @@ People often wait on refunds, repairs, applications, payments, documents, or rep
 | Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. Three anonymous usability sessions are logged: T01 was observed and unaided; T02 reported all four tasks with assistance level unknown; T03 reported all four live-web tasks unaided. The 4-of-5 success target and native notification lifecycle checks remain open. |
 | Review | Desk review, source-level accessibility checks, and owner-reported VoiceOver/TalkBack spot checks are recorded. T01 feedback led to date-specific confirmation; T03 suggested alternative wording. Broader review, formal accessibility audit, and plan reviews remain open. |
 | Document | README, AGENTS.md, release readiness, QA records, and this dated evidence pack are in the public repository. |
-| Ship | Public GitHub source and live GitHub Pages web release are available at the links above. Standalone mobile store builds were not produced. |
+| Ship | Public GitHub source and live GitHub Pages web release are available at the links above; latest workflow run [49313712410](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49313712410) succeeded. Standalone mobile store builds were not produced. |
 | Automate | Local reminder scheduling is implemented. The owner reports 9:00 AM alerts on both Expo Go phones; an iPhone scheduling confirmation and Android reschedule/resolve/relaunch state were observed or reported. OS queue cancellation, disable/re-enable, new-alert delivery, and repeat/restart delivery remain unverified. |
 
 ## Codex and model record
