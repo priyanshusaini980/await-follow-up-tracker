@@ -386,9 +386,9 @@ For each future work session, append the date, task, exact model identifier, rea
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
 - [ ] Complete remaining Understand work and participant usability evidence; five confirmed eligible external short-form interviews (R01–R05) meet the numeric target, but all came through the project owner's existing network. Recruit outside that network before calling it independent validation. Two usability sessions are logged (one observed, one participant-reported); continue to the planned 3–5 sample and don't claim the 4-of-5 success target yet.
-- [ ] Complete a post-feedback review and keyboard/accessibility spot checks.
+- [x] Complete web keyboard/accessibility spot checks and owner-reported VoiceOver/TalkBack spot checks; the formal audit and two-person plan review remain open.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
-- [ ] Run the app on iOS and Android and record the results. This machine has command-line tools but no full Xcode/simulator and no Android `adb`/emulator setup; use a configured device or development-build environment.
+- [x] Run the app on iOS and Android through Expo Go and record owner-observed outcomes. Standalone native builds were not created; additional OS notification lifecycle checks remain open.
 - [ ] Validate permission, schedule, reschedule, disable/cancel, and recurring reminder behavior on native devices.
 - [x] Publish and verify the web release at the URL recorded in both READMEs.
 - [x] Maintain the dated Codex evidence pack and record the active project thread's model `gpt-6-luna` and reasoning effort `high` from Codex metadata.
@@ -419,3 +419,11 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Observed:** Edited synthetic `Qa lifecycle ios` from Dec 17 to Dec 15 and saw “Follow-up updated”; marked the daily recurring item resolved and saw “Closed; next reminder created”; the next open occurrence due Dec 16 appeared. Returning from iOS App Switcher retained both records.
 - **Boundary:** App-level edit, recurrence, and background/foreground persistence passed. This did not inspect the iOS notification queue or prove cancellation/delivery; force-close/reboot, Android lifecycle, screen-reader, and participant checks remain open.
 - **Tools/models:** iPhone Mirroring, Expo Go, Codex; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-14 — T02 usability report and evidence reconciliation
+
+- **Stage:** Test / Review / Document
+- **Evidence:** T02 consented to anonymous notes and reported completing all four core tasks on the public web app with fictional data. The report named Dec 14 as the old date and Dec 15 as the new date. Exact device/browser, direct observation, and assistance level were not captured. T02 clarified the date-update sentence was a paraphrase, not a verbatim quote.
+- **Decision:** Record T02 as participant-reported completion; retain T01 as the only detailed unaided task record. The public web app's current toast says “Follow-up updated · next check-in [date]”; it does not schedule device notifications. Do not count T02 as a separately observed confirmation of the rendered toast.
+- **Changes:** Updated README, submission summary, QA record, field validation pack, release readiness, and this evidence pack to consistently report two sessions and the remaining sample/review limitations.
+- **Tools/models:** Codex repository editing, Git diff review, Git commit/push; thread metadata records `gpt-6-luna`, reasoning effort `high`.
