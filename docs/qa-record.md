@@ -90,3 +90,8 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Environment:** Owner-operated Android phone with TalkBack enabled; Await open in Expo Go.
 - **Observed:** The owner reports that the navigation controls, follow-up form fields, and Save control were all announced with clear names and roles. No record was submitted during this check.
 - **Limit:** Owner report without an audio recording. Focus-order coverage beyond the traversed path and formal accessibility review remain open.
+
+## 2026-12-14 — Android app-state relaunch check
+
+- After closing Expo Go from Recents and reopening Await, the owner confirmed the generic `QA reminder Android` item remained resolved.
+- This verifies persisted app state, not scheduled-notification retention or delivery after restart; those OS-level results remain unverified.

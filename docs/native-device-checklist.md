@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, Android TalkBack, and Android app-level reschedule/resolution were observed or owner-reported. OS notification queue, cancellation, delivery after app restart, Android repeat/restart lifecycle, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, Android TalkBack, Android app-level reschedule/resolution, and Android app-state persistence after closing and reopening Expo Go were observed or owner-reported. OS notification queue, cancellation, delivery after app restart, Android repeat behavior, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -129,3 +129,9 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Test item:** Generic `QA reminder Android`; the owner reported editing the check-in date to tomorrow and then resolving the item.
 - **Observed:** The owner reported “all clear,” with the reschedule and resolution actions completing without an app error.
 - **Limit:** No screen recording or OS scheduled-notification queue was inspected. This is app-level evidence only; cancellation, repeat delivery, force-close/restart behavior, and exact alert delivery remain unverified.
+
+### 2026-12-14 — Android app relaunch persistence
+
+- **Environment:** Owner-operated Android phone; Await reopened in Expo Go after the app was closed from Recents.
+- **Observed:** The owner confirmed the generic `QA reminder Android` item still appeared resolved after relaunch.
+- **Limit:** No notification-queue inspection or post-restart alert delivery was observed. This verifies saved app state only.
