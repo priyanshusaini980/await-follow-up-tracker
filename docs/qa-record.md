@@ -73,3 +73,8 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - GitHub Actions Pages workflow [49245714980](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49245714980) completed successfully for commit `e18643e`.
 - The deployed root `https://priyanshusaini980.github.io/await-follow-up-tracker/` returned HTTP 200 after the deployment.
 - The current runnable web release and repository evidence pack are available publicly. This does not close the physical-device, screen-reader, or participant review items in `docs/release-readiness.md`.
+
+## 2026-12-14 — Reminder lifecycle implementation review
+
+- Reviewed `await-mobile/App.js`: scheduling first cancels existing scheduled alerts for the same item, then checks the local-reminder preference, resolved status, and due date before requesting permission and scheduling the 9:00 AM alert. Resolving or deleting an item calls cancellation; resolving a repeating item also schedules the next occurrence. Turning reminders off cancels alerts for open and closed records; turning them on reschedules open records.
+- No missing app-level branch was found in this source review. The Expo notification queue and operating-system delivery were not inspected; the iPhone and Android runtime checks listed in `docs/native-device-checklist.md` remain open.
