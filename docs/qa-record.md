@@ -102,5 +102,17 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Tasks:** Correctly described Await's purpose; created a fictional refund follow-up due Dec 16; found that check-in date; changed it to Dec 17 and resolved the item. T01 confirmed creation, finding, editing, and resolution were completed without UI help.
 - **Feedback:** No confusing task step was reported. T01 expected the reminder to move to Dec 17 and the old reminder to be cancelled; a date-specific confirmation would be clearer and more reassuring.
 - **Decision/change:** The save toast now includes the updated check-in date. On native platforms, a second confirmation reports the reminder date only after scheduling succeeds.
-- **Verification:** Four unit tests passed, lint passed, and Expo web export completed. Pages workflow [49282140433](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49282140433) succeeded; the live root returned HTTP 200. A participant retest of the updated message remains open.
-- **Limit:** One session is an initial signal only. It does not meet the planned 3–5 session sample or the 4-of-5 success target. The native reminder update confirmation has not yet been observed on a phone.
+- **Verification:** Four unit tests passed, lint passed, and Expo web export completed. Pages workflow [49282140433](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49282140433) succeeded; the live root returned HTTP 200. On iPhone Expo Go, the date-specific native confirmation was observed on 2026-12-14; a participant retest of the web message remains open.
+- **Limit:** One session is an initial signal only. It does not meet the planned 3–5 session sample or the 4-of-5 success target. Native confirmation was observed separately on iPhone; participant retesting of the web copy remains open.
+
+## 2026-12-14 — iPhone local reminder confirmation
+
+- In Expo Go on iPhone 15 Pro, edited the generic open `QA` item's check-in from Dec 15 to Dec 16, 2026.
+- The item row updated to `16 Dec`; the app displayed “Device reminder set for 16 Dec 2026 at 9:00 AM.” The scheduling API call returned success.
+- The OS notification queue and delivery were not inspected. The test item remains open with a local alert scheduled for Dec 16 at 9:00 AM.
+
+## 2026-12-14 — Expo Go tunnel recovery
+
+- The prior Expo tunnel process had logged “Tunnel connection has been closed”; the old QR consequently returned HTTP 502 with no server connected.
+- Restarted Expo with `npx expo start --tunnel --port 8085`. The new tunnel endpoint returned HTTP 200, and a QR generated for that address opened Await in Expo Go on iPhone.
+- The fresh Metro bundle contained the reminder-date confirmation update, and the native confirmation was observed after editing the synthetic QA item. This was a development-tunnel outage, not a deployed-app failure.

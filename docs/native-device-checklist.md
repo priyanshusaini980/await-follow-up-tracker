@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, Android TalkBack, Android app-level reschedule/resolution, and Android app-state persistence after closing and reopening Expo Go were observed or owner-reported. OS notification queue, cancellation, delivery after app restart, Android repeat behavior, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save/reschedule/repeat, recurrence, background/foreground persistence, VoiceOver, and a successful local reminder scheduling confirmation were observed. Android TalkBack, app-level reschedule/resolution, and saved-state persistence after relaunch were owner-reported. OS queue inspection, cancellation, actual delivery of the new Dec 16 iPhone alert, post-restart alert delivery, Android repeat behavior, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -135,3 +135,10 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Environment:** Owner-operated Android phone; Await reopened in Expo Go after the app was closed from Recents.
 - **Observed:** The owner confirmed the generic `QA reminder Android` item still appeared resolved after relaunch.
 - **Limit:** No notification-queue inspection or post-restart alert delivery was observed. This verifies saved app state only.
+
+### 2026-12-14 — iPhone reminder-date confirmation
+
+- **Environment:** iPhone 15 Pro, owner-reported iOS 27.2.1; Expo Go connected to the refreshed tunnel.
+- **Test item:** Synthetic `QA`, waiting status, no recurrence; changed its check-in from Dec 15 to Dec 16, 2026.
+- **Observed:** After Save, the row displayed `16 Dec` and Await showed: “Device reminder set for 16 Dec 2026 at 9:00 AM.” This confirms the app's notification scheduling call returned success and the participant-requested date confirmation is visible in the native app.
+- **Limit:** The OS scheduled-notification queue was not inspected and the Dec 16 alert has not yet been delivered. Cancellation, reminder disable/re-enable, and delivery after app restart remain unverified. The generic QA item remains open with its Dec 16 local reminder scheduled.

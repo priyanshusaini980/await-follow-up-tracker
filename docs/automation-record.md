@@ -25,6 +25,12 @@ The project owner confirmed an iPhone and Android device are available on 2026-1
 - The save confirmation now includes the updated check-in date. Native builds show a second confirmation with the scheduled date/time only after the scheduling API succeeds.
 - This UI feedback does not replace OS-level verification. Cancellation and delivery on both devices remain open.
 
+### 2026-12-14 — iPhone schedule confirmation observed
+
+- Edited the generic iPhone `QA` item from Dec 15 to Dec 16 in Expo Go.
+- The app displayed “Device reminder set for 16 Dec 2026 at 9:00 AM,” confirming that the local scheduling call returned successfully.
+- The test item remains open and scheduled. Actual alert delivery, OS queue contents, and cancellation behavior are not yet confirmed.
+
 ### 2026-12-13 — Clarify web reminder support
 
 - **Change:** Preferences now identify 9:00 AM reminders as a mobile-app feature. Browser builds skip native notification handler, permission, scheduling, and cancellation APIs.
