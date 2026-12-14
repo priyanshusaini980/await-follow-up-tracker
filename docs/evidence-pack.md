@@ -207,7 +207,7 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Delivery limit:** Supabase's built-in sender only delivers to project team addresses and is limited to 2 emails per hour. It is not suitable for customer signup. The project's app publishable key and URL have not been placed in local or GitHub build environment.
 - **Provider setup:** Resend account signup was completed and the mailbox verified. No sending domain is configured yet; no API key was generated or shared.
 - **Next dependency:** None in the current submission scope. The documented setup steps remain available only if the owner later reopens authentication work.
-- **Status:** Email OTP delivery setup and verification were terminated at the user's request on 2026-12-14. No sender domain or email credentials were configured; signup, email verification, and password login remain unavailable in the published release.
+- **Status:** Email OTP delivery setup and verification were terminated at the user's request on 2026-12-14. No sender domain or email credentials were configured. The later local-account implementation below replaces the planned auth flow; OTP remains disabled.
 - **Sources:** [Supabase custom SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp), [Supabase Auth email rate limits](https://supabase.com/docs/guides/auth/rate-limits).
 
 ### 2026-12-11 — Alternate hero artwork
@@ -402,3 +402,12 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Boundary:** This marks completion of the supporting evidence entry, not a judge award or a claimed score. The separately listed model and reasoning-effort criterion remains distinct.
 - **Artifacts:** `await-mobile/App.js`, [`docs/codex-capability-fit.md`](codex-capability-fit.md), this evidence pack.
 - **Tools/models:** Codex repository editing; thread metadata records `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-14 — Replace OTP signup with local accounts
+
+- **Stage:** Build / Document
+- **Request:** Simplify sign-up to name, phone, email, username, date of birth (`MM/DD/YY`), and password; sign in with username and password.
+- **Change:** Replaced the email OTP screens with a one-screen registration form and username/password login. A successful registration creates the local account and enters Await immediately. The account profile is kept in local storage; the password is saved as a bcrypt hash using secure random salt generation.
+- **Boundary:** No remote auth provider or email delivery is used. One account is supported per device/browser profile; data does not sync, and password recovery is not available. Profile data is not encrypted by this prototype. Implementation checks have not yet been run for this change.
+- **Artifacts:** `await-mobile/src/components/AuthFlow.js`, `await-mobile/src/lib/auth.js`, `await-mobile/src/components/WelcomeScreen.js`, `await-mobile/App.js`, [`account-auth-setup.md`](account-auth-setup.md), and both READMEs.
+- **Tools/models:** Codex editing, Expo SDK 58 CLI for adding `expo-crypto`, npm for adding `bcryptjs` and removing unused Supabase auth packages; thread metadata reports `gpt-6-luna`, reasoning effort `high`.

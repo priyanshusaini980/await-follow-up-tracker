@@ -21,7 +21,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 - Scheduled local reminders, agenda view, recurring follow-ups, and timeline history
 - Editable follow-up drafts, escalation suggestions, document and screenshot attachments
 - Insights, light and dark appearance, sample data reset, and a local admin preview
-- A first-run welcome with customer signup and login screens, including profile details, password confirmation, and email OTP flow UI. Supabase Auth delivery is disabled in this release, so signup and password login are unavailable and the app does not send email; Continue on this device opens the local workspace
+- A first-run welcome with local sign-up and login. Registration collects name, phone, email, username, date of birth (`MM/DD/YY`), and password, then signs the user in on this device
 - A challenge progress view with the judging rubric, submission checklist, and honest lifecycle status
 - Responsive web layout with a locally bundled generated product illustration
 
@@ -39,7 +39,7 @@ The Await launcher icon uses the selected 3D tracking-card mark. Its 1254 × 125
 
 ## Integration boundary
 
-AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account deletion, phone verification, and multilingual UI need further service work. Account authentication is implemented against Supabase Auth but needs a configured project and live verification before it can be called operational. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype. See [account-auth setup](docs/account-auth-setup.md).
+AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account recovery, account deletion, phone verification, and multilingual UI need further service work. Accounts are local to one device/browser profile and do not sync; profile data is not encrypted by this prototype. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype. See [local account behavior](docs/account-auth-setup.md).
 
 ## Live release
 

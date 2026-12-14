@@ -9,7 +9,7 @@ const ink = '#17211F';
 const muted = '#687571';
 const green = '#087F68';
 
-export default function WelcomeScreen({ onContinue, onAuthenticated }) {
+export default function WelcomeScreen({ onAuthenticated }) {
   const [authMode, setAuthMode] = useState(null);
   const [progress] = useState(() => new Animated.Value(0));
   const { width } = useWindowDimensions();
@@ -55,9 +55,6 @@ export default function WelcomeScreen({ onContinue, onAuthenticated }) {
               <Text style={styles.secondaryText}>Sign in</Text>
             </Pressable>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Continue on this device" onPress={onContinue} style={styles.continueLink}>
-            <Text style={styles.continueText}>Continue on this device</Text><Text style={styles.continueArrow}>→</Text>
-          </Pressable>
           <View style={styles.privacyLine}>
             <Text style={styles.lock}>◈</Text>
             <Text style={styles.privacy}>Private by design. Your list stays on this device.</Text>
@@ -115,9 +112,6 @@ const styles = StyleSheet.create({
   secondary: { minHeight: 54, minWidth: 112, borderRadius: 17, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E1E8E4', paddingHorizontal: 21, justifyContent: 'center', alignItems: 'center' },
   secondaryText: { color: ink, fontSize: 14, fontWeight: '700' },
   pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
-  continueLink: { minHeight: 44, flexDirection: 'row', gap: 7, alignItems: 'center', marginTop: 10 },
-  continueText: { color: green, fontSize: 13, fontWeight: '700' },
-  continueArrow: { color: green, fontSize: 15 },
   privacyLine: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 18 },
   lock: { color: green, fontSize: 15, fontWeight: '800' },
   privacy: { color: muted, fontSize: 11 },
