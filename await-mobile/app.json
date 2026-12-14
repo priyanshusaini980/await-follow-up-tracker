@@ -52,7 +52,8 @@
           "photosPermission": "Await uses selected screenshots as context for a follow-up."
         }
       ],
-      "expo-router"
+      "expo-router",
+      "expo-secure-store"
     ],
     "extra": {
       "router": {

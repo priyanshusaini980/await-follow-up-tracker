@@ -160,7 +160,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
       </View>
       <View style={styles.security}>
         <Text style={styles.securityMark}>◈</Text>
-        <Text style={styles.securityText}>Local account · your details stay on this device</Text>
+        <Text style={styles.securityText}>Profile encrypted on this device · never synced</Text>
       </View>
     </ScrollView>
   </KeyboardAvoidingView>;

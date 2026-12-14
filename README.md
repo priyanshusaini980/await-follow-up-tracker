@@ -1,5 +1,4 @@
 # Await
-
 **Never lose track of what’s pending.** Await is a mobile follow-up tracker for anything a person is waiting on: a refund, application, repair, payment, document, or reply.
 
 The iOS and Android Expo app is in [`await-mobile/`](await-mobile/). It starts as a local-first prototype so the core problem can be explored without requiring accounts or external service credentials.
@@ -39,7 +38,7 @@ The Await launcher icon uses the selected 3D tracking-card mark. Its 1254 × 125
 
 ## Integration boundary
 
-AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account recovery, account deletion, phone verification, and multilingual UI need further service work. Accounts are local to one device/browser profile and do not sync; profile data is not encrypted by this prototype. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. Follow-up data is stored on-device and is not encrypted by this prototype. See [local account behavior](docs/account-auth-setup.md).
+AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account recovery, account deletion, phone verification, and multilingual UI need further service work. Accounts are local to one device/browser profile and do not sync. Profile fields are encrypted at rest; follow-up records are still stored unencrypted on-device. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. See [local account behavior](docs/account-auth-setup.md).
 
 ## Live release
 
