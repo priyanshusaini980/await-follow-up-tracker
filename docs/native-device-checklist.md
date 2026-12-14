@@ -1,7 +1,7 @@
 # Native device validation — Await
 
-**Prepared:** 2026-12-12; updated 2026-12-13
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. Reschedule, cancellation, recurrence, and broader native checks remain open. An additional iPhone automation attempt on 2026-12-13 reached the form but could not submit it because Mirroring taps did not activate controls.
+**Prepared:** 2026-12-12; updated 2026-12-14
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. An iPhone smoke run on 2026-12-14 confirmed a generic follow-up saved and appeared in the list. OS notification scheduling, rescheduling, cancellation, recurrence completion, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -93,3 +93,10 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Result:** The title was entered, but taps on the visible Save follow-up control only moved the pointer; the form stayed open and no saved item was confirmed. No reminder lifecycle result is claimed from this attempt.
 - **Automation availability:** Expo's local device automation tool reported that no local expo-mcp tunnel/device target was connected. Expo Simulators availability returned `available: false` for the linked `1saini1` account, so no cloud simulator session was started.
 - **Boundary:** This is a test-environment blocker, not a confirmed app defect. Manual VoiceOver and TalkBack behavior was not observed. Continue from step 3 above when a working device-control path is available.
+
+### 2026-12-14 — iPhone save smoke through fresh Expo Go tunnel
+
+- **Environment:** iPhone 15 Pro shown in iPhone Mirroring; owner-reported iOS 27.2.1; Expo Go with a freshly restarted tunnel.
+- **Test item:** Generic `Qa lifecycle ios`, check-in Dec 17, 2026; repeat interval 1 day; default reminder time 9:00 AM.
+- **Observed:** “Follow-up saved” appeared, open count increased from 6 to 7, and the item appeared in the filtered Home list. This verifies native app launch, form save, and list rendering on iPhone.
+- **Not observed:** OS scheduled-notification list/delivery, item detail/edit, reschedule, disable/cancel, resolving a recurring item, restart persistence, VoiceOver, or standalone build behavior. No reminder pass is claimed from the save toast alone.

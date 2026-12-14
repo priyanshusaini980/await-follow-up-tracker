@@ -4,7 +4,7 @@
 
 **Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-13
+**Latest evidence update:** 2026-12-14
 **Evidence status:** Public repository and live web release recorded; partial native reminder-delivery evidence is logged; real research, participant testing, and remaining native-device checks are incomplete
 
 ## Problem understanding
@@ -24,11 +24,11 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 1. Understand | Owner account plus five external short-form interviews; numeric target met, independent validation pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01–R05. All five are confirmed 18+; R02–R05 consented to anonymous public notes. The interviews are short-form and were recruited through the owner's existing network, so they are not independent market validation. |
 | 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
 | 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
-| 4. Test | Web smoke passed (2026-12-11) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; 4 unit tests and lint pass. Participant usability and native-device checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
+| 4. Test | Web smoke plus iPhone Expo Go save smoke (2026-12-14) | [`docs/qa-record.md`](qa-record.md): create, resolve, recurring item, search, completed filter, reload persistence; four unit tests and lint pass. The iPhone run confirmed save and list rendering only. Participant usability and native reminder lifecycle checks remain open; session steps are in [`docs/field-validation-pack.md`](field-validation-pack.md). |
 | 5. Review | Desk review plus deployed-web keyboard spot check (2026-12-12) | [`docs/review.md`](review.md): keyboard reached first-run actions and the core create form; the unnamed close control was fixed and verified in the deployed build. External feedback, screen-reader testing, focus containment, and formal accessibility/security audits remain open. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live (2026-12-12) | [`docs/release-readiness.md`](release-readiness.md): icon update deployed in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. |
-| 8. Automate | Basic local delivery confirmed by owner report (2026-12-13); lifecycle checks remain open | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports that both Expo Go test reminders alerted at 9:00 AM on iPhone (iOS 27.2.1) and Android 17. Reschedule, cancellation, recurrence, and reliability behavior remain unverified. |
+| 8. Automate | Basic delivery by owner report; partial iPhone save smoke (2026-12-14); lifecycle checks remain open | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports both Expo Go reminders alerted at 9:00 AM on iPhone (iOS 27.2.1) and Android 17. The Dec 14 iPhone run confirmed a generic recurring item saved; no OS notification schedule or delivery was inspected. Reschedule, cancellation, recurrence behavior, and reliability remain unverified. |
 
 ## Codex and model record
 
@@ -370,6 +370,15 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Still required:** Actual VoiceOver/TalkBack traversal and native reminder reschedule/disable/resolve/recur/restart checks remain pending. This access limitation is not evidence of an app defect; no pass is claimed.
 - **Artifacts:** `await-mobile/App.js`, `await-mobile/src/components/AuthFlow.js`, `await-mobile/src/components/WelcomeScreen.js`, [`qa-record.md`](qa-record.md), [`review.md`](review.md).
 - **Tools/models:** Codex shell, Babel parser, npm, Expo CLI; active thread metadata records `gpt-6-luna` / `high`.
+
+### 2026-12-14 — iPhone Expo Go save smoke
+
+- **Stages:** Test / Automate
+- **Environment:** iPhone 15 Pro shown in iPhone Mirroring; iOS 27.2.1 was reported by the owner earlier. Fresh Expo Go tunnel; not a standalone build.
+- **Task and result:** Saved the generic `Qa lifecycle ios` follow-up with a Dec 17, 2026 check-in, default 9:00 AM reminder, and one-day repeat setting. The app displayed “Follow-up saved,” the open-item count changed from 6 to 7, and the item appeared in the filtered home list.
+- **Boundary:** This confirms form save and list rendering on iPhone. The system notification schedule/list, delivery, editing/rescheduling, resolve/cancel, recurrence completion, and screen-reader output were not verified. A tap on the visible record did not open details through Mirroring; no product defect is inferred from that automation limitation.
+- **Release:** The public GitHub Pages URL returned HTTP 200 on 2026-12-14.
+- **Tools/models:** Expo Go, iPhone Mirroring, GitHub Pages HTTP check; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
 
 ## Release checklist
 
