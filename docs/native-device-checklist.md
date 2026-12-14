@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, and Android TalkBack spot checks were observed. OS notification queue, cancellation, delivery after app restart, Android reminder lifecycle, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save, reschedule, recurring resolution, next-occurrence creation, background/foreground persistence, VoiceOver, Android TalkBack, and Android app-level reschedule/resolution were observed or owner-reported. OS notification queue, cancellation, delivery after app restart, Android repeat/restart lifecycle, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -122,3 +122,10 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Environment:** Owner-operated Android phone with TalkBack enabled; Await open in Expo Go.
 - **Observed:** The owner reports that the navigation, new-follow-up form fields, and Save control all had clear spoken names and roles. No data was entered or saved during this check.
 - **Limit:** Owner report without an audio recording. This spot check does not cover full focus order, device notification lifecycle, or a formal accessibility audit.
+
+### 2026-12-14 — Android reschedule and resolution check
+
+- **Environment:** Owner-operated Android phone; Await running in Expo Go.
+- **Test item:** Generic `QA reminder Android`; the owner reported editing the check-in date to tomorrow and then resolving the item.
+- **Observed:** The owner reported “all clear,” with the reschedule and resolution actions completing without an app error.
+- **Limit:** No screen recording or OS scheduled-notification queue was inspected. This is app-level evidence only; cancellation, repeat delivery, force-close/restart behavior, and exact alert delivery remain unverified.
