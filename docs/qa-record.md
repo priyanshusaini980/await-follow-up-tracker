@@ -110,12 +110,14 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Consent/environment:** T02 agreed to anonymous notes and reported using the public web app with fictional data. Exact device/browser and direct observation were not established.
 - **Tasks:** T02 reported completing all four core tasks (understand, create, find, edit and resolve); the report identifies Dec 14 as the original check-in and Dec 15 as the edited date. Assistance level and individual task outcomes were not captured.
 - **Confirmation:** T02's sentence about the updated date and rescheduled reminder was a paraphrase. The current web toast is “Follow-up updated · next check-in [date]”; the public web app does not schedule device-local reminders.
-- **Limit:** This is participant-reported completion, not independently observed task performance. Combined evidence is two sessions, below the planned 3–5 and insufficient to claim the 4-of-5 success target.
+- **Limit:** This is participant-reported completion, not independently observed task performance. Combined evidence is three sessions; the 4-of-5 success target is not established.
 
-## 2026-12-14 — T03 access-blocked attempt (not counted)
+## 2026-12-14 — T03 live-web usability session (participant report)
 
-- T03 agreed to anonymous notes but could not locate Await among open browser tabs. They described Await's intended purpose, but did not interact with the interface or attempt the four tasks.
-- The public URL was independently verified to return HTTP 200 and a clickable direct link was provided for retry. Until the participant confirms the page opened and completes tasks, this remains an access-blocked attempt excluded from usability completion and success counts.
+- T03 agreed to anonymous notes. After first being unable to locate the app, they opened the public link and confirmed using the live web interface with fictional data.
+- T03 reported, without assistance, understanding Await, creating an application follow-up due Dec 17, finding its date, changing it to Dec 18, and resolving it. No app error was reported.
+- T03 suggested the wording “Check-in date successfully updated to December 18, 2026.” They did not confirm that this was the exact toast displayed. The live web toast is “Follow-up updated · next check-in Dec 18, 2026.”
+- This is participant-reported rather than directly observed. Do not treat the suggested text as a verbatim observation.
 
 ## 2026-12-14 — iPhone local reminder confirmation
 

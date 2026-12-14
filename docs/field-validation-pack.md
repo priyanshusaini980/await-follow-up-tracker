@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Five external short-form interviews and two anonymous public-web usability sessions (T01 observed, T02 participant-reported) are logged. R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all interviews came through the project owner's existing network. T01 completed all four tasks without help; T02 reported completing all four, but assistance level was not captured. The planned 3–5 usability sample and two plan reviews remain pending.
+**Status:** Five external short-form interviews and three anonymous public-web usability sessions are logged (T01 observed; T02 and T03 participant-reported). R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all interviews came through the project owner's existing network. T01 and T03 reported completing all four tasks without help; T02 reported completing all four, but assistance level was not captured. Two of three sessions therefore have confirmed unaided create/find outcomes; the 4-of-5 success target and two plan reviews remain pending.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 
@@ -95,13 +95,14 @@ The plan's success target is that at least 4 of 5 participants create an item an
 - **Consent/environment:** T02 agreed to anonymous notes and reported using the public web app with fictional data. Exact browser/device and whether the session was directly observed were not recorded.
 - **Tasks:** T02 confirmed all four tasks were completed: explain Await, create a follow-up, find its date, then change the date and resolve it. The session report gave Dec 14, 2026 as the original date and Dec 15, 2026 as the new check-in date. Assistance level and task-by-task friction were not captured.
 - **Confirmation feedback:** T02 paraphrased the confirmation as saying the check-in changed to Dec 15 and the reminder was rescheduled. This was explicitly a paraphrase, not a verbatim UI quote. The current web release displays “Follow-up updated · next check-in [date]”; web reminders are not device notifications.
-- **Result:** Two participants now report completing the core tasks; only T01 has detailed unaided task evidence. This remains an early signal, not the planned 3–5 sample or a 4-of-5 success result. Recruit another participant and record help level and task outcomes individually.
+- **Result:** T02 reported completing the core tasks; the report does not capture help level. This remains participant-reported evidence, not direct observation.
 
-### 2026-12-14 — T03 access-blocked attempt (not counted)
+### 2026-12-14 — T03 live-web usability session (participant report)
 
-- **Consent/context:** T03 agreed to anonymous notes and received the public web release link.
-- **Result:** T03 could describe Await's intended purpose but reported they could not locate the app among their browser tabs; no create, find, edit, or resolve task was attempted. Do not count this as a usability session or evidence of product comprehension, because the participant did not experience the interface.
-- **Follow-up:** The public URL was independently checked and returned HTTP 200; a clickable direct link was provided for retry. The retry outcome is pending. Keep this attempt separate from task completion metrics.
+- **Consent/environment:** T03 agreed to anonymous notes. The participant first could not locate the live app; after receiving the direct public link, they confirmed completing the tasks in the live Await web interface using fictional data.
+- **Tasks:** T03 reported creating a generic application follow-up due Dec 17, finding its check-in date, changing it to Dec 18, and resolving it. They said all four tasks were completed without assistance and reported no app error.
+- **Confirmation feedback:** T03 did not provide a verbatim toast. They suggested wording: “Check-in date successfully updated to December 18, 2026.” The current web toast includes the new date (“Follow-up updated · next check-in Dec 18, 2026”); the requested wording is recorded as a suggestion, not as a product defect or observed message.
+- **Result:** T03's live-session report raises the usability count to three; T01 and T03 reported unaided task completion. The target sample is 3–5, but the planned 4-of-5 unaided create/find result is not established. T02's help level is unknown; more task-by-task evidence is needed.
 
 ## Stage 8 — native reminder verification
 
