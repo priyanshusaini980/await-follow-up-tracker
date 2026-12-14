@@ -21,7 +21,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 - Scheduled local reminders, agenda view, recurring follow-ups, and timeline history
 - Editable follow-up drafts, escalation suggestions, document and screenshot attachments
 - Insights, light and dark appearance, sample data reset, and a local admin preview
-- A first-run welcome with customer signup and login screens, including profile details, password confirmation, email OTP verification, and email/password sign-in through Supabase Auth once configured; Continue on this device still opens the local workspace
+- A first-run welcome with customer signup and login screens, including profile details, password confirmation, and email OTP flow UI. Supabase Auth delivery is disabled in this release, so signup and password login are unavailable and the app does not send email; Continue on this device opens the local workspace
 - A challenge progress view with the judging rubric, submission checklist, and honest lifecycle status
 - Responsive web layout with a locally bundled generated product illustration
 

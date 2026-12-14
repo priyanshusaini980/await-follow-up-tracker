@@ -29,4 +29,4 @@ Codex was used for repository inspection, implementation, debugging, tests, brow
 
 ## Submission boundaries
 
-Await is a working prototype, not a production account service. Supabase email authentication requires live configuration; email OTP delivery remains on hold until a sending domain is registered. Records are stored on-device and are not encrypted by this prototype. Calendar integration requires a development build. Native screen-reader behavior, standalone iOS/Android builds, and several notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.
+Await is a working prototype, not a production account service. Email OTP delivery setup and verification were terminated at the owner's request on December 14, 2026; account signup, verification, and password login remain unavailable in the published release. Records are stored on-device and are not encrypted by this prototype. Calendar integration requires a development build. Native screen-reader behavior, standalone iOS/Android builds, and several notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.

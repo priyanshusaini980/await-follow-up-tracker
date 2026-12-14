@@ -206,8 +206,8 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Finding:** The owner's Supabase project exists; email auth and email confirmation are enabled. Custom SMTP is disabled, and the email template page requires custom SMTP before templates can be edited.
 - **Delivery limit:** Supabase's built-in sender only delivers to project team addresses and is limited to 2 emails per hour. It is not suitable for customer signup. The project's app publishable key and URL have not been placed in local or GitHub build environment.
 - **Provider setup:** Resend account signup was completed and the mailbox verified. No sending domain is configured yet; no API key was generated or shared.
-- **Next dependency:** Select and register a sender domain, configure its DNS records in Resend, then enable custom SMTP. Set the Confirm signup template to use `{{ .Token }}`, configure app environment, and verify OTP signup/login end to end.
-- **Status:** Placed on hold at the user's request on 2026-12-12, pending a domain decision. No domain purchase or sender configuration is in progress.
+- **Next dependency:** None in the current submission scope. The documented setup steps remain available only if the owner later reopens authentication work.
+- **Status:** Email OTP delivery setup and verification were terminated at the user's request on 2026-12-14. No sender domain or email credentials were configured; signup, email verification, and password login remain unavailable in the published release.
 - **Sources:** [Supabase custom SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp), [Supabase Auth email rate limits](https://supabase.com/docs/guides/auth/rate-limits).
 
 ### 2026-12-11 — Alternate hero artwork
