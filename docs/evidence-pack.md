@@ -28,7 +28,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 5. Review | Desk review, one documented participant feedback loop, web keyboard, VoiceOver, and TalkBack spot checks (2026-12-14) | [`docs/review.md`](review.md) and [`docs/qa-record.md`](qa-record.md): T01's reminder-date feedback resulted in a confirmation message; T02 paraphrased the expected date/reschedule confirmation. Two-person plan review, additional participant feedback, focus containment, and formal accessibility/security audits remain open. |
 | 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
 | 7. Ship | Public web release live; reminder-date confirmation update deployed (2026-12-14) | [`docs/release-readiness.md`](release-readiness.md): latest workflow [49282140433](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49282140433) succeeded, and the live root returned HTTP 200. |
-| 8. Automate | Basic delivery by owner report; iPhone scheduling confirmation and Android app-level flows partially checked (2026-12-14) | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports both Expo Go reminders alerted at 9:00 AM on Dec 13. On Dec 14, iPhone showed “Device reminder set for 16 Dec 2026 at 9:00 AM” after reschedule; Android reschedule/resolve and saved-state persistence after relaunch were owner-reported. Queue inspection, actual delivery of the new alert, cancellation, repeat delivery, and restart alert reliability remain unverified. |
+| 8. Automate | Basic delivery by owner report; iPhone schedule confirmations and Android app-level flows partially checked (2026-12-14) | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports both Expo Go reminders alerted at 9:00 AM on Dec 13. On Dec 14, iPhone showed “Device reminder set for 16 Dec 2026 at 9:00 AM” and, after a new reschedule, “Device reminder set for 15 Dec 2026 at 9:00 AM”; Android reschedule/resolve and saved-state persistence after relaunch were owner-reported. OS queue inspection, delivery of the new alert, cancellation, repeat delivery, and restart alert reliability remain unverified. |
 
 ## Codex and model record
 
@@ -418,6 +418,14 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Environment:** iPhone 15 Pro, owner-reported iOS 27.2.1, active Expo Go project tunnel.
 - **Observed:** Edited synthetic `Qa lifecycle ios` from Dec 17 to Dec 15 and saw “Follow-up updated”; marked the daily recurring item resolved and saw “Closed; next reminder created”; the next open occurrence due Dec 16 appeared. Returning from iOS App Switcher retained both records.
 - **Boundary:** App-level edit, recurrence, and background/foreground persistence passed. This did not inspect the iOS notification queue or prove cancellation/delivery; force-close/reboot, Android lifecycle, screen-reader, and participant checks remain open.
+- **Tools/models:** iPhone Mirroring, Expo Go, Codex; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-14 — iPhone next-day schedule confirmation
+
+- **Stages:** Test / Automate / Document
+- **Action:** Edited the synthetic iPhone `QA` follow-up from Dec 16 to Dec 15, 2026 in Expo Go.
+- **Observed:** The item showed “Tomorrow” and the app confirmed “Device reminder set for 15 Dec 2026 at 9:00 AM.” The item remains open for a delivery check.
+- **Boundary:** Scheduling API success was observed; OS queue contents, replacement/cancellation of the previous notification, and actual alert delivery remain unverified.
 - **Tools/models:** iPhone Mirroring, Expo Go, Codex; thread metadata reports `gpt-6-luna`, reasoning effort `high`.
 
 ### 2026-12-14 — T02 usability report and evidence reconciliation

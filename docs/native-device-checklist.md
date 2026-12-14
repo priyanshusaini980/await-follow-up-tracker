@@ -1,7 +1,7 @@
 # Native device validation — Await
 
 **Prepared:** 2026-12-12; updated 2026-12-14
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save/reschedule/repeat, recurrence, background/foreground persistence, VoiceOver, and a successful local reminder scheduling confirmation were observed. Android TalkBack, app-level reschedule/resolution, and saved-state persistence after relaunch were owner-reported. OS queue inspection, cancellation, actual delivery of the new Dec 16 iPhone alert, post-restart alert delivery, Android repeat behavior, and broader native checks remain open.
+**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save/reschedule/repeat, recurrence, background/foreground persistence, VoiceOver, and a successful local reminder scheduling confirmation were observed. Android TalkBack, app-level reschedule/resolution, and saved-state persistence after relaunch were owner-reported. A fresh iPhone schedule for Dec 15 at 9:00 AM was accepted by the scheduling API; actual delivery, OS queue inspection, cancellation, post-restart delivery, Android repeat behavior, and broader native checks remain open.
 
 ## Run prerequisite
 
@@ -56,6 +56,13 @@ Evidence file name (redacted; no personal notifications):
 Run this on iOS and Android separately. Do not claim delivery, exact timing, or background behavior if only scheduling APIs were inspected. Notifications are device-local; they are not remote push.
 
 ## Observed results
+
+### 2026-12-14 — iPhone next-day reminder schedule
+
+- **Environment:** iPhone 15 Pro, owner-reported iOS 27.2.1, Expo Go.
+- **Action:** Edited the synthetic open `QA` follow-up from Dec 16 to Dec 15, 2026 using the Tomorrow quick-date control.
+- **Observed:** The list showed “Tomorrow”; the app displayed “Device reminder set for 15 Dec 2026 at 9:00 AM.” The item remains open with the next-day reminder requested.
+- **Limit:** This confirms app state and a successful scheduling API response. The OS notification queue and actual Dec 15 alert delivery are not yet verified. Cancellation of the prior alert was not independently inspected.
 
 ### 2026-12-12 — iPhone permission and save
 

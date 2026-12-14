@@ -123,6 +123,12 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - The item row updated to `16 Dec`; the app displayed “Device reminder set for 16 Dec 2026 at 9:00 AM.” The scheduling API call returned success.
 - The OS notification queue and delivery were not inspected. The test item remains open with a local alert scheduled for Dec 16 at 9:00 AM.
 
+## 2026-12-14 — iPhone next-day reminder schedule
+
+- Edited the generic open `QA` follow-up from Dec 16 to Dec 15, 2026 in Expo Go on iPhone 15 Pro (owner-reported iOS 27.2.1).
+- The item now shows “Tomorrow”; toast: “Device reminder set for 15 Dec 2026 at 9:00 AM.” It remains open for delivery verification.
+- This verifies the date edit and a successful local scheduling API response, not OS queue contents, previous-alert cancellation, or actual delivery.
+
 ## 2026-12-14 — Expo Go tunnel recovery
 
 - The prior Expo tunnel process had logged “Tunnel connection has been closed”; the old QR consequently returned HTTP 502 with no server connected.

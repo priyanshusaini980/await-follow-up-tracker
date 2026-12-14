@@ -1,7 +1,7 @@
 # Automate — implementation record
 
 **Review date:** 2026-12-14
-**Status:** Local reminder delivery at 9:00 AM was reported by the owner on iPhone and Android. App-level iPhone reschedule/repeat and Android reschedule/resolve/relaunch checks are recorded; OS queue, cancellation, repeat delivery, and post-restart alert behavior remain open.
+**Status:** Local reminder delivery at 9:00 AM was reported by the owner on iPhone and Android. iPhone date edits now have observed API-success confirmations for Dec 15 and Dec 16 scheduling. Android reschedule/resolve/relaunch checks are recorded; OS queue, cancellation, actual new-alert delivery, repeat delivery, and post-restart alert behavior remain open.
 
 ## Workflow
 
@@ -30,6 +30,12 @@ The project owner confirmed an iPhone and Android device are available on 2026-1
 - Edited the generic iPhone `QA` item from Dec 15 to Dec 16 in Expo Go.
 - The app displayed “Device reminder set for 16 Dec 2026 at 9:00 AM,” confirming that the local scheduling call returned successfully.
 - The test item remains open and scheduled. Actual alert delivery, OS queue contents, and cancellation behavior are not yet confirmed.
+
+### 2026-12-14 — iPhone next-day schedule confirmation observed
+
+- Rescheduled the synthetic open `QA` item from Dec 16 to Dec 15, 2026 in Expo Go on iPhone 15 Pro.
+- The list changed to “Tomorrow” and the app displayed “Device reminder set for 15 Dec 2026 at 9:00 AM.” The item remains open so the alert can be checked after its scheduled time.
+- Actual delivery and cancellation of the prior schedule are pending; the app confirmation reflects scheduling API success only.
 
 ### 2026-12-13 — Clarify web reminder support
 
