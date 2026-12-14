@@ -67,3 +67,9 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Limit:** This verifies the app's edit and recurrence UI flow, not the OS notification queue, cancellation, exact delivery, force-close/reboot, or Android lifecycle. VoiceOver/TalkBack and participant sessions remain open.
 - **Web account smoke:** A synthetic registration on the isolated local web origin entered the Await workspace. Username/password re-login and direct encrypted-storage inspection were not completed.
 - **Automated checks:** `npm test` passed 4/4 recurrence cases, `npm run lint` passed, `npx expo install --check` reported dependencies up to date, `npx expo-doctor` passed 20/20 checks, and Expo web export completed.
+
+## 2026-12-14 — Published release verification
+
+- GitHub Actions Pages workflow [49245714980](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49245714980) completed successfully for commit `e18643e`.
+- The deployed root `https://priyanshusaini980.github.io/await-follow-up-tracker/` returned HTTP 200 after the deployment.
+- The current runnable web release and repository evidence pack are available publicly. This does not close the physical-device, screen-reader, or participant review items in `docs/release-readiness.md`.
