@@ -111,3 +111,7 @@ Use the checklists in [`automation-record.md`](automation-record.md) and [`qa-re
 ## Consolidation
 
 After the sessions, update the Understand, Plan, Test, Review, and Automate entries in [`evidence-pack.md`](evidence-pack.md). Keep the raw evidence anonymous, cite each resulting product decision, and rerun the relevant checks after fixes. A session guide or blank note template is preparation, not completed participant evidence.
+
+### 2026-12-15 — Additional review responses
+
+Two anonymous reviewers provided plan feedback. V01 reported no concerns without specific risk or improvement details. V02 considered the scope realistic and identified inconsistent web/mobile reminders as a risk. V01 reported live task completion; V02 initially could not access the interface and later replied “done” and “clear.” Assistance levels and exact confirmation wording were not captured. See [criteria review](criteria-review-2026-12-15.md) for the evidence boundaries and updated count.

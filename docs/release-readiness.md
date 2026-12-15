@@ -35,3 +35,7 @@ npx serve dist
 ```
 
 The static output is generated in `await-mobile/dist/`. It was smoke-checked locally at the root route and `/more`, then deployed to the public URL above and opened successfully in a clean browser. The public URL is recorded in both READMEs. Ship is complete for the web release; native builds and native-device checks are still open.
+
+## 2026-12-15 criteria update
+
+The public web release remains the runnable submission. Two reviewers supplied plan feedback and brief task reports. The four-of-five unaided target, independent market research, and native OS notification checks remain unverified. See [criteria review](criteria-review-2026-12-15.md) for current evidence and limits.

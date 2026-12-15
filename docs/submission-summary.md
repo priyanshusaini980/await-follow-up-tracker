@@ -30,3 +30,7 @@ Codex was used for repository inspection, implementation, debugging, tests, brow
 ## Submission boundaries
 
 Await is a local-first prototype. It supports device-local account registration and username/password login; email verification and remote account recovery are not provided. Profile fields are encrypted at rest with AES-GCM, and the password is stored as a bcrypt hash. Accounts do not sync between devices, and follow-up records remain unencrypted on-device. Calendar integration requires a development build. Owner-reported VoiceOver/TalkBack spot checks are not a formal accessibility audit. Standalone iOS/Android builds and several OS notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.
+
+## Current criteria review — 2026-12-15
+
+See the [dated criteria review](criteria-review-2026-12-15.md) and [problem-fit analysis](problem-fit.md) for the latest reviewer feedback, contact logging, 16 passing tests and verification boundaries. Two reviewers responded. Five usability reports have two confirmed unaided create/find outcomes; the remaining assistance levels are unknown. Native OS delivery and standalone builds remain open.

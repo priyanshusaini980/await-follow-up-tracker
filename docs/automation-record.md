@@ -42,3 +42,7 @@ The project owner confirmed an iPhone and Android device are available on 2026-1
 - **Change:** Preferences now identify 9:00 AM reminders as a mobile-app feature. Browser builds skip native notification handler, permission, scheduling, and cancellation APIs.
 - **Reason:** Expo Notifications does not provide those local device alerts on web; the prior shared preference implied otherwise.
 - **Verification:** Unit/lint/web-export and deployed-browser smoke checks are recorded in the project history. Native reminder lifecycle coverage remains in [`native-device-checklist.md`](native-device-checklist.md).
+
+### 2026-12-15 — Reminder controller tests
+
+The controller serializes operations per item and stops a replacement when cancellation fails. Five tests using an injected fake scheduler passed for replacement, cancellation, denial/past dates, rapid edits and failure recovery. This verifies application logic only. Physical OS scheduling and delivery remain separate checks. See [criteria review](criteria-review-2026-12-15.md).

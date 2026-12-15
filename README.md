@@ -17,7 +17,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 - Universal follow-up dashboard with custom categories, search, status, progress, and due-date filters
 - On-device persistence through Expo SQLite on iOS/Android and browser local storage on web
-- Scheduled local reminders, agenda view, recurring follow-ups, and timeline history
+- Scheduled local reminders, agenda view, recurring follow-ups, and dated contact notes in timeline history
 - Editable follow-up drafts, escalation suggestions, document and screenshot attachments
 - Insights, light and dark appearance, sample data reset, and a local admin preview
 - A first-run welcome with local sign-up and login. Registration collects name, phone, email, username, date of birth (`MM/DD/YYYY`), and password, then signs the user in on this device
@@ -26,11 +26,11 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The app includes a progress view under **More** that maps to the brief's eight lifecycle stages and 100-point judging rubric: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. The Plan is dated; the core build and reminder automation are implemented; web smoke checks and a desk review are recorded. Native reminder lifecycle checks remain partial. Five adult short-form interviews meet the 3–5 numeric target; all came through the project owner's existing network, so they are exploratory convenience-sample evidence, not independent market validation. Three anonymous usability sessions are logged: T01 was observed and unaided; T02 reported all tasks with help level unknown; T03 reported all tasks unaided on the live web app. Two sessions have confirmed unaided create/find outcomes, below the 4-of-5 success target. Owner-reported iPhone VoiceOver and Android TalkBack spot checks are recorded; they are not a formal accessibility audit. Two-person plan review, outside-network research, the 4-of-5 usability result, and native reminder lifecycle checks remain open. Codex thread metadata records `gpt-6-luna` with `high` reasoning effort; image-generation model IDs are unavailable. See the [submission summary](docs/submission-summary.md), [Codex capability-fit record](docs/codex-capability-fit.md), dated [evidence pack](docs/evidence-pack.md), and [release readiness](docs/release-readiness.md).
+The progress view under **Settings** maps to Understand, Plan, Build, Test, Review, Document, Ship and Automate. Five adult short-form interviews meet the numeric target and form an owner-network convenience sample. Two additional reviewers gave plan feedback. Five usability reports are recorded, with two confirmed unaided create/find results and three unknown assistance levels. The four-of-five target remains unproven. Native OS notification lifecycle and signed builds remain unverified. See the [current criteria review](docs/criteria-review-2026-12-15.md), [problem-fit analysis](docs/problem-fit.md), [submission summary](docs/submission-summary.md), [Codex capability-fit record](docs/codex-capability-fit.md), and [dated evidence pack](docs/evidence-pack.md).
 
 The workshop date supplied for the challenge is **December 8, 2026**. The one-month anniversary is **January 8, 2027**; the organizer's exact cutoff time is not stated in the brief.
 
-Run the recurrence rule tests and lint with `npm test` and `npm run lint` from `await-mobile/`. To prepare a static web build, run `npx expo export --platform web`; this creates a local `dist/` bundle and does not publish it.
+Run the unit tests and lint with `npm test` and `npm run lint` from `await-mobile/`. To prepare a static web build, run `npx expo export --platform web`; this creates a local `dist/` bundle and does not publish it.
 
 The hero artwork currently shown in the app was generated with Codex image generation and bundled in `await-mobile/assets/await-hero-v2.png` so the app does not depend on a remote image host. An earlier Canva-generated concept is also preserved in `await-mobile/assets/await-hero.png`; [open that Canva image](https://www.canva.com/M/MAHdTyMxcSQ?utm_source=OC-AaBlKrqBJJNF&utm_campaign=agent_connector_create_image_asset_opened).
 
@@ -38,7 +38,7 @@ The Await launcher icon uses the selected 3D tracking-card mark. Its 1254 × 125
 
 ## Integration boundary
 
-AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account recovery, account deletion, phone verification, and multilingual UI need further service work. Accounts are local to one device/browser profile and do not sync. Profile fields are encrypted at rest; follow-up records are still stored unencrypted on-device. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. See [local account behavior](docs/account-auth-setup.md).
+AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers, Gmail, Outlook, WhatsApp, voice transcription, widgets, password reset, account recovery, phone verification, and multilingual UI need further service work. Accounts are local to one device/browser profile and do not sync. Profile fields are encrypted at rest; follow-up records are still stored unencrypted on-device. The current draft generator is a local template. Calendar access and local notifications require device permissions; Expo Calendar needs a development build. See [local account behavior](docs/account-auth-setup.md).
 
 ## Live release
 

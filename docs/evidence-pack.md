@@ -476,3 +476,12 @@ For each future work session, append the date, task, exact model identifier, rea
 - Removed the dashboard’s next-follow-ups list and the option to restore demo records. New spaces start empty.
 - Existing untouched legacy examples are removed on load using their original fields and event history. Edited examples and user-created records are retained in Trackers.
 - Nine unit tests and lint passed. The migration tests cover changed dates, notes, attachments and history.
+
+### 2026-12-15 — Criteria review and contact history
+
+- **Stages:** Understand / Plan / Build / Test / Review / Document / Ship / Automate.
+- **Evidence:** Two anonymous reviewers responded. V01 reported no concerns; V02 identified inconsistent web/mobile reminders. Task assistance levels remain unknown. [Criteria review](criteria-review-2026-12-15.md) records the actual results and open targets.
+- **Decision:** Explain platform-specific reminder behavior, add a dated contact log, and serialize reminder changes per item. Failed cancellation stops replacement to avoid duplicates.
+- **Verification:** Sixteen Node tests, lint, SDK dependency check and iOS/Android/web exports passed. An isolated web preview with onboarding bypassed verified fictional create, contact logging, resolve and persistence after reload. The production export retains normal onboarding.
+- **Tools/model:** Codex repository editing, Expo CLI, Node test runner and isolated browser UI. Exact model and reasoning-effort settings were not exposed for this session.
+- **Limits:** Native notification delivery and signed builds remain unverified. No additional independent market interviews were conducted. The 4-of-5 unaided target remains open.
