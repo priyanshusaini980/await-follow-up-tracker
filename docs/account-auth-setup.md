@@ -2,7 +2,7 @@
 
 ## Registration and login
 
-The welcome screen offers **Create account** and **Sign in**. Registration collects name, phone number, email address, username, date of birth in `MM/DD/YY` format, and a password. The account is created on the current device and the user is signed in immediately. Later sign-ins use the saved username and password.
+The welcome screen offers **Create account** and **Sign in**. Registration collects name, phone number, email address, username, date of birth in `MM/DD/YYYY` format, and a password. The account is created on the current device and the user is signed in immediately. Later sign-ins use the saved username and password.
 
 Profile fields (including the username) are encrypted with AES-GCM before they are written to local storage. On iOS and Android, the AES key is held in the OS secure store; on web, a non-extractable Web Crypto key is kept in IndexedDB separately from the encrypted profile. The password is stored as a bcrypt hash, not as plain text. No profile or password is sent to an authentication provider. Email is collected as profile information only; no email verification or OTP is sent.
 

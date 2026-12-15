@@ -20,7 +20,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 - Scheduled local reminders, agenda view, recurring follow-ups, and timeline history
 - Editable follow-up drafts, escalation suggestions, document and screenshot attachments
 - Insights, light and dark appearance, sample data reset, and a local admin preview
-- A first-run welcome with local sign-up and login. Registration collects name, phone, email, username, date of birth (`MM/DD/YY`), and password, then signs the user in on this device
+- A first-run welcome with local sign-up and login. Registration collects name, phone, email, username, date of birth (`MM/DD/YYYY`), and password, then signs the user in on this device
 - A challenge progress view with the judging rubric, submission checklist, and honest lifecycle status
 - Responsive web layout with a locally bundled generated product illustration
 

@@ -1,30 +1,11 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { createAwaitAccount, signInAwaitAccount } from '../lib/auth';
+import dateOfBirth from '../lib/date-of-birth';
 
 const ink = '#F1EFE8';
 const muted = '#B2AA9D';
 const green = '#D27343';
-
-function formatDateInput(value) {
-  const digits = value.replace(/\D/g, '').slice(0, 6);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-function validDateOfBirth(value) {
-  const match = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);
-  if (!match) return false;
-  const month = Number(match[1]);
-  const day = Number(match[2]);
-  const twoDigitYear = Number(match[3]);
-  const now = new Date();
-  let year = Math.floor(now.getFullYear() / 100) * 100 + twoDigitYear;
-  if (year > now.getFullYear()) year -= 100;
-  const date = new Date(year, month - 1, day);
-  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
-}
 
 export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode }) {
   const creating = mode === 'create';
@@ -54,8 +35,8 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
       setError('Enter a phone number with 7–15 digits.');
       return;
     }
-    if (!validDateOfBirth(profile.dateOfBirth)) {
-      setError('Enter a valid date of birth in MM/DD/YY format.');
+    if (!dateOfBirth.validDateOfBirth(profile.dateOfBirth)) {
+      setError('Enter a valid date of birth in MM/DD/YYYY format.');
       return;
     }
     if (password.length < 8) {
@@ -141,7 +122,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
         {field('Phone number', profile.phone, value => updateProfile('phone', value), { autoCapitalize: 'none', autoComplete: 'tel', keyboardType: 'phone-pad' })}
         {field('Email address', profile.email, value => updateProfile('email', value), { autoCapitalize: 'none', autoComplete: 'email', keyboardType: 'email-address' })}
         {field('Create a username', profile.username, value => updateProfile('username', value), { placeholder: 'Letters, numbers, . or _', autoCapitalize: 'none', autoComplete: 'username' })}
-        {field('Date of birth', profile.dateOfBirth, value => updateProfile('dateOfBirth', formatDateInput(value)), { placeholder: 'MM/DD/YY', autoCapitalize: 'none', keyboardType: 'numbers-and-punctuation' })}
+        {field('Date of birth', profile.dateOfBirth, value => updateProfile('dateOfBirth', dateOfBirth.formatDateOfBirth(value)), { placeholder: 'MM/DD/YYYY', autoCapitalize: 'none', keyboardType: 'numbers-and-punctuation' })}
         {field('Set a password', password, setPassword, { autoCapitalize: 'none', autoComplete: 'new-password', secureTextEntry: true, textContentType: 'newPassword' })}
         <Text style={styles.helper}>At least 8 characters. Your account is stored on this device.</Text>
       </> : <>
