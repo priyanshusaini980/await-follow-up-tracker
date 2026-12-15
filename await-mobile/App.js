@@ -11,6 +11,7 @@ import recurrence from './src/lib/recurrence';
 import startupStorage from './src/lib/startup-storage';
 import legacySamples from './src/lib/legacy-samples';
 import { deleteLocalAccount } from './src/lib/auth';
+import reminderController from './src/lib/reminder-controller';
 import * as Notifications from 'expo-notifications';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -38,6 +39,18 @@ const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 if (Platform.OS !== 'web') {
   Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
 }
+const remindersController = reminderController.createReminderController({
+  list: () => Notifications.getAllScheduledNotificationsAsync(),
+  cancel: id => Notifications.cancelScheduledNotificationAsync(id),
+  permission: async () => {
+    const current = await Notifications.getPermissionsAsync();
+    return (current.granted ? current : await Notifications.requestPermissionsAsync()).granted;
+  },
+  schedule: (item, when) => Notifications.scheduleNotificationAsync({
+    content: { title: 'Await: time for a follow-up', body: item.title, data: { itemId: item.id }, sound: false },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: 'followups' },
+  }),
+});
 
 const palettes = {
   light: { bg: '#F5F2EB', card: '#FFFCF5', ink: '#26231F', muted: '#70685D', line: '#D8D0C3', purple: '#A64F26', purpleSoft: '#F1DFD0', green: '#386B53', greenSoft: '#E1EBDD', amber: '#85501F', amberSoft: '#F6E8D4', red: '#A53C35', redSoft: '#F5DEDA', navy: '#29241E', subCard: '#ECE6DC', button: '#29241E', buttonInk: '#F5F2EB' },
@@ -85,6 +98,8 @@ function AwaitApp({ initialTab }) {
   const [selected, setSelected] = useState(null);
   const [draftOpen, setDraftOpen] = useState(false);
   const [draft, setDraft] = useState('');
+  const [contactItem, setContactItem] = useState(null);
+  const [contactNote, setContactNote] = useState('');
   const [toast, setToast] = useState('');
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -160,33 +175,40 @@ function AwaitApp({ initialTab }) {
   const doneCount = records.filter(r => r.status === 'done').length;
   const visibleRecords = useMemo(() => records.filter(r => {
     const filterMatch = filter === 'All' || (filter === 'Overdue' && r.status !== 'done' && daysAway(r.dueDate) < 0) || (filter === 'Due soon' && r.status !== 'done' && daysAway(r.dueDate) <= 3) || (filter === 'Pending' && r.status !== 'done') || (filter === 'Waiting' && r.status !== 'done') || (filter === 'Done' && r.status === 'done') || (filter === 'Completed' && r.status === 'done') || r.category === filter;
-    const hay = `${r.title} ${r.contact} ${r.category} ${r.notes}`.toLowerCase();
+    const hay = `${r.title} ${r.contact} ${r.category} ${r.notes} ${(r.events || []).map(event => event.note || '').join(' ')}`.toLowerCase();
     return filterMatch && (!query || hay.includes(query.toLowerCase()));
   }).sort((a, b) => a.dueDate.localeCompare(b.dueDate)), [records, filter, query]);
 
   const addEvent = (item, label) => ({ ...item, events: [{ id: uid(), label, at: Date.now() }, ...(item.events || [])] });
+  function logContact(item) {
+    setSelected(null);
+    setContactNote('');
+    setContactItem(item);
+  }
+  function saveContact() {
+    if (!contactItem || !contactNote.trim()) return;
+    const event = { id: uid(), label: 'Contact logged', note: contactNote.trim(), at: Date.now() };
+    setRecords(prev => prev.map(item => item.id === contactItem.id
+      ? { ...item, lastContact: dateOnly(), events: [event, ...(item.events || [])] } : item));
+    setContactItem(null);
+    setContactNote('');
+    showToast('Contact logged');
+  }
   async function cancelReminder(itemId) {
     if (Platform.OS === 'web') return;
     try {
-      const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-      await Promise.all(scheduled.filter(n => n.content?.data?.itemId === itemId).map(n => Notifications.cancelScheduledNotificationAsync(n.identifier)));
-    } catch { /* Some preview clients do not expose system notifications. */ }
+      await remindersController.cancel(itemId);
+    } catch { showToast('Could not cancel the device reminder. Check notification settings.'); }
   }
   async function scheduleReminder(item, force = false) {
     if (Platform.OS === 'web') return false;
-    await cancelReminder(item.id);
-    if ((!reminders && !force) || item.status === 'done' || daysAway(item.dueDate) < 0) return false;
     try {
-      const permission = await Notifications.getPermissionsAsync();
-      const granted = permission.granted ? permission : await Notifications.requestPermissionsAsync();
-      if (!granted.granted) {
+      const result = await remindersController.schedule(item, reminders || force);
+      if (result === 'denied') {
         showToast('Reminder saved. Allow notifications in device settings to receive alerts.');
         return false;
       }
-      const when = new Date(`${item.dueDate}T09:00:00`);
-      if (when.getTime() <= Date.now()) return false;
-      await Notifications.scheduleNotificationAsync({ content: { title: 'Await: time for a follow-up', body: item.title, data: { itemId: item.id }, sound: false }, trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: 'followups' } });
-      return true;
+      return result === 'scheduled';
     } catch { showToast('Follow-up saved, but the device reminder could not be scheduled. Check notification permission and try again.'); return false; }
   }
   function startNew() { setEditing(null); setFormOpen(true); }
@@ -209,6 +231,7 @@ function AwaitApp({ initialTab }) {
     const label = status === 'done' ? 'Marked as resolved' : `Status changed to ${status === 'follow-up' ? 'follow-up needed' : 'waiting'}`;
     setRecords(prev => prev.map(x => x.id === item.id ? addEvent({ ...x, status, progress: status === 'done' ? 100 : status === 'follow-up' ? Math.max(55, x.progress || 0) : x.progress || 10 }, label) : x));
     if (status === 'done') cancelReminder(item.id);
+    else if (item.status === 'done') scheduleReminder({ ...item, status });
     setSelected(null); showToast(status === 'done' ? 'Loop closed' : 'Status updated');
   }
   function complete(item) {
@@ -356,7 +379,7 @@ function AwaitApp({ initialTab }) {
   function ActivityScreen() {
     const events = records.flatMap(item => (item.events || []).map(event => ({ ...event, title: item.title, category: item.category }))).sort((a, b) => b.at - a.at);
     return <><PageHeading c={c} eyebrow="YOUR HISTORY" title="Activity" subtitle="A timeline of every loop you’ve touched." />
-      <View style={[cardStyle, { padding: 18 }]}>{events.length ? events.map((event, index) => <View key={event.id} style={styles.timelineRow}><View style={styles.timelineRail}><View style={[styles.timelineDot, { backgroundColor: c.purple }]} />{index < events.length - 1 && <View style={[styles.timelineLine, { backgroundColor: c.line }]} />}</View><View style={{ flex: 1, paddingBottom: 17 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{event.label}</Text><Text numberOfLines={1} style={[styles.recordMeta, { color: c.muted, marginTop: 2 }]}>{event.title} · {event.category}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{new Date(event.at).toLocaleString()}</Text></View></View>) : <Text style={mutedStyle}>Your activity will appear here.</Text>}</View>
+      <View style={[cardStyle, { padding: 18 }]}>{events.length ? events.map((event, index) => <View key={event.id} style={styles.timelineRow}><View style={styles.timelineRail}><View style={[styles.timelineDot, { backgroundColor: c.purple }]} />{index < events.length - 1 && <View style={[styles.timelineLine, { backgroundColor: c.line }]} />}</View><View style={{ flex: 1, paddingBottom: 17 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{event.label}</Text>{event.note ? <Text style={[styles.recordMeta, { color: c.ink, marginTop: 3 }]}>{event.note}</Text> : null}<Text numberOfLines={1} style={[styles.recordMeta, { color: c.muted, marginTop: 2 }]}>{event.title} · {event.category}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{new Date(event.at).toLocaleString()}</Text></View></View>) : <Text style={mutedStyle}>Your activity will appear here.</Text>}</View>
     </>;
   }
 
@@ -380,17 +403,17 @@ function AwaitApp({ initialTab }) {
     const integration = (name, detail) => <View key={name} style={[styles.integrationRow, { borderBottomColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{name}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{detail}</Text></View><Tag bg={c.amberSoft} color={c.amber}>Setup needed</Tag></View>;
     const stages = [
       { name: 'Understand', status: 'Target met', detail: 'Five adult short-form interviews and a synthesis are logged. All came through the owner’s network, so independent market validation remains open.' },
-      { name: 'Plan', status: 'Drafted', detail: 'Workshop date Dec 8, 2026; roadmap in docs/plan.md. Two-person flow review remains pending.' },
+      { name: 'Plan', status: 'Drafted', detail: 'Workshop date Dec 8, 2026; roadmap in docs/plan.md. Two reviewers provided feedback on Dec 15; one flagged inconsistent web/mobile reminders.' },
       { name: 'Build', status: 'Built', detail: 'Core local-first flow is runnable; overdue recurring dates now advance from today.' },
-      { name: 'Test', status: 'Web + iOS smoke', detail: 'Web smoke passed. On iPhone Expo Go, a generic item saved, rescheduled, resolved, and created its next occurrence; Android lifecycle, OS notification queue, screen-reader, and participant checks remain open.' },
-      { name: 'Review', status: 'Reviewed', detail: 'Desk and code-based label/contrast review recorded; post-feedback and manual keyboard/screen-reader checks remain open.' },
+      { name: 'Test', status: 'Web + iOS smoke', detail: 'Web smoke passed. On iPhone Expo Go, a generic item saved, rescheduled, resolved, and created its next occurrence; Android app-level checks and screen-reader spot checks were reported. OS notification lifecycle and the 4-of-5 unaided target remain open.' },
+      { name: 'Review', status: 'Reviewed', detail: 'Desk, keyboard and owner-reported screen-reader spot checks are recorded. Reviewer feedback informed platform-specific reminder copy; formal audit remains open.' },
       { name: 'Document', status: 'Updated', detail: 'Evidence pack records Codex thread model gpt-6-luna and reasoning high, with historical per-turn and image-model limits stated.' },
       { name: 'Ship', status: 'Live web', detail: 'Public source and GitHub Pages release are deployed; the live home screen was opened in a clean browser.' },
-      { name: 'Automate', status: 'Implemented', detail: 'Opt-in 9 AM local reminder scheduling and cancellation are in code; validate on native devices.' },
+      { name: 'Automate', status: 'Implemented', detail: 'Opt-in 9 AM local reminders are implemented. Five controller tests pass with a fake scheduler; OS delivery and restart cases remain open.' },
     ];
     return <><PageHeading c={c} eyebrow="YOUR WORKSPACE" title="Settings" subtitle="Make Await feel like yours." />
       <Pressable accessibilityRole="button" onPress={() => navigateTo('Activity')} style={[styles.infoBox, { backgroundColor: c.subCard, marginBottom: 14 }]}><Text style={{ color: c.ink, fontWeight: '700' }}>Activity timeline ›</Text><Text style={{ color: c.muted, marginTop: 4 }}>Review changes to your follow-ups.</Text></Pressable>
-      <View style={[cardStyle, styles.settingsCard, { marginBottom: 14, borderColor: c.purple, borderWidth: 1 }]}><Text style={[styles.overline, { color: c.purple }]}>THE 1-MONTH BUILD CHALLENGE</Text><Text style={[styles.sectionTitle, { color: c.ink, marginTop: 7 }]}>Build evidence as you build the product</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5, lineHeight: 17 }]}>The brief asks for all eight lifecycle stages, a public GitHub repo with commit history and AGENTS.md, a Codex evidence pack, and a runnable release. Publishing is complete and the 3–5 interview target is met; plan review, participant testing, and remaining native-device checks are still open.</Text><View style={{ marginTop: 17, gap: 12 }}>{stages.map((stage, i) => { const active = ['Minimum met', 'Target met', 'Drafted', 'Built', 'Web checked', 'Web + iOS smoke', 'Reviewed', 'Updated', 'Live web', 'Implemented'].includes(stage.status); return <View key={stage.name} style={styles.challengeStage}><View style={[styles.challengeMarker, { backgroundColor: active ? c.purple : c.line }]}><Text style={{ color: active ? '#fff' : c.muted, fontSize: 10, fontWeight: '800' }}>{i + 1}</Text></View><View style={{ flex: 1 }}><View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><Text style={{ color: c.ink, fontWeight: '700', fontSize: 12 }}>{stage.name}</Text><Tag bg={active ? c.greenSoft : c.subCard} color={active ? c.green : c.muted}>{stage.status}</Tag></View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{stage.detail}</Text></View></View>; })}</View><View style={[styles.challengeRubric, { backgroundColor: c.subCard, borderColor: c.line }]}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '800', marginBottom: 8 }}>Judging rubric · 100 points</Text>{[['Lifecycle coverage and depth', '30'], ['Codex capability use and fit', '25', 'Evidence complete', c.green], ['Model and reasoning-effort discipline', '20', 'Evidence complete', c.green], ['Working result and engineering craft', '15', 'Web verified · native checks open', c.amber], ['Problem worth solving and originality', '10']].map(([label, score, evidenceStatus, statusColor]) => <View key={label} style={[styles.rubricRow, { borderTopColor: c.line }]}><Text style={[styles.recordMeta, { color: c.muted, flex: 1 }]}>{label}{evidenceStatus ? <Text style={{ color: statusColor, fontWeight: '700' }}> · {evidenceStatus}</Text> : null}</Text><Text style={{ color: c.ink, fontSize: 11, fontWeight: '800' }}>{score}</Text></View>)}</View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 10 }]}>The evidence pack documents available model and effort data and states where historic tool metadata is unavailable. Rubric values are category weights, not awarded scores. Prizes shown in the brief: ₹3,00,000 · ₹2,00,000 · ₹1,00,000.</Text></View>
+      <View style={[cardStyle, styles.settingsCard, { marginBottom: 14, borderColor: c.purple, borderWidth: 1 }]}><Text style={[styles.overline, { color: c.purple }]}>THE 1-MONTH BUILD CHALLENGE</Text><Text style={[styles.sectionTitle, { color: c.ink, marginTop: 7 }]}>Build evidence as you build the product</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5, lineHeight: 17 }]}>The brief asks for all eight lifecycle stages, a public GitHub repo with commit history and AGENTS.md, a Codex evidence pack, and a runnable release. The web release and 3–5 interview target are complete. Two reviewers responded; the 4-of-5 unaided target and native OS checks remain open.</Text><View style={{ marginTop: 17, gap: 12 }}>{stages.map((stage, i) => { const active = ['Minimum met', 'Target met', 'Drafted', 'Built', 'Web checked', 'Web + iOS smoke', 'Reviewed', 'Updated', 'Live web', 'Implemented'].includes(stage.status); return <View key={stage.name} style={styles.challengeStage}><View style={[styles.challengeMarker, { backgroundColor: active ? c.purple : c.line }]}><Text style={{ color: active ? '#fff' : c.muted, fontSize: 10, fontWeight: '800' }}>{i + 1}</Text></View><View style={{ flex: 1 }}><View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><Text style={{ color: c.ink, fontWeight: '700', fontSize: 12 }}>{stage.name}</Text><Tag bg={active ? c.greenSoft : c.subCard} color={active ? c.green : c.muted}>{stage.status}</Tag></View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{stage.detail}</Text></View></View>; })}</View><View style={[styles.challengeRubric, { backgroundColor: c.subCard, borderColor: c.line }]}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '800', marginBottom: 8 }}>Judging rubric · 100 points</Text>{[['Lifecycle coverage and depth', '30'], ['Codex capability use and fit', '25', 'Evidence complete', c.green], ['Model and reasoning-effort discipline', '20', 'Evidence complete', c.green], ['Working result and engineering craft', '15', 'Web verified · native checks open', c.amber], ['Problem worth solving and originality', '10', 'Evidence documented', c.green]].map(([label, score, evidenceStatus, statusColor]) => <View key={label} style={[styles.rubricRow, { borderTopColor: c.line }]}><Text style={[styles.recordMeta, { color: c.muted, flex: 1 }]}>{label}{evidenceStatus ? <Text style={{ color: statusColor, fontWeight: '700' }}> · {evidenceStatus}</Text> : null}</Text><Text style={{ color: c.ink, fontSize: 11, fontWeight: '800' }}>{score}</Text></View>)}</View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 10 }]}>The evidence pack documents available model and effort data and states where historic tool metadata is unavailable. Rubric values are category weights, not awarded scores. Prizes shown in the brief: ₹3,00,000 · ₹2,00,000 · ₹1,00,000.</Text></View>
       <View style={[cardStyle, styles.settingsCard]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 8 }]}>Preferences</Text><View style={styles.settingRow}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Dark appearance</Text><Text style={[styles.recordMeta, { color: c.muted }]}>Switch between light and dark</Text></View><Switch accessibilityLabel="Dark appearance" value={dark} onValueChange={setDark} trackColor={{ true: c.purple }} /></View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Local reminders</Text><Text style={[styles.recordMeta, { color: c.muted }]}>{Platform.OS === 'web' ? '9:00 AM device alerts are available in the iOS and Android app.' : 'Notify at 9:00 AM on the follow-up date'}</Text></View>{Platform.OS === 'web' ? <Tag bg={c.amberSoft} color={c.amber}>Mobile only</Tag> : <Switch accessibilityLabel="Local reminders" accessibilityHint="Schedules device alerts at 9 AM for open follow-ups." value={reminders} onValueChange={value => { setReminders(value); if (value) records.filter(r => r.status !== 'done').forEach(r => scheduleReminder(r, true)); else records.forEach(r => cancelReminder(r.id)); }} trackColor={{ true: c.purple }} />}</View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Language</Text><Text style={[styles.recordMeta, { color: c.muted }]}>English · more languages need localization</Text></View><Text style={{ color: c.purple, fontWeight: '700' }}>EN</Text></View></View>
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 10 }]}>Categories</Text><View style={styles.categoryWrap}>{categories.map(x => <Tag key={x} bg={c.purpleSoft} color={c.purple}>{x}</Tag>)}</View><View style={{ flexDirection: 'row', gap: 8, marginTop: 13 }}><TextInput accessibilityLabel="New category name" value={newCat} onChangeText={setNewCat} placeholder="Add a category" placeholderTextColor={c.muted} style={[fieldStyle, { flex: 1, minHeight: 43 }]} /><Action label="Add" small c={c} onPress={() => { addCategory(newCat); setNewCat(''); }} /></View></View>
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink }]}>Connections</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4, marginBottom: 5 }]}>External services need secure credentials and a backend connection.</Text>{integration('AI message assistant', 'Local editable draft is available; connect a model API for AI generation.')}{integration('Gmail & Outlook', 'Email sync requires OAuth and a backend.')}{integration('WhatsApp', 'Messaging integration needs an approved provider connection.')}{integration('Shared trackers', 'Family and team sync needs accounts and a shared database.')}{integration('Screenshot extraction', 'Images can be attached; OCR needs an AI service.')}{integration('Account & cloud sync', 'This prototype stores data only on this device.')}</View>
@@ -446,7 +469,14 @@ function AwaitApp({ initialTab }) {
       </View></View>
     </Modal>
     <ItemForm key={formOpen ? (editing?.id || 'new') : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); }} initial={editing} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
-    <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} />
+    <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} onLogContact={logContact} />
+    <Modal visible={!!contactItem} transparent animationType="slide" onRequestClose={() => setContactItem(null)}>
+      <View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}>
+        <ModalHeader title="Log a contact" subtitle="Record the update you received." c={c} onClose={() => setContactItem(null)} />
+        <TextInput accessibilityLabel="Contact update" value={contactNote} onChangeText={setContactNote} placeholder="What happened or was promised?" placeholderTextColor={c.muted} multiline textAlignVertical="top" maxLength={350} style={[fieldStyle, { minHeight: 100 }]} />
+        <View style={styles.modalActions}><Action label="Cancel" outline c={c} onPress={() => setContactItem(null)} /><Action label="Save contact" c={c} onPress={saveContact} /></View>
+      </KeyboardAvoidingView></View>
+    </Modal>
     <Modal visible={draftOpen} transparent animationType="slide" onRequestClose={() => setDraftOpen(false)}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}><ModalHeader title="A thoughtful follow-up" subtitle="Edit this draft so it sounds like you." c={c} onClose={() => setDraftOpen(false)} /><View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginBottom: 12 }]}><Text style={{ color: c.amber, fontSize: 12, fontWeight: '700' }}>Draft preview uses a local template. Connect an AI service to enable generated suggestions.</Text></View><TextInput accessibilityLabel="Follow-up message draft" value={draft} onChangeText={setDraft} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 145 }]} /><View style={styles.modalActions}><Action label="Close" outline c={c} onPress={() => setDraftOpen(false)} /><Action label="Share draft" c={c} onPress={() => Share.share({ message: draft })} /></View></KeyboardAvoidingView></View></Modal>
   </SafeAreaView>;
 }
@@ -464,7 +494,7 @@ function ItemForm({ visible, onClose, initial, categories, c, fieldStyle, onSave
     <FormField label="Next check-in date *" c={c}><Pressable accessibilityRole="button" accessibilityLabel={`Change next check-in date, currently ${prettyDate(dueDate)}`} onPress={() => { setDateValue(new Date(`${dueDate}T12:00:00`)); setShowDate(true); }} style={[fieldStyle, styles.dateInput]}><Text style={{ color: c.ink, fontWeight: '700' }}>{prettyDate(dueDate, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })}</Text><Text style={{ color: c.purple, fontWeight: '700' }}>Change</Text></Pressable><View style={styles.dateChips}>{[['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([label, n]) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={`Set check-in: ${label}`} accessibilityState={{ selected: dueDate === addDays(dateOnly(), n) }} onPress={() => setDueDate(addDays(dateOnly(), n))} style={[styles.smallChip, { backgroundColor: dueDate === addDays(dateOnly(), n) ? c.purpleSoft : c.subCard, borderColor: c.line }]}><Text style={{ color: dueDate === addDays(dateOnly(), n) ? c.purple : c.muted, fontSize: 11, fontWeight: '700' }}>{label}</Text></Pressable>)}</View>{showDate && <DateTimePicker value={dateValue} mode="date" display={Platform.OS === 'ios' ? 'spinner' : 'default'} minimumDate={new Date()} onChange={(event, date) => { if (Platform.OS === 'android') setShowDate(false); if (date) { setDateValue(date); setDueDate(dateOnly(date)); } }} />}{showDate && Platform.OS === 'ios' && <Action label="Use this date" small c={c} onPress={() => setShowDate(false)} />}</FormField>
     <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Last contact (optional)" c={c}><TextInput value={lastContact} onChangeText={setLastContact} placeholder="YYYY-MM-DD" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Progress %" c={c}><TextInput value={progress} onChangeText={setProgress} keyboardType="number-pad" placeholder="10" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View></View>
     <FormField label="Context or reference" c={c}><TextInput value={notes} onChangeText={setNotes} placeholder="What was promised? Any useful reference number?" placeholderTextColor={c.muted} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 78 }]} maxLength={350} /></FormField>
-    <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Repeat after (days)" c={c}><TextInput value={repeatDays} onChangeText={setRepeatDays} keyboardType="number-pad" placeholder="0 = no repeat" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Reminder" c={c}><View style={[fieldStyle, styles.reminderPill]}><Text style={{ color: c.green, fontWeight: '800' }}>◷  9:00 AM</Text></View></FormField></View></View>
+    <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Repeat after (days)" c={c}><TextInput value={repeatDays} onChangeText={setRepeatDays} keyboardType="number-pad" placeholder="0 = no repeat" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Reminder" c={c}><View style={[fieldStyle, styles.reminderPill]}><Text style={{ color: c.green, fontWeight: '800' }}> {Platform.OS === 'web' ? 'Date only on web' : '◷  9:00 AM local'}</Text></View></FormField></View></View>
     <FormField label="Documents & screenshots" c={c}><View style={{ flexDirection: 'row', gap: 8 }}><Action label="＋ Document" outline small c={c} onPress={() => addFile(attachDocument)} /><Action label="＋ Screenshot" outline small c={c} onPress={() => addFile(attachScreenshot)} /></View>{attachments.map((file, i) => <View key={`${file.name}-${i}`} style={[styles.attachmentRow, { backgroundColor: c.subCard }]}><Text style={{ color: c.purple }}>{file.kind === 'image' ? '▧' : '▤'}</Text><Text numberOfLines={1} style={{ flex: 1, color: c.ink, fontSize: 12 }}>{file.name}</Text><Pressable accessibilityRole="button" accessibilityLabel={`Remove attachment: ${file.name}`} accessibilityHint="Removes this file from the follow-up." onPress={() => setAttachments(prev => prev.filter((_, j) => j !== i))} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c.red, fontSize: 18 }}>×</Text></Pressable></View>)}</FormField>
     </ScrollView><View style={styles.modalActions}><Action label="Cancel" outline c={c} onPress={onClose} /><Action label={initial ? 'Save changes' : 'Save follow-up'} c={c} onPress={submit} /></View></KeyboardAvoidingView></View></Modal>;
 }
@@ -479,7 +509,7 @@ function FormField({ label, children, c }) {
   return <View style={{ gap: 7, marginBottom: 14 }}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '700' }}>{label}</Text>{accessibleChildren}</View>;
 }
 
-function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, onStatus, onCalendar, onShare, onDelete }) {
+function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, onStatus, onCalendar, onShare, onDelete, onLogContact }) {
   if (!item) return null;
   const due = dueText(item);
   return <Modal visible={!!item} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><View style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title="Follow-up details" subtitle="Your next step, all in one place." c={c} onClose={onClose} /><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
@@ -487,9 +517,9 @@ function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, 
     <View style={styles.detailGrid}><DetailCell label="NEXT CHECK-IN" value={prettyDate(item.dueDate, { month: 'long', day: 'numeric', year: 'numeric' })} c={c} /><DetailCell label="LAST CONTACT" value={prettyDate(item.lastContact)} c={c} /><DetailCell label="STATUS" value={item.status === 'follow-up' ? 'Needs follow-up' : item.status === 'done' ? 'Resolved' : 'Waiting'} c={c} /><DetailCell label="REPEAT" value={item.repeatDays ? `Every ${item.repeatDays} days` : 'No repeat'} c={c} /></View>
     {item.notes ? <View style={{ marginTop: 18 }}><Label c={c}>CONTEXT</Label><Text style={[styles.detailText, { color: c.ink }]}>{item.notes}</Text></View> : null}
     {item.attachments?.length ? <View style={{ marginTop: 18 }}><Label c={c}>ATTACHMENTS</Label>{item.attachments.map((f, i) => <Text key={i} style={[styles.recordMeta, { color: c.ink, marginTop: 7 }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name}</Text>)}<Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>Screenshot extraction needs an AI service connection.</Text></View> : null}
-    <View style={{ marginTop: 18 }}><Label c={c}>ACTIVITY</Label><View style={{ marginTop: 10, gap: 10 }}>{(item.events || []).map(event => <View key={event.id} style={{ flexDirection: 'row', gap: 9, alignItems: 'center' }}><View style={[styles.timelineDot, { backgroundColor: c.purple }]} /><View><Text style={{ color: c.ink, fontWeight: '600', fontSize: 12 }}>{event.label}</Text><Text style={{ color: c.muted, fontSize: 11 }}>{new Date(event.at).toLocaleString()}</Text></View></View>)}</View></View>
-    <View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginTop: 18 }]}><Text style={{ color: c.amber, fontWeight: '800', fontSize: 12 }}>Next-step suggestion</Text><Text style={[styles.recordMeta, { color: c.ink, marginTop: 4 }]}>{daysAway(item.dueDate) < -7 ? 'It has been over a week. Include your reference number and ask for a clear resolution date.' : daysAway(item.dueDate) < 0 ? 'Your check-in date passed. Send a short, polite status request.' : 'Keep the next check-in date visible; a reminder will arrive at 9:00 AM.'}</Text></View>
-    <View style={styles.detailActions}><Action label="Edit" outline small c={c} onPress={() => onEdit(item)} /><Action label="Draft message" small c={c} onPress={() => onDraft(item)} /><Action label="Calendar" outline small c={c} onPress={() => onCalendar(item)} /><Action label="Share" outline small c={c} onPress={() => onShare(item)} /><Action label="Delete" outline small c={c} onPress={() => onDelete(item)} /></View>
+    <View style={{ marginTop: 18 }}><Label c={c}>ACTIVITY</Label><View style={{ marginTop: 10, gap: 10 }}>{(item.events || []).map(event => <View key={event.id} style={{ flexDirection: 'row', gap: 9, alignItems: 'center' }}><View style={[styles.timelineDot, { backgroundColor: c.purple }]} /><View><Text style={{ color: c.ink, fontWeight: '600', fontSize: 12 }}>{event.label}</Text>{event.note ? <Text style={{ color: c.ink, fontSize: 12 }}>{event.note}</Text> : null}<Text style={{ color: c.muted, fontSize: 11 }}>{new Date(event.at).toLocaleString()}</Text></View></View>)}</View></View>
+    <View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginTop: 18 }]}><Text style={{ color: c.amber, fontWeight: '800', fontSize: 12 }}>Next-step suggestion</Text><Text style={[styles.recordMeta, { color: c.ink, marginTop: 4 }]}>{daysAway(item.dueDate) < -7 ? 'It has been over a week. Include your reference number and ask for a clear resolution date.' : daysAway(item.dueDate) < 0 ? 'Your check-in date passed. Send a short, polite status request.' : Platform.OS === 'web' ? 'Keep the next check-in date visible in your agenda.' : 'A 9:00 AM local reminder is available when reminders and permissions are enabled.'}</Text></View>
+    <View style={styles.detailActions}><Action label="Edit" outline small c={c} onPress={() => onEdit(item)} /><Action label="Log contact" outline small c={c} onPress={() => onLogContact(item)} /><Action label="Draft message" small c={c} onPress={() => onDraft(item)} /><Action label="Calendar" outline small c={c} onPress={() => onCalendar(item)} /><Action label="Share" outline small c={c} onPress={() => onShare(item)} /><Action label="Delete" outline small c={c} onPress={() => onDelete(item)} /></View>
     {item.status !== 'done' ? <><View style={styles.statusChoices}><Action label="Waiting" outline small c={c} onPress={() => onStatus(item, 'waiting')} /><Action label="Needs follow-up" outline small c={c} onPress={() => onStatus(item, 'follow-up')} /><Action label="Mark resolved ✓" small c={c} onPress={() => onComplete(item)} /></View></> : <Action label="Reopen follow-up" outline c={c} onPress={() => onStatus(item, 'waiting')} />}
   </ScrollView></View></View></Modal>;
 }
