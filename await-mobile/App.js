@@ -9,6 +9,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Storage from './src/lib/storage';
 import recurrence from './src/lib/recurrence';
 import startupStorage from './src/lib/startup-storage';
+import legacySamples from './src/lib/legacy-samples';
 import * as Notifications from 'expo-notifications';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -33,13 +34,6 @@ const addDays = (date, count) => { const d = new Date(`${date}T12:00:00`); d.set
 const prettyDate = (value, options = { month: 'short', day: 'numeric' }) => value ? new Date(`${value}T12:00:00`).toLocaleDateString(undefined, options) : 'No date';
 const daysAway = value => Math.round((new Date(`${value}T12:00:00`).getTime() - new Date(`${dateOnly()}T12:00:00`).getTime()) / 86400000);
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-const SEED = [
-  { id: 's1', title: 'Refund for duplicate payment', category: 'Refund', contact: 'Northstar Mobile', dueDate: dateOnly(), lastContact: addDays(dateOnly(), -4), notes: 'Support confirmed the duplicate charge is being reviewed.', status: 'waiting', progress: 35, createdAt: Date.now() - 900000, attachments: [], repeatDays: 0, events: [{ id: 'e1', label: 'Follow-up added', at: Date.now() - 900000 }] },
-  { id: 's2', title: 'Application status', category: 'Application', contact: 'Product design internship', dueDate: addDays(dateOnly(), 2), lastContact: addDays(dateOnly(), -6), notes: 'Sent the application last week.', status: 'waiting', progress: 20, createdAt: Date.now() - 700000, attachments: [], repeatDays: 0, events: [{ id: 'e2', label: 'Application added', at: Date.now() - 700000 }] },
-  { id: 's3', title: 'Laptop repair estimate', category: 'Repair', contact: 'City Tech Repairs', dueDate: addDays(dateOnly(), -2), lastContact: addDays(dateOnly(), -7), notes: 'They were waiting for a replacement part.', status: 'follow-up', progress: 55, createdAt: Date.now() - 500000, attachments: [], repeatDays: 0, events: [{ id: 'e3', label: 'Repair follow-up added', at: Date.now() - 500000 }] },
-  { id: 's4', title: 'Reply about weekend plans', category: 'Reply', contact: 'Maya', dueDate: addDays(dateOnly(), 4), lastContact: addDays(dateOnly(), -1), notes: '', status: 'waiting', progress: 10, createdAt: Date.now() - 300000, attachments: [], repeatDays: 0, events: [{ id: 'e4', label: 'Follow-up added', at: Date.now() - 300000 }] },
-];
-
 if (Platform.OS !== 'web') {
   Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
 }
@@ -107,7 +101,7 @@ function AwaitApp({ initialTab }) {
           { records: [], categories: CATEGORIES },
         );
         if (!active) return;
-        setRecords(snapshot.records);
+        setRecords(legacySamples.removeUntouchedSamples(snapshot.records));
         setCategories(snapshot.categories);
         setHasEntered(snapshot.entered);
         setDark(snapshot.preferences.themeVersion === 2 ? Boolean(snapshot.preferences.dark) : true);
@@ -263,7 +257,6 @@ function AwaitApp({ initialTab }) {
   function HomeScreen() {
     const overdue = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) < 0).length;
     const today = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) === 0).length;
-    const upcoming = records.filter(r => r.status !== 'done').sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 5);
     return <>
       <View style={styles.summary}>
         <SummaryBackdrop dark={dark} />
@@ -284,14 +277,16 @@ function AwaitApp({ initialTab }) {
           </View>
         </View>
       </View>
-      {upcoming.length ? <View style={{ gap: 12, marginTop: 30 }}>
-        <Text style={[editorial.heading, { color: c.ink, fontSize: 34 }]}>Next follow-ups</Text>
-        {upcoming.map(item => <View key={item.id}>{recordCard(item)}</View>)}
-      </View> : <View style={{ marginTop: 30 }}>
-        <EmptyPanel c={c} title="A clean slate." action={<View style={{ marginTop: 10 }}><PillButton c={c} label="Add your first follow-up" onPress={startNew} /></View>}>
+      <View style={{ marginTop: 30 }}>
+        {records.length === 0 ? <EmptyPanel c={c} title="A clean slate." action={<View style={{ marginTop: 10 }}><PillButton c={c} label="Add your first follow-up" onPress={startNew} /></View>}>
           Add the first thing you’re waiting on: a refund, a reply, a repair. Await keeps track of the date so you don’t have to.
-        </EmptyPanel>
-      </View>}
+        </EmptyPanel> : <View style={{ gap: 12, alignItems: 'flex-start' }}>
+          <PillButton c={c} label="New follow-up" onPress={startNew} />
+          <Pressable accessibilityRole="button" onPress={() => navigateTo('Trackers')} style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Text style={{ color: c.muted, fontSize: 15 }}>View all trackers ›</Text>
+          </Pressable>
+        </View>}
+      </View>
     </>;
   }
 
@@ -372,7 +367,6 @@ function AwaitApp({ initialTab }) {
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink }]}>Connections</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4, marginBottom: 5 }]}>External services need secure credentials and a backend connection.</Text>{integration('AI message assistant', 'Local editable draft is available; connect a model API for AI generation.')}{integration('Gmail & Outlook', 'Email sync requires OAuth and a backend.')}{integration('WhatsApp', 'Messaging integration needs an approved provider connection.')}{integration('Shared trackers', 'Family and team sync needs accounts and a shared database.')}{integration('Screenshot extraction', 'Images can be attached; OCR needs an AI service.')}{integration('Account & cloud sync', 'This prototype stores data only on this device.')}</View>
       <Pressable accessibilityRole="button" accessibilityLabel="Workspace admin preview" onPress={() => Alert.alert('Admin preview', `Local workspace overview\n\n${openCount} open · ${dueCount} due · ${doneCount} resolved\n${categories.length} categories\n\nA multi-user admin panel needs account roles and a shared backend.`)} style={[styles.infoBox, { backgroundColor: c.purpleSoft, marginTop: 14 }]}><Text style={{ color: c.purple, fontWeight: '800' }}>Workspace admin preview ›</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Review local usage summary and configuration.</Text></Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Privacy and data information" onPress={() => Alert.alert('Privacy & data', Platform.OS === 'web' ? 'Your follow-up records are stored in this browser’s local storage. Cloud backup and account sync are not connected. Avoid adding highly sensitive information until encrypted sync is implemented.' : 'Your follow-up records are stored locally on this device using SQLite-backed app storage. Cloud backup and account sync are not connected. Avoid adding highly sensitive information until encrypted sync is implemented.')} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy & data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>See where your local data lives.</Text></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Reset sample data" onPress={() => Alert.alert('Reset demo data?', 'Replace local records with the example follow-ups?', [{ text: 'Cancel', style: 'cancel' }, { text: 'Reset', style: 'destructive', onPress: () => { setRecords(SEED); showToast('Demo data restored'); } }])} style={[styles.resetButton, { borderColor: c.line }]}><Text style={{ color: c.red, fontWeight: '700' }}>Reset sample data</Text></Pressable>
     </>;
   }
 

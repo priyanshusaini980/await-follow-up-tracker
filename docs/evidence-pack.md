@@ -470,3 +470,9 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Verification:** A temporary local preview with onboarding bypassed for testing showed the new screens. A fictional follow-up was created and resolved, the Done filter worked, and Agenda and Insights opened. Web, iOS and Android exports, lint, seven unit tests and Expo Doctor passed.
 - **Boundary:** The redesigned native app has not been installed on a physical device. The app version was raised to 1.1.0 for the new native font and SVG dependencies. The public web deployment has not been updated.
 - **Tools/models:** Codex repository editing, Expo CLI, local browser preview. Exact model identifier was unavailable in this session.
+
+### 2026-12-15 — Clean dashboard
+
+- Removed the dashboard’s next-follow-ups list and the option to restore demo records. New spaces start empty.
+- Existing untouched legacy examples are removed on load using their original fields and event history. Edited examples and user-created records are retained in Trackers.
+- Nine unit tests and lint passed. The migration tests cover changed dates, notes, attachments and history.
