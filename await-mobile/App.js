@@ -18,8 +18,12 @@ import * as ImagePicker from 'expo-image-picker';
 import * as Calendar from 'expo-calendar';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import WelcomeScreen from './src/components/WelcomeScreen';
+import StartupScreen from './src/components/StartupScreen';
 import { useFonts } from 'expo-font';
 import { editorial, Icon, PageHeading, EmptyPanel, PillButton, SummaryBackdrop, DotMark } from './src/components/EditorialUI';
+
+// Keep the launch gate out of subsequent route changes in this app session.
+let startupDismissedForSession = false;
 
 const STORE_KEY = 'await.records.v1';
 const { nextRecurringDate } = recurrence;
@@ -75,14 +79,18 @@ function FadeUp({ children, delay = 0 }) {
 
 export default function App({ initialTab = 'Home' }) {
   const [fontsLoaded, fontError] = useFonts({ InstrumentSerif: require('./assets/fonts/InstrumentSerif-Regular.ttf') });
-  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: '#161615' }} />;
-  return <SafeAreaProvider><AwaitApp initialTab={initialTab} /></SafeAreaProvider>;
+  return <SafeAreaProvider>
+    {!fontsLoaded && !fontError
+      ? <StartupScreen progress={10} />
+      : <AwaitApp initialTab={initialTab} />}
+  </SafeAreaProvider>;
 }
 
 function AwaitApp({ initialTab }) {
   const [records, setRecords] = useState([]);
   const [categories, setCategories] = useState(CATEGORIES);
   const [loaded, setLoaded] = useState(false);
+  const [startupDismissed, setStartupDismissed] = useState(() => startupDismissedForSession);
   const [hasEntered, setHasEntered] = useState(false);
   const [onboardingReady, setOnboardingReady] = useState(false);
   const [startupError, setStartupError] = useState(false);
@@ -432,7 +440,14 @@ function AwaitApp({ initialTab }) {
       <Action label="Try again" c={c} onPress={() => { setStartupError(false); setLoadAttempt(value => value + 1); }} />
     </View>
   </SafeAreaView>;
-  if (!loaded || !onboardingReady) return <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style="dark" /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text style={{ color: c.muted, fontSize: 13 }}>Preparing your space…</Text></View></SafeAreaView>;
+  if (!startupDismissed || !loaded || !onboardingReady) return <StartupScreen
+    ready={loaded && onboardingReady}
+    progress={loaded && onboardingReady ? 100 : 35}
+    onOpen={() => {
+      startupDismissedForSession = true;
+      setStartupDismissed(true);
+    }}
+  />;
   if (!hasEntered) return <><StatusBar style="light" /><WelcomeScreen onAuthenticated={async result => { await continueLocally(); showToast(result?.created ? 'Account created. You’re signed in.' : 'Signed in successfully.'); }} /></>;
 
   return <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style={dark ? 'light' : 'dark'} />
