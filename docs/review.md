@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-14
 **Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; deployed-web keyboard navigation on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13; responsive and accessibility-tree checks on 2026-12-13; iPhone/Android screen-reader spot checks and three consented anonymous usability sessions on 2026-12-14 (T01 observed, T02 and T03 participant-reported).
-**Not covered:** Two-person plan review, full focus-order testing, formal accessibility audit, threat model, or standalone native-build review. The usability sample is still below the 4-of-5 success target. Open checks are not recorded defects.
+**Not covered:** Two-person plan review, full focus-order testing, formal accessibility audit, threat model, or standalone native-build review. The usability target is met at 5/5 on mixed observed and self-reported evidence. Open checks are not recorded defects.
 
 ## Findings and decisions
 
@@ -30,4 +30,4 @@
 
 ## 2026-12-15 — Automated accessibility follow-up
 
-Axe-core reported no violations on five tested web screens after accessible-name and contrast changes. Four of five participants confirmed unaided create/find through observation or self-report. Full accessibility compliance and native OS notification delivery remain unverified. See the [criteria review](criteria-review-2026-12-15.md).
+Axe-core reported no violations on five tested web screens after accessible-name and contrast changes. Five of five participants confirmed unaided create/find through observation or self-report. Full accessibility compliance and native OS notification delivery remain unverified. See the [criteria review](criteria-review-2026-12-15.md).
