@@ -495,3 +495,11 @@ Codex used the local web export, Playwright Core, Chrome and axe-core to scan re
 ### 2026-12-15 — T05 follow-up
 
 T05 selected “Both without help” when asked whether they created the follow-up and found its check-in date in their live test. This retrospective self-report brings unaided create/find to 5/5, with T01 observed and T02–T05 self-reported. It does not verify other task details or independent market validation.
+
+### 2026-12-15 — Offline restart and native delivery follow-up
+
+- **Web verification:** `npm run offline:check` exports the app, installs its service worker in an isolated Chrome profile, creates a fictional account and follow-up, stops the local server, closes the browser, and launches the same profile offline. The saved follow-up opened successfully from the cached shell. The cache contained 37 static files. This covers the local export in desktop Chrome.
+- **Native verification:** The owner reported seeing the generic iPhone QA alert scheduled for Dec 15 at 9:00 AM. The notification queue and exact delivery timestamp were not independently inspected. See the [device checklist](native-device-checklist.md).
+- **Engineering checks:** 16 Node tests, lint, SDK dependency validation, Expo Doctor (20/20), and iOS/Android JavaScript exports passed. Native binaries were not signed or installed for these checks.
+- **Tools and models:** Codex, Node, Playwright Core, Chrome, Expo CLI and Expo Doctor. Per-turn model and reasoning settings were not exposed for these checks.
+- **Remaining limits:** Physical installed-web offline launch, native OS cancellation and recurrence delivery, signed standalone builds, and outside-network market validation remain unverified.

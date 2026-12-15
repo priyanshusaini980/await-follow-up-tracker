@@ -56,3 +56,7 @@ The public Pages release was deployed and opened successfully in a clean browser
 This remains an in-progress challenge entry. Outside-network research and native OS notification checks remain open. Sample records are demonstration data, not user research.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.
+
+### Offline release check
+
+From `await-mobile/`, run `npm run offline:check` with Chrome installed. Set `CHROME_PATH` if needed. The check restarts an isolated browser profile offline after stopping the local server and verifies a fictional saved follow-up.

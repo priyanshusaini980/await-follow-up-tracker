@@ -29,6 +29,6 @@ An [experimental study of time-based intentions](https://pubmed.ncbi.nlm.nih.gov
 
 ## Validation and next measurement
 
-Three earlier web sessions are in the [field pack](field-validation-pack.md). The subsequent reviewer reports and their limits are in [the current criteria review](criteria-review-2026-12-15.md). The plan’s target is four of five people creating and finding an item without help. Count only explicitly unaided results; unknown assistance does not count as success.
+Five web sessions are in the [field pack](field-validation-pack.md). The subsequent reviewer reports and their limits are in [the current criteria review](criteria-review-2026-12-15.md). The plan’s target is four of five people creating and finding an item without help. Count only explicitly unaided results; unknown assistance does not count as success.
 
 For a stronger test, recruit outside the owner’s network and compare a fictional delayed promise using the participant’s existing method and Await. Record time to find the next date and prior contact, errors, assistance and preference. Obtain consent and collect no personal records. This comparison has not been run.

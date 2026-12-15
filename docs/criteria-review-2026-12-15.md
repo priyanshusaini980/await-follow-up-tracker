@@ -40,4 +40,8 @@ T01 was observed creating and finding without help. T02, T03 and T04 confirmed u
 | Rapid edits followed by cancel | Pass with fake scheduler |
 | Cancellation failure prevents duplicate and retry recovers | Pass with fake scheduler |
 
-Native OS queue inspection, delivery after restart and recurring alerts still need physical-device evidence. See [native checklist](native-device-checklist.md).
+The owner reported seeing the Dec 15 iPhone QA alert. Native OS queue inspection, delivery after restart and recurring alerts still need physical-device evidence. See [native checklist](native-device-checklist.md).
+
+## Offline release verification
+
+The local static export reopened a saved fictional follow-up after closing and relaunching Chrome with networking disabled and the server stopped. The service worker cached 37 static files. This test does not cover a physical phone’s installed web app or a signed native build. See `npm run offline:check` in `await-mobile/`.

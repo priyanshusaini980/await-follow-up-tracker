@@ -149,3 +149,7 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 - **Test item:** Synthetic `QA`, waiting status, no recurrence; changed its check-in from Dec 15 to Dec 16, 2026.
 - **Observed:** After Save, the row displayed `16 Dec` and Await showed: “Device reminder set for 16 Dec 2026 at 9:00 AM.” This confirms the app's notification scheduling call returned success and the participant-requested date confirmation is visible in the native app.
 - **Limit:** The OS scheduled-notification queue was not inspected and the Dec 16 alert has not yet been delivered. Cancellation, reminder disable/re-enable, and delivery after app restart remain unverified. The generic QA item remains open with its Dec 16 local reminder scheduled.
+
+### 2026-12-15 — iPhone alert delivery follow-up
+
+The owner answered “Yes, I saw it” when asked whether the generic iPhone QA reminder scheduled for Dec 15 at 9:00 AM appeared as a notification. This is a device-owner report from the Expo Go test. No OS queue, exact delivery timestamp, or notification history was independently inspected. The Dec 16 alert and post-restart delivery remain unverified.

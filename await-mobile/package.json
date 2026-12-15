@@ -34,6 +34,7 @@
     "web": "expo start --web",
     "release:web": "expo export --platform web && node scripts/prepare-web-release.cjs",
     "a11y:audit": "npm run release:web && node scripts/a11y-audit.cjs",
+    "offline:check": "npm run release:web && node scripts/offline-release-check.cjs",
     "lint": "expo lint",
     "test": "node --test"
   },

@@ -14,11 +14,11 @@ The [Pages workflow](https://github.com/priyanshusaini980/await-follow-up-tracke
 - [x] Push the source, root `AGENTS.md`, app instructions, and evidence pack to the public repository.
 - [x] Scan tracked project files for common secret/private-key patterns; no matches found. There are no participant notes in the repository. Public commit author email uses GitHub's no-reply address.
 - [x] Run the Expo Go app on iPhone and Android and record the basic outcomes. The owner reports both opened, saved generic items, and delivered their 9:00 AM alerts on 2026-12-13. On 2026-12-14, iPhone 15 Pro testing also confirmed save, reschedule, recurring resolution, and next-occurrence creation. Standalone builds and launcher-icon appearance were not produced; the challenge's runnable web release is live.
-- [ ] Finish native reminder verification using [`native-device-checklist.md`](native-device-checklist.md). iPhone app-level reschedule/resolve/repeat and successful Dec 15/16 local-schedule confirmations, plus Android app-level reschedule/resolve and app-state persistence after relaunch, were observed or reported on 2026-12-14. OS queue inspection, cancellation confirmation, disabling reminders, actual delivery of the new Dec 15 iPhone alert, post-restart alert delivery, and repeat delivery remain unverified.
+- [ ] Finish native reminder verification using [`native-device-checklist.md`](native-device-checklist.md). iPhone app-level reschedule/resolve/repeat and successful Dec 15/16 local-schedule confirmations, plus Android app-level reschedule/resolve and app-state persistence after relaunch, were observed or reported on 2026-12-14. OS queue inspection, cancellation confirmation, disabling reminders, post-restart alert delivery, and repeat delivery remain unverified.
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
 - [x] Meet the numeric interview and usability targets. R01–R05 came through the owner’s network. T01 was observed unaided and T02–T04 confirmed unaided create/find by self-report. T05 also confirmed unaided create/find by self-report. Outside-network research remains open.
-- [ ] Review the plan and core flow with at least two people and record changes.
+- [x] Record two plan reviews and core-flow reports. One reviewer reported no concerns; the other flagged inconsistent web/mobile reminders. Platform-specific reminder copy and verification limits are documented in the [criteria review](criteria-review-2026-12-15.md).
 - [x] Complete web keyboard navigation and source/DOM accessibility spot checks, plus owner-observed iPhone VoiceOver and Android TalkBack spot checks on 2026-12-14. Formal accessibility and user-feedback reviews remain open.
 - [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
 - [x] Maintain the dated evidence pack and link stage artifacts.
@@ -39,3 +39,7 @@ The static output is generated in `await-mobile/dist/`. It was smoke-checked loc
 ## 2026-12-15 criteria update
 
 The public web release remains the runnable submission. Two reviewers supplied plan feedback and brief task reports. The unaided target is met at 5/5 on mixed observed and self-reported evidence. Independent market research and native OS notification checks remain open. See [criteria review](criteria-review-2026-12-15.md) for current evidence and limits.
+
+### 2026-12-15 — Offline restart check
+
+The exported web app reopened a saved fictional follow-up in a fresh browser process using the same Chrome profile after the local server stopped and networking was disabled. Run `npm run offline:check` from `await-mobile/` with Chrome installed or `CHROME_PATH` set. This does not establish physical phone offline behavior. The owner also reported seeing the Dec 15 iPhone QA alert. Native queue inspection and recurring delivery remain open.
