@@ -1,5 +1,9 @@
 # Ship — release readiness
 
+## 2026-12-15 — Installable web release
+
+The [Pages workflow](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49481750441) completed successfully. The live HTML includes the install manifest and service worker registration; the manifest, worker, and all 34 precached static files returned HTTP 200. The worker caches app files only, not user records or external requests. Offline launch on a physical iPhone remains to be checked after adding the site to the Home Screen and opening it online. Expo Go still requires a running development server; a standalone iOS build requires Apple signing and device registration for internal distribution.
+
 **Updated:** 2026-12-14
 **Workshop date:** 2026-12-08; nominal one-month anniversary 2027-01-08 (exact organizer cutoff time/time zone not provided).
 **Current state:** The public source repository is [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker) and the deployed app is [await-follow-up-tracker on GitHub Pages](https://priyanshusaini980.github.io/await-follow-up-tracker/). The latest successful Pages workflow is [49313712410](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49313712410); it completed on 2026-12-14, and the published root returned HTTP 200. Later commits update evidence documents only. The reminder-date confirmation update was deployed in [workflow run 49282140433](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49282140433). Earlier releases include the refreshed welcome in [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502) and the launcher icon in [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241).
