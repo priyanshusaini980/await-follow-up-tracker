@@ -16,7 +16,7 @@ for (const name of fs.readdirSync(path.join(root, 'pwa-icons'))) {
 const manifest = {
   id: scope, name: 'Await — Follow-up Tracker', short_name: 'Await',
   description: 'Track pending follow-ups and their next check-in dates.',
-  start_url: scope, scope, display: 'standalone', background_color: '#F1EBDC', theme_color: '#F1EBDC',
+  start_url: scope, scope, display: 'standalone', background_color: '#161615', theme_color: '#161615',
   icons: [192, 512].map(size => ({ src: url(`icon-${size}.png`), sizes: `${size}x${size}`, type: 'image/png' })),
 };
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest));
@@ -28,7 +28,7 @@ function files(dir, prefix = '') {
   });
 }
 const htmlFiles = files(dist).filter(name => name.endsWith('.html'));
-const head = `<link rel="manifest" href="${url('manifest.webmanifest')}"><link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F1EBDC">`;
+const head = `<link rel="manifest" href="${url('manifest.webmanifest')}"><link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#161615">`;
 const register = `<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register(${JSON.stringify(url('sw.js'))},{scope:${JSON.stringify(scope)}}).catch(function(){});});}</script>`;
 for (const name of htmlFiles) {
   const filename = path.join(dist, name);

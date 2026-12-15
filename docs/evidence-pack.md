@@ -462,3 +462,11 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Boundary:** No signed native build or physical offline cold launch was verified. The EAS project had no builds and the device lookup found no Apple team. Apple signing and a registered iPhone are required for an ad hoc preview. No paid service was started. The Expo Go QR still requires a running development server.
 - **Tools/models:** Codex repository editing, Expo SDK 58 CLI, EAS CLI and browser verification. The current session did not expose an exact model identifier.
 - **Artifacts:** [Native release guide](native-release.md), `await-mobile/eas.json`, `await-mobile/app.json`, `await-mobile/src/lib/startup-storage.js`, `await-mobile/tests/startup-storage.test.cjs`.
+
+### 2026-12-15 — Editorial interface redesign
+
+- **Stages:** Build / Test / Document
+- **Change:** Matched the supplied screenshots with a charcoal palette, warm accents, serif headings, a summary panel, dashed empty states, and Dashboard, Trackers, Agenda and Insights navigation. Restyled the welcome and account screens. Settings and activity remain available through the profile control.
+- **Verification:** A temporary local preview with onboarding bypassed for testing showed the new screens. A fictional follow-up was created and resolved, the Done filter worked, and Agenda and Insights opened. Web, iOS and Android exports, lint, seven unit tests and Expo Doctor passed.
+- **Boundary:** The redesigned native app has not been installed on a physical device. The app version was raised to 1.1.0 for the new native font and SVG dependencies. The public web deployment has not been updated.
+- **Tools/models:** Codex repository editing, Expo CLI, local browser preview. Exact model identifier was unavailable in this session.

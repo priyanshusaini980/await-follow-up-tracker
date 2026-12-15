@@ -4,7 +4,7 @@
 
 Expo Go opens a development project from a running Metro server or tunnel. A tunnel can expire or disconnect, producing the reported 502. The Expo Go QR is a development convenience and cannot provide a permanent standalone installation.
 
-The `preview` EAS profile produces an internally distributed native app with JavaScript and assets embedded in the binary. It uses the `preview` update channel. The `production` profile uses the `production` channel. EAS Update is configured at the project's HTTPS endpoint in `app.json`. The runtime policy is `appVersion`, currently 1.0.0. Increment the app version and make a new native build when changing native dependencies or configuration. Compatible JavaScript and bundled asset changes can be delivered over the air.
+The `preview` EAS profile produces an internally distributed native app with JavaScript and assets embedded in the binary. It uses the `preview` update channel. The `production` profile uses the `production` channel. EAS Update is configured at the project's HTTPS endpoint in `app.json`. The runtime policy is `appVersion`, currently 1.1.0. Increment the app version and make a new native build when changing native dependencies or configuration. Compatible JavaScript and bundled asset changes can be delivered over the air.
 
 Installed release builds use the downloaded update or embedded bundle when the update service is unavailable. Update checks do not need a development server. A new update may download on one launch and run on the next cold launch. Await's records and account are local to the app installation. There is no required application backend, remote push service, or email OTP service. Local notifications depend on device permission and OS scheduling.
 

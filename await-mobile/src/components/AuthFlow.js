@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { createAwaitAccount, signInAwaitAccount } from '../lib/auth';
 
-const ink = '#17211F';
-const muted = '#687571';
-const green = '#087F68';
+const ink = '#F1EFE8';
+const muted = '#B2AA9D';
+const green = '#D27343';
 
 function formatDateInput(value) {
   const digits = value.replace(/\D/g, '').slice(0, 6);
@@ -103,7 +103,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
         value={value}
         onChangeText={onChangeText}
         placeholder={options.placeholder || label}
-        placeholderTextColor="#8A9692"
+        placeholderTextColor="#B2AA9D"
         style={styles.input}
         autoCapitalize={options.autoCapitalize || 'words'}
         autoCorrect={false}
@@ -119,7 +119,7 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
 
   function primary(label, onPress) {
     return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: busy }} disabled={busy} onPress={onPress} style={({ pressed }) => [styles.primary, pressed && styles.pressed, busy && styles.disabled]}>
-      {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{label}</Text>}
+      {busy ? <ActivityIndicator color="#191817" /> : <Text style={styles.primaryText}>{label}</Text>}
     </Pressable>;
   }
 
@@ -167,29 +167,29 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
 }
 
 const styles = StyleSheet.create({
-  shell: { flex: 1, width: '100%' },
+  shell: { width: '100%', maxWidth: 440, maxHeight: '92%', flexShrink: 1, backgroundColor: '#211F1D', borderRadius: 26, overflow: 'hidden', borderWidth: 1, borderColor: '#3C3934' },
   content: { padding: 22, paddingBottom: 30 },
   topline: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 23 },
-  brandMark: { width: 38, height: 38, borderRadius: 13, backgroundColor: '#E0F2EC', alignItems: 'center', justifyContent: 'center' },
+  brandMark: { width: 38, height: 38, borderRadius: 13, backgroundColor: '#38251E', alignItems: 'center', justifyContent: 'center' },
   brandLetter: { color: green, fontWeight: '800', fontSize: 21 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   closeText: { color: muted, fontSize: 28, lineHeight: 32 },
   eyebrow: { color: green, fontSize: 10, fontWeight: '800', letterSpacing: 1.5, marginBottom: 8 },
-  title: { color: ink, fontSize: 27, fontWeight: '700', letterSpacing: -0.7, marginBottom: 5 },
+  title: { color: ink, fontFamily: 'InstrumentSerif', fontSize: 34, fontWeight: '400', letterSpacing: 0, marginBottom: 5 },
   subtitle: { color: muted, fontSize: 13, lineHeight: 19, marginBottom: 21 },
   fieldWrap: { marginBottom: 12, width: '100%' },
-  label: { color: '#4C5A55', fontSize: 12, fontWeight: '700', marginBottom: 6 },
-  input: { minHeight: 49, borderWidth: 1, borderColor: '#DDE5E0', borderRadius: 13, paddingHorizontal: 14, color: ink, fontSize: 14, backgroundColor: '#FCFDFC' },
+  label: { color: '#B2AA9D', fontSize: 12, fontWeight: '700', marginBottom: 6 },
+  input: { minHeight: 49, borderWidth: 1, borderColor: '#3C3934', borderRadius: 13, paddingHorizontal: 14, color: ink, fontSize: 14, backgroundColor: '#292724' },
   helper: { color: muted, fontSize: 11, lineHeight: 16, marginTop: -3, marginBottom: 14 },
   error: { color: '#A12E3A', fontSize: 12, lineHeight: 17, marginBottom: 12 },
-  primary: { minHeight: 52, borderRadius: 16, backgroundColor: green, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, marginTop: 2 },
-  primaryText: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  primary: { minHeight: 52, borderRadius: 16, backgroundColor: '#F1EFE8', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, marginTop: 2 },
+  primaryText: { color: '#191817', fontSize: 14, fontWeight: '700' },
   pressed: { opacity: 0.8 },
   disabled: { opacity: 0.7 },
   switchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 5, marginTop: 17 },
   switchLabel: { color: muted, fontSize: 12 },
   switchLink: { color: green, fontSize: 12, fontWeight: '700', padding: 7 },
-  security: { borderTopWidth: 1, borderTopColor: '#E8EDE9', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, marginTop: 17, paddingTop: 13 },
+  security: { borderTopWidth: 1, borderTopColor: '#3C3934', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, marginTop: 17, paddingTop: 13 },
   securityMark: { color: green, fontSize: 13, fontWeight: '800' },
   securityText: { color: muted, fontSize: 10, textAlign: 'center' },
 });
