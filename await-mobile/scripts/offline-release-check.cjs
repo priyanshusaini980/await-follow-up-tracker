@@ -35,6 +35,9 @@ async function main() {
     const page = await context.newPage();
     const url = 'http://127.0.0.1:' + server.address().port + base;
     await page.goto(url);
+    const open = page.getByRole('button', { name: 'Open Await' });
+    await open.or(page.getByRole('button', { name: 'Create account' })).first().waitFor();
+    if (await open.isVisible()) await open.click();
     await page.getByRole('button', { name: 'Create account' }).click();
     await page.getByLabel('Name', { exact: true }).fill('Test Person');
     await page.getByLabel('Phone number').fill('2025550100');
@@ -64,6 +67,9 @@ async function main() {
     await context.setOffline(true);
     const reopened = await context.newPage();
     await reopened.goto(url, { waitUntil: 'domcontentloaded' });
+    const reopen = reopened.getByRole('button', { name: 'Open Await' });
+    await reopen.or(reopened.getByRole('button', { name: 'Trackers tab' })).first().waitFor();
+    if (await reopen.isVisible()) await reopen.click();
     await reopened.getByRole('button', { name: 'Trackers tab' }).click({ timeout: 30000 });
     await reopened.getByText('Fictional offline check', { exact: true }).first().waitFor({ timeout: 30000 });
     await reopened.getByRole('button', { name: /Fictional offline check/ }).click();

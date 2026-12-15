@@ -45,6 +45,9 @@ async function main() {
   }
   try {
     await page.goto('http://127.0.0.1:' + server.address().port + base);
+    const open = page.getByRole('button', { name: 'Open Await' });
+    await open.or(page.getByRole('button', { name: 'Create account' })).first().waitFor();
+    if (await open.isVisible()) await open.click();
     await page.getByRole('button', { name: 'Create account' }).click();
     await scan('Registration');
     const password = crypto.randomBytes(24).toString('hex');
