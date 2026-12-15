@@ -27,3 +27,7 @@
 ## Release decision
 
 **Decision:** Public source and static web release are deployed and verified; Stage 7 Ship is complete for the web release. Three anonymous usability sessions are recorded, two with reported unaided completion; the 4-of-5 success target and two-person plan review remain open. Native notification lifecycle and broader focus-order checks remain incomplete. This workstation has no iOS simulator or Android emulator setup. No critical data-loss issue surfaced in the isolated smoke run; that run is not a security or reliability guarantee.
+
+## 2026-12-15 — Automated accessibility follow-up
+
+Axe-core reported no violations on five tested web screens after accessible-name and contrast changes. Four of five participants confirmed unaided create/find through observation or self-report. Full accessibility compliance and native OS notification delivery remain unverified. See the [criteria review](criteria-review-2026-12-15.md).

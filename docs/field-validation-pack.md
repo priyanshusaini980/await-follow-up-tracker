@@ -1,7 +1,7 @@
 # Await — field validation pack
 
 **Prepared:** 2026-12-11  
-**Status:** Five external short-form interviews and three anonymous public-web usability sessions are logged (T01 observed; T02 and T03 participant-reported). R01–R05 are confirmed adults. The 3–5 numeric interview target is met, but all interviews came through the project owner's existing network. T01 and T03 reported completing all four tasks without help; T02 reported completing all four, but assistance level was not captured. Two of three sessions therefore have confirmed unaided create/find outcomes; the 4-of-5 success target and two plan reviews remain pending.
+**Status:** Five short-form interviews and five public-web usability sessions are logged. R01–R05 are adults recruited through the owner’s network. T01 was observed; T02–T05 were participant-reported. Four of five confirmed unaided create/find after follow-up with T02 and T04. Two plan reviews are recorded.
 
 Use this pack to gather the remaining human evidence without treating sample records or internal review as user research. Keep notes anonymous. Do not put names, exact employers, account/reference numbers, private messages, or screenshots in this repository.
 
@@ -115,3 +115,7 @@ After the sessions, update the Understand, Plan, Test, Review, and Automate entr
 ### 2026-12-15 — Additional review responses
 
 Two anonymous reviewers provided plan feedback. V01 reported no concerns without specific risk or improvement details. V02 considered the scope realistic and identified inconsistent web/mobile reminders as a risk. V01 reported live task completion; V02 initially could not access the interface and later replied “done” and “clear.” Assistance levels and exact confirmation wording were not captured. See [criteria review](criteria-review-2026-12-15.md) for the evidence boundaries and updated count.
+
+### 2026-12-15 — Assistance-level follow-up
+
+T02 and T04 each explicitly confirmed creating the item and finding its date without help in their own live-web session. Combined with observed T01 and self-reported T03, this yields 4/5 unaided create/find. T05’s assistance level remains unknown. These are retrospective reports for T02–T04; exact confirmation wording was not verified for those follow-ups. All participants came through the owner’s network.

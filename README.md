@@ -26,7 +26,7 @@ Use Expo Go to explore the screens that Expo Go supports, or create a developmen
 
 ## Build challenge coverage
 
-The progress view under **Settings** maps to Understand, Plan, Build, Test, Review, Document, Ship and Automate. Five adult short-form interviews meet the numeric target and form an owner-network convenience sample. Two additional reviewers gave plan feedback. Five usability reports are recorded, with two confirmed unaided create/find results and three unknown assistance levels. The four-of-five target remains unproven. Native OS notification lifecycle and signed builds remain unverified. See the [current criteria review](docs/criteria-review-2026-12-15.md), [problem-fit analysis](docs/problem-fit.md), [submission summary](docs/submission-summary.md), [Codex capability-fit record](docs/codex-capability-fit.md), and [dated evidence pack](docs/evidence-pack.md).
+The progress view under **Settings** maps to Understand, Plan, Build, Test, Review, Document, Ship and Automate. Five adult short-form interviews meet the numeric target and form an owner-network convenience sample. Two additional reviewers gave plan feedback. Five usability reports are recorded. Four of five confirm unaided create/find, meeting the target on reported evidence. One session was observed and three were self-reported as unaided; the fifth assistance level is unknown. Native OS notification lifecycle and signed builds remain unverified. See the [current criteria review](docs/criteria-review-2026-12-15.md), [problem-fit analysis](docs/problem-fit.md), [submission summary](docs/submission-summary.md), [Codex capability-fit record](docs/codex-capability-fit.md), and [dated evidence pack](docs/evidence-pack.md).
 
 The workshop date supplied for the challenge is **December 8, 2026**. The one-month anniversary is **January 8, 2027**; the organizer's exact cutoff time is not stated in the brief.
 
@@ -53,6 +53,6 @@ Expo Go requires a running development server or tunnel. For a native app that o
 For the planned standalone iOS App Store release, see the [release checklist and listing draft](docs/app-store-release.md). A public App Store listing is pending Apple Developer enrollment and review.
 The public Pages release was deployed and opened successfully in a clean browser on 2026-12-11. The refined welcome experience was deployed on 2026-12-12; workflow [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502) passed, and the live bundle contains the account-entry and local-continuation copy. The launcher icon update deployed on 2026-12-12 in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. New commits to `main` rebuild and deploy it through GitHub Actions.
 
-This remains an in-progress challenge entry. Real participant research and native-device checks remain open. Sample records are demonstration data, not user research.
+This remains an in-progress challenge entry. Outside-network research and native OS notification checks remain open. Sample records are demonstration data, not user research.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.

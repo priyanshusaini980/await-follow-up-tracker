@@ -33,12 +33,15 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "release:web": "expo export --platform web && node scripts/prepare-web-release.cjs",
+    "a11y:audit": "npm run release:web && node scripts/a11y-audit.cjs",
     "lint": "expo lint",
     "test": "node --test"
   },
   "private": true,
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "eslint": "^9.0.0",
-    "eslint-config-expo": "~58.0.4"
+    "eslint-config-expo": "~58.0.4",
+    "playwright-core": "^1.66.0"
   }
 }

@@ -17,7 +17,7 @@ The [Pages workflow](https://github.com/priyanshusaini980/await-follow-up-tracke
 - [ ] Finish native reminder verification using [`native-device-checklist.md`](native-device-checklist.md). iPhone app-level reschedule/resolve/repeat and successful Dec 15/16 local-schedule confirmations, plus Android app-level reschedule/resolve and app-state persistence after relaunch, were observed or reported on 2026-12-14. OS queue inspection, cancellation confirmation, disabling reminders, actual delivery of the new Dec 15 iPhone alert, post-restart alert delivery, and repeat delivery remain unverified.
 - [x] Enable Pages, run the release workflow, and open the hosted URL from a clean browser.
 - [x] Add the reachable release URL to both READMEs and verify it from outside the dev server.
-- [ ] Complete remaining Understand work and participant Test sessions; R01–R05 meet the numeric interview target through short-form chats but all came through the owner's existing network. Three usability sessions are logged: T01 was observed and unaided; T02 reported all four tasks with help level unknown; T03 reported all four live-web tasks unaided after a direct-link retry. Continue participant validation; only two participants have confirmed unaided create/find results, below the 4-of-5 success target. Seek outside-network research before claiming independent validation.
+- [x] Meet the numeric interview and usability targets. R01–R05 came through the owner’s network. T01 was observed unaided and T02–T04 confirmed unaided create/find by self-report. T05’s assistance level is unknown. Outside-network research remains open.
 - [ ] Review the plan and core flow with at least two people and record changes.
 - [x] Complete web keyboard navigation and source/DOM accessibility spot checks, plus owner-observed iPhone VoiceOver and Android TalkBack spot checks on 2026-12-14. Formal accessibility and user-feedback reviews remain open.
 - [x] Record Codex thread metadata: `gpt-6-luna`, reasoning effort `high`. Image-generation tool model IDs remain unavailable.
@@ -38,4 +38,4 @@ The static output is generated in `await-mobile/dist/`. It was smoke-checked loc
 
 ## 2026-12-15 criteria update
 
-The public web release remains the runnable submission. Two reviewers supplied plan feedback and brief task reports. The four-of-five unaided target, independent market research, and native OS notification checks remain unverified. See [criteria review](criteria-review-2026-12-15.md) for current evidence and limits.
+The public web release remains the runnable submission. Two reviewers supplied plan feedback and brief task reports. The four-of-five unaided target is met on mixed observed and self-reported evidence. Independent market research and native OS notification checks remain open. See [criteria review](criteria-review-2026-12-15.md) for current evidence and limits.

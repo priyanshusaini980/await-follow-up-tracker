@@ -5,7 +5,7 @@ import dateOfBirth from '../lib/date-of-birth';
 
 const ink = '#F1EFE8';
 const muted = '#B2AA9D';
-const green = '#D27343';
+const green = '#E18B60';
 
 export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode }) {
   const creating = mode === 'create';
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   label: { color: '#B2AA9D', fontSize: 12, fontWeight: '700', marginBottom: 6 },
   input: { minHeight: 49, borderWidth: 1, borderColor: '#3C3934', borderRadius: 13, paddingHorizontal: 14, color: ink, fontSize: 14, backgroundColor: '#292724' },
   helper: { color: muted, fontSize: 11, lineHeight: 16, marginTop: -3, marginBottom: 14 },
-  error: { color: '#A12E3A', fontSize: 12, lineHeight: 17, marginBottom: 12 },
+  error: { color: '#F29888', fontSize: 12, lineHeight: 17, marginBottom: 12 },
   primary: { minHeight: 52, borderRadius: 16, backgroundColor: '#F1EFE8', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, marginTop: 2 },
   primaryText: { color: '#191817', fontSize: 14, fontWeight: '700' },
   pressed: { opacity: 0.8 },
