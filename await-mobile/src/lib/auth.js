@@ -172,3 +172,28 @@ export async function signInAwaitAccount({ username, password }) {
   }
   return { user: profile, localOnly: true };
 }
+
+// The account and its encryption key exist only on this installation.
+export async function deleteLocalAccount() {
+  globalThis.localStorage.removeItem(ACCOUNT_KEY);
+  if (Platform.OS === 'web') {
+    webKeyPromise = null;
+    if (!globalThis.indexedDB) return;
+    const database = await openWebKeyDatabase();
+    try {
+      await new Promise((resolve, reject) => {
+        const transaction = database.transaction('keys', 'readwrite');
+        transaction.objectStore('keys').delete(WEB_KEY_NAME);
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+      });
+    } finally {
+      database.close();
+    }
+  } else {
+    await SecureStore.deleteItemAsync(NATIVE_ENCRYPTION_KEY, {
+      keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+    });
+  }
+}

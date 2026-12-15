@@ -49,6 +49,8 @@ Expo Go requires a running development server or tunnel. For a native app that o
 **Try Await:** [https://priyanshusaini980.github.io/await-follow-up-tracker/](https://priyanshusaini980.github.io/await-follow-up-tracker/)
 
 **Source:** [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker)
+
+For the planned standalone iOS App Store release, see the [release checklist and listing draft](docs/app-store-release.md). A public App Store listing is pending Apple Developer enrollment and review.
 The public Pages release was deployed and opened successfully in a clean browser on 2026-12-11. The refined welcome experience was deployed on 2026-12-12; workflow [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502) passed, and the live bundle contains the account-entry and local-continuation copy. The launcher icon update deployed on 2026-12-12 in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. New commits to `main` rebuild and deploy it through GitHub Actions.
 
 This remains an in-progress challenge entry. Real participant research and native-device checks remain open. Sample records are demonstration data, not user research.

@@ -13,6 +13,9 @@ if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('Export the E
 for (const name of fs.readdirSync(path.join(root, 'pwa-icons'))) {
   fs.copyFileSync(path.join(root, 'pwa-icons', name), path.join(dist, name));
 }
+for (const name of fs.readdirSync(path.join(root, 'public-pages'))) {
+  fs.copyFileSync(path.join(root, 'public-pages', name), path.join(dist, name));
+}
 const manifest = {
   id: scope, name: 'Await — Follow-up Tracker', short_name: 'Await',
   description: 'Track pending follow-ups and their next check-in dates.',

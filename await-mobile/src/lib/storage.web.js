@@ -5,6 +5,9 @@ const Storage = {
   async setItem(key, value) {
     window.localStorage.setItem(key, value);
   },
+  async removeItem(key) {
+    window.localStorage.removeItem(key);
+  },
 };
 
 export default Storage;

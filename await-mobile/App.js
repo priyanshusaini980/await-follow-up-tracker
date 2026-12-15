@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Alert, Animated, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
+  Alert, Animated, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView,
   Share, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -10,6 +10,7 @@ import Storage from './src/lib/storage';
 import recurrence from './src/lib/recurrence';
 import startupStorage from './src/lib/startup-storage';
 import legacySamples from './src/lib/legacy-samples';
+import { deleteLocalAccount } from './src/lib/auth';
 import * as Notifications from 'expo-notifications';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -85,6 +86,9 @@ function AwaitApp({ initialTab }) {
   const [draftOpen, setDraftOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [toast, setToast] = useState('');
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const c = palettes[dark ? 'dark' : 'light'];
   const [newCat, setNewCat] = useState('');
 
@@ -125,6 +129,31 @@ function AwaitApp({ initialTab }) {
   async function continueLocally() {
     await Storage.setItem(ONBOARDING_KEY, 'true').catch(() => {});
     setHasEntered(true);
+  }
+  async function deleteAccountAndWorkspace() {
+    if (deleting) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      if (Platform.OS !== 'web') {
+        const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+        await Promise.all(scheduled.filter(n => records.some(r => r.id === n.content?.data?.itemId))
+          .map(n => Notifications.cancelScheduledNotificationAsync(n.identifier)));
+      }
+      await Promise.all([STORE_KEY, CATEGORY_KEY, PREFERENCES_KEY, ONBOARDING_KEY].map(key => Storage.removeItem(key)));
+      await deleteLocalAccount();
+      setRecords([]);
+      setCategories(CATEGORIES);
+      setDark(true);
+      setReminders(true);
+      setHasEntered(false);
+      setDeleteOpen(false);
+      router.replace('/');
+    } catch {
+      setDeleteError('Could not finish deleting local data. Please try again.');
+    } finally {
+      setDeleting(false);
+    }
   }
   const openCount = records.filter(r => r.status !== 'done').length;
   const dueCount = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) <= 0).length;
@@ -367,6 +396,8 @@ function AwaitApp({ initialTab }) {
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink }]}>Connections</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4, marginBottom: 5 }]}>External services need secure credentials and a backend connection.</Text>{integration('AI message assistant', 'Local editable draft is available; connect a model API for AI generation.')}{integration('Gmail & Outlook', 'Email sync requires OAuth and a backend.')}{integration('WhatsApp', 'Messaging integration needs an approved provider connection.')}{integration('Shared trackers', 'Family and team sync needs accounts and a shared database.')}{integration('Screenshot extraction', 'Images can be attached; OCR needs an AI service.')}{integration('Account & cloud sync', 'This prototype stores data only on this device.')}</View>
       <Pressable accessibilityRole="button" accessibilityLabel="Workspace admin preview" onPress={() => Alert.alert('Admin preview', `Local workspace overview\n\n${openCount} open · ${dueCount} due · ${doneCount} resolved\n${categories.length} categories\n\nA multi-user admin panel needs account roles and a shared backend.`)} style={[styles.infoBox, { backgroundColor: c.purpleSoft, marginTop: 14 }]}><Text style={{ color: c.purple, fontWeight: '800' }}>Workspace admin preview ›</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Review local usage summary and configuration.</Text></Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Privacy and data information" onPress={() => Alert.alert('Privacy & data', Platform.OS === 'web' ? 'Your follow-up records are stored in this browser’s local storage. Cloud backup and account sync are not connected. Avoid adding highly sensitive information until encrypted sync is implemented.' : 'Your follow-up records are stored locally on this device using SQLite-backed app storage. Cloud backup and account sync are not connected. Avoid adding highly sensitive information until encrypted sync is implemented.')} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy & data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>See where your local data lives.</Text></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Delete local account and data" onPress={() => setDeleteOpen(true)} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.red, fontWeight: '800' }}>Delete account and local data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Permanently remove this installation’s account and follow-ups.</Text></Pressable>
+      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://priyanshusaini980.github.io/await-follow-up-tracker/privacy.html').catch(() => showToast('Could not open privacy policy'))} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy policy ↗</Text></Pressable>
     </>;
   }
 
@@ -403,6 +434,17 @@ function AwaitApp({ initialTab }) {
         </Pressable>)}
     </View>
     {!!toast && <View style={[styles.toast, { backgroundColor: c.navy }]}><Text style={{ color: c.bg, fontWeight: '700' }}>{toast}</Text></View>}
+    <Modal visible={deleteOpen} transparent animationType="fade" onRequestClose={() => { if (!deleting) setDeleteOpen(false); }}>
+      <View style={styles.modalShade}><View style={[styles.modalCard, { backgroundColor: c.card }]}>
+        <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Delete account and data?</Text>
+        <Text style={[styles.recordMeta, { color: c.muted, marginTop: 8 }]}>This permanently removes your local profile, follow-ups and preferences from this installation. Calendar events and original files remain where you saved them.</Text>
+        {!!deleteError && <Text accessibilityRole="alert" style={{ color: c.red, marginTop: 8 }}>{deleteError}</Text>}
+        <View style={styles.modalActions}>
+          <Action label="Cancel" outline c={c} onPress={() => { if (!deleting) setDeleteOpen(false); }} />
+          <Action label={deleting ? 'Deleting…' : 'Delete permanently'} c={c} onPress={deleteAccountAndWorkspace} />
+        </View>
+      </View></View>
+    </Modal>
     <ItemForm key={formOpen ? (editing?.id || 'new') : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); }} initial={editing} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
     <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} />
     <Modal visible={draftOpen} transparent animationType="slide" onRequestClose={() => setDraftOpen(false)}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}><ModalHeader title="A thoughtful follow-up" subtitle="Edit this draft so it sounds like you." c={c} onClose={() => setDraftOpen(false)} /><View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginBottom: 12 }]}><Text style={{ color: c.amber, fontSize: 12, fontWeight: '700' }}>Draft preview uses a local template. Connect an AI service to enable generated suggestions.</Text></View><TextInput accessibilityLabel="Follow-up message draft" value={draft} onChangeText={setDraft} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 145 }]} /><View style={styles.modalActions}><Action label="Close" outline c={c} onPress={() => setDraftOpen(false)} /><Action label="Share draft" c={c} onPress={() => Share.share({ message: draft })} /></View></KeyboardAvoidingView></View></Modal>
