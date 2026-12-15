@@ -2,6 +2,10 @@
 
 Await is a local-first iOS and Android follow-up tracker.
 
+## Standalone releases
+
+Use the EAS preview profile for an installed app that opens without Metro. See [native release instructions](../docs/native-release.md) for signing, costs and update configuration. Expo Go remains a development tool.
+
 ## Start
 
 From this folder:

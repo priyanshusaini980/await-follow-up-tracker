@@ -451,3 +451,14 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Change:** The Pages export now includes an install manifest, home-screen icons, and a service worker that caches only static app files for offline opening after the first online visit. The worker is scoped to the Await site. Native notifications remain mobile-build features; web storage is separate from Expo Go.
 - **Verification:** Expo web export and lint passed locally. The project is JavaScript without a `tsconfig.json`; `tsc --noEmit` printed usage and did not type-check the app. Deployment verification is recorded in release readiness.
 - **Tools/models:** Codex repository editing, Expo CLI, GitHub Actions; the current session did not expose an exact model identifier.
+
+
+### 2026-12-15 — Standalone launch and update configuration
+
+- **Stages:** Build / Test / Document / Ship
+- **Decision:** Configure embedded native release bundles and EAS Update channels so installed previews can launch without Metro. Keep local accounts and records unchanged.
+- **Change:** Installed SDK-compatible `expo-updates`, configured EAS Update with the CLI, and added a physical-device iOS preview profile. Startup now blocks writes if local data cannot be read and offers a retry. The web service worker opens its cached shell immediately.
+- **Verification:** Seven unit tests, lint, Expo Doctor (20/20), iOS and Android production exports, and a local iOS prebuild passed. The final web release reopened in the browser after its local server stopped. EAS archive inspection passed. EAS pre-build inspection reported a failure without a detailed cause.
+- **Boundary:** No signed native build or physical offline cold launch was verified. The EAS project had no builds and the device lookup found no Apple team. Apple signing and a registered iPhone are required for an ad hoc preview. No paid service was started. The Expo Go QR still requires a running development server.
+- **Tools/models:** Codex repository editing, Expo SDK 58 CLI, EAS CLI and browser verification. The current session did not expose an exact model identifier.
+- **Artifacts:** [Native release guide](native-release.md), `await-mobile/eas.json`, `await-mobile/app.json`, `await-mobile/src/lib/startup-storage.js`, `await-mobile/tests/startup-storage.test.cjs`.

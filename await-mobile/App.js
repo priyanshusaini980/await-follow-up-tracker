@@ -8,6 +8,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Storage from './src/lib/storage';
 import recurrence from './src/lib/recurrence';
+import startupStorage from './src/lib/startup-storage';
 import * as Notifications from 'expo-notifications';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -72,6 +73,8 @@ function AwaitApp({ initialTab }) {
   const [loaded, setLoaded] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [onboardingReady, setOnboardingReady] = useState(false);
+  const [startupError, setStartupError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [tab] = useState(initialTab);
   const router = useRouter();
   const [filter, setFilter] = useState('All');
@@ -91,28 +94,32 @@ function AwaitApp({ initialTab }) {
   function navigateTo(name) { if (name !== tab) router.replace(name === 'Home' ? '/' : `/${name.toLowerCase()}`); }
 
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
-        const saved = await Storage.getItem(STORE_KEY);
-        const savedCategories = await Storage.getItem(CATEGORY_KEY);
-        const savedPreferences = await Storage.getItem(PREFERENCES_KEY);
-        const entered = await Storage.getItem(ONBOARDING_KEY);
-        setRecords(saved ? JSON.parse(saved) : SEED);
-        if (savedCategories) setCategories(JSON.parse(savedCategories));
-        setHasEntered(entered === 'true');
-        if (savedPreferences) {
-          const preferences = JSON.parse(savedPreferences);
-          setDark(Boolean(preferences.dark));
-          setReminders(preferences.reminders !== false);
-        }
-      } catch { setRecords(SEED); }
-      setOnboardingReady(true);
-      setLoaded(true);
+        const snapshot = await startupStorage.loadSnapshot(
+          Storage,
+          [STORE_KEY, CATEGORY_KEY, PREFERENCES_KEY, ONBOARDING_KEY],
+          { records: SEED, categories: CATEGORIES },
+        );
+        if (!active) return;
+        setRecords(snapshot.records);
+        setCategories(snapshot.categories);
+        setHasEntered(snapshot.entered);
+        setDark(Boolean(snapshot.preferences.dark));
+        setReminders(snapshot.preferences.reminders !== false);
+        setOnboardingReady(true);
+        setLoaded(true);
+      } catch {
+        if (active) setStartupError(true);
+        return;
+      }
       try {
         if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('followups', { name: 'Follow-up reminders', importance: 5 });
       } catch { /* Notifications can be unavailable in some preview clients. */ }
     })();
-  }, []);
+    return () => { active = false; };
+  }, [loadAttempt]);
 
   useEffect(() => { if (loaded) Storage.setItem(STORE_KEY, JSON.stringify(records)).catch(() => showToast('Could not save locally')); }, [records, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(CATEGORY_KEY, JSON.stringify(categories)).catch(() => {}); }, [categories, loaded]);
@@ -312,6 +319,14 @@ function AwaitApp({ initialTab }) {
     </>;
   }
 
+  if (startupError) return <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]}>
+    <StatusBar style="dark" />
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 16 }}>
+      <Text accessibilityRole="header" style={{ color: c.ink, fontSize: 20, fontWeight: '700' }}>Couldn’t open your saved space</Text>
+      <Text style={{ color: c.muted, textAlign: 'center' }}>Your saved data has not been replaced. Check that device storage is available, then try again.</Text>
+      <Action label="Try again" c={c} onPress={() => { setStartupError(false); setLoadAttempt(value => value + 1); }} />
+    </View>
+  </SafeAreaView>;
   if (!loaded || !onboardingReady) return <SafeAreaView style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style="dark" /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text style={{ color: c.muted, fontSize: 13 }}>Preparing your space…</Text></View></SafeAreaView>;
   if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onAuthenticated={async result => { await continueLocally(); showToast(result?.created ? 'Account created. You’re signed in.' : 'Signed in successfully.'); }} /></>;
 

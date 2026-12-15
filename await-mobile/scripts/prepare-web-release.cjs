@@ -58,7 +58,14 @@ self.addEventListener('fetch', event => {
   const target = new URL(request.url);
   if (request.method !== 'GET' || target.origin !== self.location.origin || !target.pathname.startsWith(ROOT)) return;
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => response.ok ? response : caches.open(CACHE).then(cache => cache.match(ROOT + 'index.html')).then(cached => cached || response)).catch(() => caches.open(CACHE).then(cache => cache.match(ROOT + 'index.html'))));
+    // The installed app shell opens immediately, even when a network request hangs.
+    // A new worker installs the next complete release in a separate cache.
+    event.respondWith(caches.open(CACHE).then(async cache => {
+      const page = await cache.match(target.pathname) || await cache.match(ROOT + 'index.html');
+      if (page) return page;
+      try { return await fetch(request); }
+      catch { return new Response('Await is offline. Reconnect and try again.', { status: 503 }); }
+    }));
     return;
   }
   event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then(cached => cached || fetch(request)));
