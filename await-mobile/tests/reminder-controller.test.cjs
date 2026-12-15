@@ -20,6 +20,28 @@ function setup() {
 
 const item = { id: 'one', status: 'waiting', dueDate: '2026-12-16' };
 
+test('queue inspection waits for an in-flight reschedule', async () => {
+  const env = setup();
+  let release;
+  let started;
+  const scheduling = new Promise(resolve => { started = resolve; });
+  const originalSchedule = env.adapter.schedule;
+  env.adapter.schedule = async (...args) => {
+    started();
+    await new Promise(resolve => { release = resolve; });
+    await originalSchedule(...args);
+  };
+  const operation = env.controller.schedule(item, true);
+  await scheduling;
+  let idle = false;
+  const inspection = env.controller.waitForIdle(item.id).then(() => { idle = true; });
+  await Promise.resolve();
+  assert.equal(idle, false);
+  release();
+  await Promise.all([operation, inspection]);
+  assert.equal(env.queue().filter(n => n.content.data.itemId === item.id).length, 1);
+});
+
 test('rescheduling replaces only the matching reminder at local 9 AM', async () => {
   const env = setup();
   assert.equal(await env.controller.schedule(item, true), 'scheduled');

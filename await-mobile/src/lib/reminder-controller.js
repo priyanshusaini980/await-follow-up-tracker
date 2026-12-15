@@ -15,6 +15,9 @@ function createReminderController(adapter, clock = () => new Date()) {
       .map(n => adapter.cancel(n.identifier)));
   }
   return {
+    waitForIdle: async id => {
+      while (pending.has(id)) await pending.get(id);
+    },
     cancel: id => enqueue(id, () => cancelExisting(id)),
     schedule: (item, enabled) => enqueue(item.id, async () => {
       await cancelExisting(item.id);

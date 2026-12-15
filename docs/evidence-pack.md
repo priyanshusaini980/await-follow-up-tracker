@@ -503,3 +503,23 @@ T05 selected “Both without help” when asked whether they created the follow-
 - **Engineering checks:** 16 Node tests, lint, SDK dependency validation, Expo Doctor (20/20), and iOS/Android JavaScript exports passed. Native binaries were not signed or installed for these checks.
 - **Tools and models:** Codex, Node, Playwright Core, Chrome, Expo CLI and Expo Doctor. Per-turn model and reasoning settings were not exposed for these checks.
 - **Remaining limits:** Physical installed-web offline launch, native OS cancellation and recurrence delivery, signed standalone builds, and outside-network market validation remain unverified.
+
+### 2026-12-15 — Native queue inspection and public market context
+
+- **Change:** Added an opt-in native details control that reads permission and the pending count for the selected follow-up. It exposes no other records and does not change scheduling.
+- **Verification:** 17 Node tests, lint, SDK checks, iOS/Android JavaScript exports and the five-screen web axe scan passed. The new unit test covers filtering a synthetic queue. Physical queue observations are pending.
+- **Research:** [Public market comparison](problem-fit.md) records overlap with two App Store listings. This is secondary research. A consenting outside-network participant was invited to compare a fictional case with their usual method; detailed results are pending.
+- **Build boundary:** The owner chose to keep native builds on hold. No signed build was started. Expo Go remains a temporary development session.
+- **Tools:** Codex, Expo CLI, Node tests, Playwright Core, axe-core and public App Store listings. Per-turn model settings were not exposed.
+
+### 2026-12-15 — Device queue follow-up
+
+Both devices initially reported 1, 0, 0 pending reminders after save, edit and resolve. A later check after waiting and reopening details reported 1 after edit on both. The diagnostic now waits for in-flight reminder operations before reading the queue. A unit test verifies the ordering. The original zero's cause remains uncertain. A later read showed 1 after edit on both devices; permission was reported allowed. Both devices were reported to show Dec 17 and 1 pending reminder for the new daily occurrence.
+
+An outside-network participant consented to anonymous notes and described using WhatsApp and phone notes. They estimated 3–5 minutes for the usual method and reported 7 seconds for the Await task. The exact timed scope, assistance and preference were not yet confirmed. This is one reported comparison, with an estimated baseline, and cannot establish a general time saving.
+
+### 2026-12-15 — Participant and recurrence follow-up
+
+- The consenting outside-network participant confirmed finding both dates in live Await without help in 7 seconds. They preferred Await’s centralized information and reminders. Their 3–5 minute WhatsApp/notes baseline was estimated. This single self-reported comparison does not establish a general time saving.
+- The owner confirmed the new daily occurrence showed Dec 17 and one pending reminder on both iPhone and Android. Delivery of that alert, delivery after restart, and signed native builds remain unverified. The owner chose to hold builds.
+- The staged release passed 18 Node tests, lint, web axe checks and an offline browser restart check. The reminder check waits for in-flight scheduling before reading the queue.

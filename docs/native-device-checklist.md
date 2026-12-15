@@ -153,3 +153,25 @@ Run this on iOS and Android separately. Do not claim delivery, exact timing, or 
 ### 2026-12-15 — iPhone alert delivery follow-up
 
 The owner answered “Yes, I saw it” when asked whether the generic iPhone QA reminder scheduled for Dec 15 at 9:00 AM appeared as a notification. This is a device-owner report from the Expo Go test. No OS queue, exact delivery timestamp, or notification history was independently inspected. The Dec 16 alert and post-restart delivery remain unverified.
+
+## 2026-12-15 — Device queue inspection
+
+The native follow-up details now include **Check device reminder**. It reads the OS scheduling API and shows permission and the count of pending notifications for that follow-up only. It does not modify the queue or establish delivery.
+
+For each platform, use a fictional non-recurring follow-up due tomorrow. Check after saving, after editing to one day later, and after resolving. Expected counts are 1, 1, 0 when permission is allowed and the date is in the future. Reopen the resolved item from Trackers → Done to check it. Record actual counts and permission; a count of one does not establish the exact trigger date. The count is a snapshot of the API response.
+
+For a separate recurring check, create a fictional item with a one-day repeat, resolve it, and check the new occurrence. Record its date and pending count. Actual alert delivery and delivery after a device restart require separate observation. The check is available in Expo Go on native platforms and is hidden on web.
+
+### 2026-12-15 — iPhone and Android queue reports
+
+The owner reported counts of 1 after save, 0 immediately after editing, and 0 after resolution on both devices. On a later check after waiting and reopening details, the owner reported 1 after edit on both. Permission and error-toast details were not included in that reply.
+
+The initial zero may have been a read during an in-flight reschedule. The check now waits for the per-item reminder operation to finish before reading the OS queue. An automated test covers this ordering. The cause of the initial zero has not been independently established. The retest confirms the delayed queue read; the new wait logic is covered by an automated test. The exact cause of the initial zero remains unconfirmed.
+
+### 2026-12-15 — Repeat occurrence reports
+
+The owner confirmed that both iPhone and Android showed Dec 17 and one pending reminder for the new waiting occurrence after resolving a fictional item due Dec 16 with a one-day repeat. Permission was reported allowed on both devices. The owner did not provide a separate error log or exact scheduled trigger timestamp. These are Expo Go reports. Alert delivery on Dec 17, after a device restart, and standalone builds remain unverified.
+
+### 2026-12-15 — Relaunch queue follow-up
+
+The owner reported one pending reminder for the new QA repeat occurrence on both iPhone and Android after closing Expo Go from Recents and reopening Await. This confirms the reported queue snapshot after app relaunch. It does not verify delivery after a device reboot or at the scheduled time.

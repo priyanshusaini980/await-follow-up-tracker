@@ -43,3 +43,7 @@ The public web release remains the runnable submission. Two reviewers supplied p
 ### 2026-12-15 — Offline restart check
 
 The exported web app reopened a saved fictional follow-up in a fresh browser process using the same Chrome profile after the local server stopped and networking was disabled. Run `npm run offline:check` from `await-mobile/` with Chrome installed or `CHROME_PATH` set. This does not establish physical phone offline behavior. The owner also reported seeing the Dec 15 iPhone QA alert. Native queue inspection and recurring delivery remain open.
+
+### 2026-12-15 — Native queue and market follow-up
+
+Owner-reported Expo Go checks on both devices showed a pending reminder after save and delayed edit recheck, none after resolution, and one on the new Dec 17 daily occurrence. Both devices reportedly retained one pending reminder after Expo Go relaunch. Actual recurring and post-reboot delivery remain open. Signed builds are on hold. One outside-network participant completed a self-reported comparison; broader market validation remains open. See the [device checklist](native-device-checklist.md) and [problem-fit analysis](problem-fit.md).

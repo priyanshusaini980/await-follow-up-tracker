@@ -31,4 +31,21 @@ An [experimental study of time-based intentions](https://pubmed.ncbi.nlm.nih.gov
 
 Five web sessions are in the [field pack](field-validation-pack.md). The subsequent reviewer reports and their limits are in [the current criteria review](criteria-review-2026-12-15.md). The plan’s target is four of five people creating and finding an item without help. Count only explicitly unaided results; unknown assistance does not count as success.
 
-For a stronger test, recruit outside the owner’s network and compare a fictional delayed promise using the participant’s existing method and Await. Record time to find the next date and prior contact, errors, assistance and preference. Obtain consent and collect no personal records. This comparison has not been run.
+A first outside-network comparison is recorded below. Broader recruitment and repeated timed comparisons remain open.
+
+## 2026-12-15 — Public market comparison
+
+Codex reviewed public App Store listings as secondary research. This work adds market context and does not establish independent demand.
+
+| Public source | What the listing describes | Implication for Await |
+| --- | --- | --- |
+| [Pending – Follow Up Tracker](https://apps.apple.com/gb/app/pending-follow-up-tracker/id6757406271) | Waiting items, chase dates, notes, reminders and an archive. A public reviewer asked about deleting archived tasks. | The core concept has close competition. Await includes deletion and should keep that action discoverable. |
+| [Waiting On: Follow-Up Tracker](https://apps.apple.com/ve/app/waiting-on-follow-up-tracker/id6785578193) | Cross-category cases, due dates, reminders, timelines, drafting and private iCloud sync. | Cross-category tracking and history already exist elsewhere. Await’s current focus is a straightforward local-first workflow on web and mobile; it does not offer iCloud sync or AI drafting. |
+
+Listings are developer descriptions, and the single review mentioned above is anecdotal. No competing app was installed or benchmarked. The comparison does not establish a unique feature, market size, or willingness to pay.
+
+## 2026-12-15 — Outside-network comparison
+
+One consenting participant reported using WhatsApp and phone notes as their usual method. They estimated 3–5 minutes for that workflow. On the live Await web app, they entered a fictional washing-machine repair with Dec 14 last contact and Dec 17 next check-in. They reported finding both dates in 7 seconds without help and preferred Await for keeping follow-up information and reminders together.
+
+The usual-method time was an estimate, not a timed trial. The 7 seconds were participant-reported for finding both dates. No independent observation, error count or repeated trial was recorded. One comparison cannot establish a general time saving or market demand.

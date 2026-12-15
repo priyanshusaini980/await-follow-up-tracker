@@ -10,7 +10,7 @@
 
 | Criterion | Evidence | Remaining boundary |
 | --- | --- | --- |
-| Lifecycle coverage and depth, 30 | Understand interviews, dated plan, working build, tests, review, documentation, web ship and local reminder automation are recorded. Two additional review responses are below. | Research is a convenience sample. Five of five create/find outcomes are confirmed unaided by observation or self-report. Physical standalone and OS notification lifecycle tests remain open. |
+| Lifecycle coverage and depth, 30 | Understand interviews, dated plan, working build, tests, review, documentation, web ship and local reminder automation are recorded. Two additional review responses are below. | Five interviews are a convenience sample; one outside-network comparison is now recorded. Five of five create/find outcomes are confirmed unaided by observation or self-report. Physical standalone and OS notification lifecycle tests remain open. |
 | Codex capability use and fit, 25 | [Capability map](codex-capability-fit.md) links repository work, testing, visual work and release to their outputs. | Human answers are participant reports. |
 | Model and reasoning-effort discipline, 20 | [Model record](model-and-effort-discipline.md) documents the previously exposed thread selector and limits. | This session does not expose a per-turn model or effort setting. Image model IDs and historical selector changes are unavailable. |
 | Working result and engineering craft, 15 | Web preview flow, contact log and persistence checked in an isolated browser. An automated axe scan found no violations on five tested screens after label and contrast fixes. Sixteen automated tests include five mocked notification-controller cases. Lint, SDK dependency check and web/iOS/Android JavaScript exports passed. | Automated accessibility checks do not establish full WCAG compliance. Mocked scheduler tests do not verify OS delivery. No signed native build has been tested. |
@@ -28,7 +28,7 @@ Weights are the challenge rubric, not awarded scores.
 
 ## Measurement
 
-T01 was observed creating and finding without help. T02, T03 and T04 confirmed unaided create/find in participant reports. T05 also confirmed unaided create/find in a follow-up self-report. Five of five meet the target on this mixed evidence. The convenience sample does not establish independent market validation.
+T01 was observed creating and finding without help. T02, T03 and T04 confirmed unaided create/find in participant reports. T05 also confirmed unaided create/find in a follow-up self-report. Five of five meet the target on this mixed evidence. The convenience sample and one outside-network comparison do not establish broad market validation.
 
 ## Automated reminder checks
 
@@ -45,3 +45,9 @@ The owner reported seeing the Dec 15 iPhone QA alert. Native OS queue inspection
 ## Offline release verification
 
 The local static export reopened a saved fictional follow-up after closing and relaunching Chrome with networking disabled and the server stopped. The service worker cached 37 static files. This test does not cover a physical phone’s installed web app or a signed native build. See `npm run offline:check` in `await-mobile/`.
+
+## Native queue and external comparison follow-up
+
+The owner reported iPhone and Android queue counts of 1 after save, 1 after a delayed recheck following edit, and 0 after resolve. Both devices showed a Dec 17 waiting occurrence with one pending reminder after resolving a Dec 16 daily repeat. Permission was reported allowed. These are Expo Go reports. The diagnostic now waits for in-flight operations; the ordering is unit-tested. Both devices reportedly still showed one pending reminder after closing and reopening Expo Go. Actual recurring delivery, delivery after reboot and signed builds remain unverified.
+
+One consenting outside-network participant reported finding both dates in Await unaided in 7 seconds and preferred its centralized view. Their WhatsApp/notes baseline of 3–5 minutes was an estimate. See [problem fit](problem-fit.md) for limits.
