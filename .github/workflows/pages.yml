@@ -39,9 +39,11 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: npx expo export --platform web
-      - name: Add static-host fallback
+      - name: Prepare installable web release
         working-directory: await-mobile
-        run: cp dist/index.html dist/404.html
+        run: |
+          node scripts/prepare-web-release.cjs
+          cp dist/index.html dist/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

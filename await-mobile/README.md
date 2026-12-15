@@ -15,7 +15,7 @@ The app uses Expo Router routes for Home, Calendar, Activity, Insights, and More
 
 First launch offers **Create account** and **Sign in**. Local registration collects name, phone, email, username, date of birth (`MM/DD/YY`), and password, then signs the user in on this device. Login uses the chosen username and password. Profile fields are encrypted before local storage; the password is stored as a bcrypt hash. This account does not sync to other devices and has no password recovery. Email is not verified and no OTP is sent. Follow-up records remain on the device. See [local account behavior](../docs/account-auth-setup.md).
 
-Run `npm test` for the recurrence rule checks and `npm run lint` for linting. Run `npx expo export --platform web` to produce a local static web bundle in `dist/`. The app is configured for the GitHub Pages subpath `/await-follow-up-tracker`. The root `../docs/release-readiness.md` tracks device checks and remaining challenge evidence.
+Run `npm test` for the recurrence rule checks and `npm run lint` for linting. Run `npm run release:web` to export the static web bundle and prepare its install manifest and offline cache worker in `dist/`. The app is configured for the GitHub Pages subpath `/await-follow-up-tracker`. The root `../docs/release-readiness.md` tracks device checks and remaining challenge evidence.
 
 **Live web release:** [https://priyanshusaini980.github.io/await-follow-up-tracker/](https://priyanshusaini980.github.io/await-follow-up-tracker/)
 The project source is public at [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker).

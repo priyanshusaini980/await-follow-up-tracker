@@ -443,3 +443,11 @@ For each future work session, append the date, task, exact model identifier, rea
 - **Feedback:** T03 suggested date-specific copy (“Check-in date successfully updated to December 18, 2026.”), but did not report that as a verbatim toast. The deployed toast already states “Follow-up updated · next check-in Dec 18, 2026.” No code change was required from this suggestion.
 - **Measurement:** Three sessions are logged. T01 and T03 reported unaided create/find; T02's assistance level is unknown. The planned 4-of-5 success target remains unproven.
 - **Tools/models:** Public web release and Codex conversation; thread metadata records `gpt-6-luna`, reasoning effort `high`.
+
+### 2026-12-15 — Stable installable web release
+
+- **Stages:** Build / Test / Ship / Document
+- **Problem:** Expo Go's development tunnel can disconnect after the server stops, producing HTTP 502 on reopening.
+- **Change:** The Pages export now includes an install manifest, home-screen icons, and a service worker that caches only static app files for offline opening after the first online visit. The worker is scoped to the Await site. Native notifications remain mobile-build features; web storage is separate from Expo Go.
+- **Verification:** Expo web export and lint passed locally. The project is JavaScript without a `tsconfig.json`; `tsc --noEmit` printed usage and did not type-check the app. Deployment verification is recorded in release readiness.
+- **Tools/models:** Codex repository editing, Expo CLI, GitHub Actions; the current session did not expose an exact model identifier.

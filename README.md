@@ -42,6 +42,10 @@ AI generation, screenshot OCR, encrypted cloud sync, shared family/team trackers
 
 ## Live release
 
+For a stable phone shortcut, open the [hosted Await app](https://priyanshusaini980.github.io/await-follow-up-tracker/) in Safari and choose **Share → Add to Home Screen**. On Android, use the browser’s **Install app** or **Add to Home screen** option. Open it online once to download the app files; the installed web version can then open offline after caching completes. It uses browser storage, which is separate from Expo Go and may differ between Safari and the installed shortcut. Web does not schedule native device reminders.
+
+Expo Go requires a running development server or tunnel. For a native app that opens independently, install a signed iOS/Android build; iOS distribution requires Apple signing and, for an internal build, registration of the device.
+
 **Try Await:** [https://priyanshusaini980.github.io/await-follow-up-tracker/](https://priyanshusaini980.github.io/await-follow-up-tracker/)
 
 **Source:** [github.com/priyanshusaini980/await-follow-up-tracker](https://github.com/priyanshusaini980/await-follow-up-tracker)
