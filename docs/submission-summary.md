@@ -15,9 +15,9 @@ People often wait on refunds, repairs, applications, payments, documents, or rep
 | Stage | Evidence and status |
 | --- | --- |
 | Understand | Five adult short-form interviews meet the numeric target. Participants came through the owner's network, so this is exploratory convenience-sample evidence, not independent market validation. |
-| Plan | A dated 30-day plan and success measures are recorded. Two-person plan review remains open. |
+| Plan | A dated 30-day plan and success measures are recorded. Two reviewers supplied plan feedback. |
 | Build | Expo app, local persistence, follow-up workflow, history, categories, reminders, and public web release are implemented. External integrations require setup and are labeled accordingly. |
-| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. Five usability sessions are logged. T01 was observed unaided; T02, T03 and T04 confirmed unaided create/find by self-report. T05 also confirmed unaided create/find by self-report. The target is met at 5/5 on this evidence. Native notification lifecycle checks remain open. |
+| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. Five usability sessions are logged. T01 was observed unaided; T02, T03 and T04 confirmed unaided create/find by self-report. T05 also confirmed unaided create/find by self-report. The target is met at 5/5 on this evidence. Additional native notification checks are optional follow-up work. |
 | Review | Desk review, source-level accessibility checks, and owner-reported VoiceOver/TalkBack spot checks are recorded. T01 feedback led to date-specific confirmation; T03 suggested alternative wording. Two plan reviews and an automated five-screen axe scan are recorded. Full accessibility compliance remains unverified. |
 | Document | README, AGENTS.md, release readiness, QA records, and this dated evidence pack are in the public repository. |
 | Ship | Public GitHub source and live GitHub Pages web release are available at the links above; latest workflow run [49313712410](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49313712410) succeeded. Standalone mobile store builds were not produced. |
@@ -33,4 +33,4 @@ Await is a local-first prototype. It supports device-local account registration 
 
 ## Current criteria review — 2026-12-15
 
-See the [dated criteria review](criteria-review-2026-12-15.md) and [problem-fit analysis](problem-fit.md) for the latest reviewer feedback, contact logging, 16 passing tests and verification boundaries. Two reviewers responded. Five of five usability sessions have confirmed unaided create/find outcomes, one observed and four self-reported. Native OS delivery and standalone builds remain open.
+See the [dated criteria review](criteria-review-2026-12-15.md) and [problem-fit analysis](problem-fit.md) for the latest reviewer feedback, contact logging, 16 passing tests and verification boundaries. Two reviewers responded. Five of five usability sessions have confirmed unaided create/find outcomes, one observed and four self-reported. Standalone builds and additional native delivery checks are optional and are outside the web submission scope.

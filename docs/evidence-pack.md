@@ -531,3 +531,10 @@ The owner reported receiving the QA lifecycle test alert on both iPhone and Andr
 The owner subsequently confirmed today's alert arrived on both phones after reboot. This is a self-report; exact times and notification history were not inspected. Dec 17 recurring delivery remains unverified.
 
 The owner clarified the alerts came from Expo Go. Separately, they report installing the hosted Await web app to both phones’ Home Screens and using it offline to save work without a computer or Expo Go. This is owner-reported physical-device offline usability; web does not schedule native reminders.
+
+
+### 2026-12-16 — Submission scope review
+
+Codex reviewed the supplied challenge image against the repository, evidence pack and live-release record. The required deliverables are the public repository with AGENTS.md and history, this evidence pack, and a live URL or runnable release. The web release fulfills the latter. Native store builds, formal accessibility certification, additional research and further native alert checks are optional follow-up work.
+
+The challenge panel and release checklist now distinguish submission evidence from optional checks. Existing verification boundaries remain recorded. Codex ran lint, 18 unit tests and the web export successfully after the change. The current turn did not expose a separate model or reasoning-effort selector; see the existing model record for available thread metadata.
