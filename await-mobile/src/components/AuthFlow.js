@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { createAwaitAccount, signInAwaitAccount } from '../lib/auth';
 import dateOfBirth from '../lib/date-of-birth';
-import { palettes } from '../theme';
+import { welcomePalette } from '../theme';
 import { BrandMark } from './EditorialUI';
 
-const c = palettes.light;
+const c = welcomePalette;
 const ink = c.ink;
 const muted = c.muted;
 const green = c.accent;

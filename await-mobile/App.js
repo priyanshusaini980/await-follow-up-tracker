@@ -10,6 +10,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Storage from './src/lib/storage';
 import recurrence from './src/lib/recurrence';
 import startupStorage from './src/lib/startup-storage';
+import appearance from './src/lib/appearance';
 import legacySamples from './src/lib/legacy-samples';
 import { deleteLocalAccount } from './src/lib/auth';
 import reminderController from './src/lib/reminder-controller';
@@ -130,8 +131,7 @@ function AwaitApp({ initialTab }) {
         setRecords(legacySamples.removeUntouchedSamples(snapshot.records));
         setCategories(snapshot.categories);
         setHasEntered(snapshot.entered);
-        // Adopt the new cream default once. Subsequent appearance choices are retained.
-        setDark(snapshot.preferences.themeVersion === 3 ? Boolean(snapshot.preferences.dark) : false);
+        setDark(appearance.resolveDarkAppearance(snapshot.preferences));
         setReminders(snapshot.preferences.reminders !== false);
         setOnboardingReady(true);
         setLoaded(true);
@@ -148,7 +148,7 @@ function AwaitApp({ initialTab }) {
 
   useEffect(() => { if (loaded) Storage.setItem(STORE_KEY, JSON.stringify(records)).catch(() => showToast('Could not save locally')); }, [records, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(CATEGORY_KEY, JSON.stringify(categories)).catch(() => {}); }, [categories, loaded]);
-  useEffect(() => { if (loaded) Storage.setItem(PREFERENCES_KEY, JSON.stringify({ dark, reminders, themeVersion: 3 })).catch(() => {}); }, [dark, reminders, loaded]);
+  useEffect(() => { if (loaded) Storage.setItem(PREFERENCES_KEY, JSON.stringify({ dark, reminders, themeVersion: appearance.THEME_VERSION })).catch(() => {}); }, [dark, reminders, loaded]);
   async function continueLocally() {
     await Storage.setItem(ONBOARDING_KEY, 'true').catch(() => {});
     setHasEntered(true);
@@ -319,6 +319,7 @@ function AwaitApp({ initialTab }) {
     const today = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) === 0).length;
     const next = records.filter(r => r.status !== 'done').sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 3);
     return <>
+      <PageHeading c={c} eyebrow="YOUR WORKSPACE" title="Dashboard" />
       <View style={styles.summary}>
         <SummaryBackdrop dark={dark} />
         <View style={styles.summaryTop}>
@@ -466,7 +467,7 @@ function AwaitApp({ initialTab }) {
   if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onAuthenticated={async result => { await continueLocally(); showToast(result?.created ? 'Account created. You’re signed in.' : 'Signed in successfully.'); }} /></>;
 
   return <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style={dark ? 'light' : 'dark'} />
-    <View style={[styles.topbar, { borderBottomColor: c.line }]}>
+    <View style={[styles.topbar, { backgroundColor: c.card, borderBottomColor: c.line }]}>
       <View style={styles.topbarInner}>
       <Pressable accessibilityRole="button" onPress={() => navigateTo('Home')} style={styles.brand}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.brandIcon, { backgroundColor: c.accentSoft }]}><BrandMark size={30} /></View>
@@ -483,7 +484,7 @@ function AwaitApp({ initialTab }) {
       {tab === 'Home' ? HomeScreen() : tab === 'Trackers' ? TrackersScreen() : tab === 'Calendar' ? AgendaScreen() : tab === 'Insights' ? InsightsScreen() : tab === 'Activity' ? ActivityScreen() : SettingsScreen()}
     </ScrollView>
     </SoftReveal>
-    <View style={[styles.bottomNav, { backgroundColor: c.bg, borderTopColor: c.line }]}>
+    <View style={[styles.bottomNav, { backgroundColor: c.card, borderTopColor: c.line }]}>
       <View style={styles.navInner}>
       {[['Home', 'Dashboard', 'dashboard'], ['Trackers', 'Trackers', 'trackers'], ['Calendar', 'Agenda', 'agenda'], ['Insights', 'Insights', 'insights']].map(([name, label, icon]) =>
         <Pressable key={name} accessibilityRole="button" accessibilityLabel={`${label} tab`} accessibilityState={{ selected: tab === name }} onPress={() => navigateTo(name)} style={styles.navItem}>

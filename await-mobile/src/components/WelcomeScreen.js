@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthFlow from './AuthFlow';
-import { palettes } from '../theme';
+import { welcomePalette } from '../theme';
 import { BrandMark, DotMark, editorial, SummaryBackdrop } from './EditorialUI';
 
-const c = palettes.light;
+const c = welcomePalette;
 
 export default function WelcomeScreen({ onAuthenticated }) {
   const [authMode, setAuthMode] = useState(null);

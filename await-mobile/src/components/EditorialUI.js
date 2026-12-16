@@ -34,7 +34,10 @@ export function BrandMark({ size = 28 }) {
 
 export function PageHeading({ eyebrow, title, subtitle, c, action }) {
   return <View style={{ marginBottom: 26, gap: 3 }}>
-    <Text style={[editorial.eyebrow, { color: c.muted }]}>{eyebrow}</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ width: 18, height: 2, borderRadius: 2, backgroundColor: c.accent }} />
+      <Text style={[editorial.eyebrow, { color: c.accent }]}>{eyebrow}</Text>
+    </View>
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
       <Text accessibilityRole="header" style={[editorial.heading, { color: c.ink }]}>{title}</Text>{action}
     </View>
@@ -43,7 +46,10 @@ export function PageHeading({ eyebrow, title, subtitle, c, action }) {
 }
 
 export function EmptyPanel({ title, children, c, action }) {
-  return <View style={[editorial.empty, { borderColor: c.line }]}>
+  return <View style={[editorial.empty, { borderColor: c.line, backgroundColor: c.card, borderStyle: 'solid' }]}>
+    <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accentSoft }}>
+      <Icon name="trackers" color={c.accent} size={20} />
+    </View>
     <Text style={[editorial.emptyTitle, { color: c.ink }]}>{title}</Text>
     <Text style={{ color: c.muted, fontSize: 16, lineHeight: 24, textAlign: 'center', maxWidth: 440 }}>{children}</Text>
     {action}
