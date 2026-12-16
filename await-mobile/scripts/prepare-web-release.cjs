@@ -19,7 +19,7 @@ for (const name of fs.readdirSync(path.join(root, 'public-pages'))) {
 const manifest = {
   id: scope, name: 'Await — Follow-up Tracker', short_name: 'Await',
   description: 'Track pending follow-ups and their next check-in dates.',
-  start_url: scope, scope, display: 'standalone', background_color: '#161615', theme_color: '#161615',
+  start_url: scope, scope, display: 'standalone', background_color: '#F3EDDF', theme_color: '#F3EDDF',
   icons: [192, 512].map(size => ({ src: url(`icon-${size}.png`), sizes: `${size}x${size}`, type: 'image/png' })),
 };
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest));
@@ -31,7 +31,7 @@ function files(dir, prefix = '') {
   });
 }
 const htmlFiles = files(dist).filter(name => name.endsWith('.html'));
-const head = `<link rel="manifest" href="${url('manifest.webmanifest')}"><link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#161615">`;
+const head = `<link rel="manifest" href="${url('manifest.webmanifest')}"><link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F3EDDF">`;
 const register = `<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register(${JSON.stringify(url('sw.js'))},{scope:${JSON.stringify(scope)}}).catch(function(){});});}</script>`;
 for (const name of htmlFiles) {
   const filename = path.join(dist, name);
@@ -51,10 +51,15 @@ const PREFIX = ${JSON.stringify(cachePrefix)};
 const ASSETS = ${JSON.stringify(urls)};
 const ROOT = ${JSON.stringify(scope)};
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  // Activate only after the complete release has been cached for offline use.
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  // Keep the previous release for already-open tabs that may still request its assets.
+  event.waitUntil(caches.keys().then(keys => {
+    const previous = keys.filter(key => key.startsWith(PREFIX) && key !== CACHE);
+    return Promise.all(previous.slice(0, -1).map(key => caches.delete(key)));
+  }).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -71,7 +76,12 @@ self.addEventListener('fetch', event => {
     }));
     return;
   }
-  event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then(cached => cached || fetch(request)));
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const current = await cache.match(request);
+    if (current) return current;
+    const previous = await caches.match(request);
+    return previous || fetch(request);
+  }));
 });
 `;
 fs.writeFileSync(path.join(dist, 'sw.js'), worker);

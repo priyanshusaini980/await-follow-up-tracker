@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { Image, Pressable, Text, View, StyleSheet } from 'react-native';
 import Svg, { Circle, Path, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 export const editorial = StyleSheet.create({
@@ -9,7 +9,7 @@ export const editorial = StyleSheet.create({
   subtitle: { fontSize: 16, lineHeight: 24, marginTop: 7 },
   empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 26, minHeight: 174, padding: 24, alignItems: 'center', justifyContent: 'center', gap: 10 },
   emptyTitle: { fontFamily: 'InstrumentSerif', fontWeight: '400', fontSize: 27, lineHeight: 32, textAlign: 'center' },
-  pill: { minHeight: 44, paddingHorizontal: 20, borderRadius: 30, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  pill: { minHeight: 44, paddingHorizontal: 20, borderRadius: 30, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
 });
 
 export function Icon({ name, color, size = 22 }) {
@@ -25,6 +25,11 @@ export function Icon({ name, color, size = 22 }) {
     plus: <Path d="M12 4v16 M4 12h16" />,
   };
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</Svg>;
+}
+
+// Use the same stacked-layer mark as the installed app icon.
+export function BrandMark({ size = 28 }) {
+  return <Image accessibilityElementsHidden source={require('../../assets/brand-mark.png')} resizeMode="contain" style={{ width: size, height: size, borderRadius: size * 0.22 }} />;
 }
 
 export function PageHeading({ eyebrow, title, subtitle, c, action }) {
@@ -51,11 +56,18 @@ export function PillButton({ label, onPress, c }) {
   </Pressable>;
 }
 
-export function SummaryBackdrop({ dark }) {
+export function SummaryBackdrop({ dark = false }) {
   return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-    <Svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
-      <Defs><LinearGradient id="wash" x1="0" y1="1" x2="1" y2="0"><Stop offset="0" stopColor={dark ? '#2d2b28' : '#f0e9dd'} /><Stop offset=".55" stopColor={dark ? '#2d2b28' : '#f0e9dd'} /><Stop offset="1" stopColor={dark ? '#573c2d' : '#e6c6ac'} /></LinearGradient></Defs>
-      <Rect width="100" height="100" fill="url(#wash)" />
+    <Svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 280">
+      <Defs>
+        <LinearGradient id="awaitPanel" x1="0" y1="1" x2="1" y2="0">
+          <Stop offset="0" stopColor={dark ? '#183322' : '#214C32'} />
+          <Stop offset="1" stopColor={dark ? '#304E32' : '#476A43'} />
+        </LinearGradient>
+      </Defs>
+      <Rect width="600" height="280" fill="url(#awaitPanel)" />
+      <Path d="M390 -30C510 10 475 100 650 126 M370 -30C492 18 457 117 650 147 M350 -30C474 26 439 134 650 168 M330 -30C456 34 421 151 650 189 M310 -30C438 42 403 168 650 210"
+        stroke="#B2CB9C" strokeWidth="1" opacity=".23" fill="none" />
     </Svg>
   </View>;
 }
