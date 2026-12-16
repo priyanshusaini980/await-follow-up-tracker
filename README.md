@@ -53,7 +53,7 @@ Expo Go requires a running development server or tunnel. For a native app that o
 For the planned standalone iOS App Store release, see the [release checklist and listing draft](docs/app-store-release.md). A public App Store listing is pending Apple Developer enrollment and review.
 The public Pages release was deployed and opened successfully in a clean browser on 2026-12-11. The refined welcome experience was deployed on 2026-12-12; workflow [48951196502](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48951196502) passed, and the live bundle contains the account-entry and local-continuation copy. The launcher icon update deployed on 2026-12-12 in workflow [48993375241](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/48993375241); the live root returned HTTP 200. New commits to `main` rebuild and deploy it through GitHub Actions.
 
-This remains an in-progress challenge entry. Outside-network research and native OS notification checks remain open. Sample records are demonstration data, not user research.
+This remains an in-progress challenge entry. Broader outside-network research and the Dec 17 recurring native alert delivery check remain open. The owner reports QA alerts after reboot in Expo Go and offline use of the separately installed web app on both phones. Sample records are demonstration data, not user research.
 
 See the current [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the remaining challenge work.
 
