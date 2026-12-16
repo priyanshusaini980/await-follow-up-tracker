@@ -18,7 +18,7 @@ export default function WelcomeScreen({ onAuthenticated }) {
     </View>
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={[styles.hero, { flexDirection: wide ? 'row' : 'column' }]}>
-        <View style={[styles.copy, wide && { flex: 1 }]}>
+        <View style={[styles.copy, wide ? { flex: 1 } : styles.mobileCopy]}>
           <Text style={[editorial.eyebrow, styles.eyebrow]}>YOUR WAITING SPACE</Text>
           <Text accessibilityRole="header" style={[styles.title, { fontSize: wide ? 76 : 52, lineHeight: wide ? 80 : 56 }]}>Keep what’s waiting in view.</Text>
           <Text style={styles.body}>Refunds, replies, repairs and applications. Give every open loop a place and a next step.</Text>
@@ -28,7 +28,7 @@ export default function WelcomeScreen({ onAuthenticated }) {
           </View>
           <Text style={styles.privacy}>Private by design. Your list stays on this device.</Text>
         </View>
-        <View style={[styles.preview, wide && { flex: 1 }]}>
+        <View style={[styles.preview, wide ? { flex: 1 } : styles.mobilePreview]}>
           <SummaryBackdrop />
           <View style={styles.previewTop}><Text style={styles.previewLabel}>AWAIT / FIELD NOTES</Text><DotMark color={c.heroAccent} /></View>
           <Text style={styles.previewTitle}>A little more room to think.</Text>
@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, justifyContent: 'center', padding: 24, width: '100%', maxWidth: 1200, alignSelf: 'center' },
   hero: { alignItems: 'center', gap: 30 },
   copy: { width: '100%', gap: 14 },
+  mobileCopy: { flexShrink: 0 },
   eyebrow: { color: c.muted },
   title: { fontFamily: 'InstrumentSerif', color: c.ink, fontWeight: '400', maxWidth: 560 },
   body: { color: c.muted, fontSize: 17, lineHeight: 26, maxWidth: 480 },
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
   secondaryText: { color: c.ink, fontSize: 15, fontWeight: '600' },
   privacy: { color: c.muted, fontSize: 13 },
   preview: { width: '100%', minHeight: 240, borderRadius: 28, padding: 26, overflow: 'hidden', justifyContent: 'space-between', gap: 12 },
+  mobilePreview: { marginTop: 16, flexShrink: 0 },
   previewTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   previewLabel: { color: c.heroMuted, fontSize: 11, letterSpacing: 2 },
   previewTitle: { color: c.heroInk, fontFamily: 'InstrumentSerif', fontSize: 38 },
