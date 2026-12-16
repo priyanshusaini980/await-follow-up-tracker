@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthFlow from './AuthFlow';
+import InstallApp from './InstallApp';
 import { welcomePalette } from '../theme';
 import { BrandMark, DotMark, editorial, SummaryBackdrop } from './EditorialUI';
 
@@ -27,6 +28,7 @@ export default function WelcomeScreen({ onAuthenticated }) {
             <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={() => setAuthMode('signin')} style={styles.secondary}><Text style={styles.secondaryText}>Sign in</Text></Pressable>
           </View>
           <Text style={styles.privacy}>Private by design. Your list stays on this device.</Text>
+          <InstallApp c={c} />
         </View>
         <View style={[styles.preview, wide ? { flex: 1 } : styles.mobilePreview]}>
           <SummaryBackdrop />

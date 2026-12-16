@@ -1,4 +1,4 @@
-import 'expo-sqlite/localStorage/install';
+import AccountStorage from './account-storage';
 import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
@@ -14,7 +14,7 @@ let webKeyPromise;
 bcrypt.setRandomFallback(byteCount => Crypto.getRandomBytes(byteCount));
 
 async function readAccount() {
-  const serialized = globalThis.localStorage.getItem(ACCOUNT_KEY);
+  const serialized = await AccountStorage.getItem(ACCOUNT_KEY);
   const account = serialized ? JSON.parse(serialized) : null;
   if (!account || account.encryptedProfile || !account.profile || !account.passwordHash) return account;
 
@@ -28,7 +28,7 @@ async function readAccount() {
     passwordHash: account.passwordHash,
     createdAt: account.createdAt || new Date().toISOString(),
   };
-  globalThis.localStorage.setItem(ACCOUNT_KEY, JSON.stringify(migrated));
+  await AccountStorage.setItem(ACCOUNT_KEY, JSON.stringify(migrated));
   return migrated;
 }
 
@@ -122,9 +122,7 @@ async function decryptProfile(encryptedProfile) {
 }
 
 // If an account was made by an earlier local-only build, encrypt it at startup.
-const profileMigrationReady = globalThis.localStorage
-  ? readAccount().catch(() => null)
-  : Promise.resolve(null);
+const profileMigrationReady = readAccount().catch(() => null);
 
 export async function createAwaitAccount({ profile, username, password }) {
   await profileMigrationReady;
@@ -150,8 +148,8 @@ export async function createAwaitAccount({ profile, username, password }) {
     passwordHash,
     createdAt: new Date().toISOString(),
   };
-  globalThis.localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
-  return { user: { username: account.username, ...account.profile }, localOnly: true };
+  await AccountStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+  return { user: safeProfile, localOnly: true };
 }
 
 export async function signInAwaitAccount({ username, password }) {
@@ -175,7 +173,7 @@ export async function signInAwaitAccount({ username, password }) {
 
 // The account and its encryption key exist only on this installation.
 export async function deleteLocalAccount() {
-  globalThis.localStorage.removeItem(ACCOUNT_KEY);
+  await AccountStorage.removeItem(ACCOUNT_KEY);
   if (Platform.OS === 'web') {
     webKeyPromise = null;
     if (!globalThis.indexedDB) return;
