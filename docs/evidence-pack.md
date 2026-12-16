@@ -529,3 +529,5 @@ An outside-network participant consented to anonymous notes and described using 
 The owner reported receiving the QA lifecycle test alert on both iPhone and Android. Exact times and reboot state were not reported. The Dec 17 recurring alert and post-reboot delivery remain unverified.
 
 The owner subsequently confirmed today's alert arrived on both phones after reboot. This is a self-report; exact times and notification history were not inspected. Dec 17 recurring delivery remains unverified.
+
+The owner clarified the alerts came from Expo Go. Separately, they report installing the hosted Await web app to both phones’ Home Screens and using it offline to save work without a computer or Expo Go. This is owner-reported physical-device offline usability; web does not schedule native reminders.

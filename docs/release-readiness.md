@@ -47,3 +47,7 @@ The exported web app reopened a saved fictional follow-up in a fresh browser pro
 ### 2026-12-15 — Native queue and market follow-up
 
 Owner-reported Expo Go checks on both devices showed a pending reminder after save and delayed edit recheck, none after resolution, and one on the new Dec 17 daily occurrence. Both devices reportedly retained one pending reminder after Expo Go relaunch. Actual recurring and post-reboot delivery remain open. Signed builds are on hold. One outside-network participant completed a self-reported comparison; broader market validation remains open. See the [device checklist](native-device-checklist.md) and [problem-fit analysis](problem-fit.md).
+
+### 2026-12-16 — Installed web app
+
+The owner reports that the hosted Await app was added to both phones’ Home Screens and opens and saves work offline without Expo Go or a running computer. The QA alerts came from Expo Go. Recurring native alert delivery remains unverified.

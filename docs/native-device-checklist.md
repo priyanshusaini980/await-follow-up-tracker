@@ -181,3 +181,5 @@ The owner reported one pending reminder for the new QA repeat occurrence on both
 The owner reported receiving the QA lifecycle test alert on both iPhone and Android today. Exact delivery times and reboot state were not reported. This does not establish delivery of the separate Dec 17 recurring occurrence.
 
 In a follow-up, the owner confirmed both phones received today's alert after reboot. This is owner-reported delivery in Expo Go. Exact timestamps and notification history were not independently inspected. The Dec 17 recurring occurrence remains unverified.
+
+On Dec 16 the owner clarified that the QA alerts came from Expo Go. The independently installed Home Screen web apps are a separate installation and do not schedule native reminders.
