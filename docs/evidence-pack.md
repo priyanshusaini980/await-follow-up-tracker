@@ -523,3 +523,7 @@ An outside-network participant consented to anonymous notes and described using 
 - The consenting outside-network participant confirmed finding both dates in live Await without help in 7 seconds. They preferred Await’s centralized information and reminders. Their 3–5 minute WhatsApp/notes baseline was estimated. This single self-reported comparison does not establish a general time saving.
 - The owner confirmed the new daily occurrence showed Dec 17 and one pending reminder on both iPhone and Android. Delivery of that alert, delivery after restart, and signed native builds remain unverified. The owner chose to hold builds.
 - The staged release passed 18 Node tests, lint, web axe checks and an offline browser restart check. The reminder check waits for in-flight scheduling before reading the queue.
+
+### 2026-12-16 — QA lifecycle delivery
+
+The owner reported receiving the QA lifecycle test alert on both iPhone and Android. Exact times and reboot state were not reported. The Dec 17 recurring alert and post-reboot delivery remain unverified.

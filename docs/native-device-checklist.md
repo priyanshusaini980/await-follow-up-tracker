@@ -175,3 +175,7 @@ The owner confirmed that both iPhone and Android showed Dec 17 and one pending r
 ### 2026-12-15 — Relaunch queue follow-up
 
 The owner reported one pending reminder for the new QA repeat occurrence on both iPhone and Android after closing Expo Go from Recents and reopening Await. This confirms the reported queue snapshot after app relaunch. It does not verify delivery after a device reboot or at the scheduled time.
+
+### 2026-12-16 — QA lifecycle alert delivery
+
+The owner reported receiving the QA lifecycle test alert on both iPhone and Android today. Exact delivery times and reboot state were not reported. This does not establish delivery of the separate Dec 17 recurring occurrence.
