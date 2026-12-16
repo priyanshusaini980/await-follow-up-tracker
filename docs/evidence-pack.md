@@ -527,3 +527,5 @@ An outside-network participant consented to anonymous notes and described using 
 ### 2026-12-16 — QA lifecycle delivery
 
 The owner reported receiving the QA lifecycle test alert on both iPhone and Android. Exact times and reboot state were not reported. The Dec 17 recurring alert and post-reboot delivery remain unverified.
+
+The owner subsequently confirmed today's alert arrived on both phones after reboot. This is a self-report; exact times and notification history were not inspected. Dec 17 recurring delivery remains unverified.
