@@ -34,6 +34,8 @@ The [lifecycle coverage review](lifecycle-coverage.md) maps each stage to its qu
 
 ## Codex and model record
 
+The [work evidence ledger](codex-work-evidence-ledger.md) records selected work turns, timestamps, model settings, token usage and observed capabilities from local Codex logs. Personal exchanges and participant replies are excluded. The detailed work-only transcript is kept outside the public repository.
+
 **Model/effort discipline record:** [`model-and-effort-discipline.md`](model-and-effort-discipline.md) documents the confirmed thread-level selector, the historical and image-model attribution limits, and the logging practice for future sessions.
 
 **Capability-fit summary:** [Codex capability use and fit](codex-capability-fit.md) maps Codex use to concrete artifacts across research, planning, implementation, testing, visual work, and shipping. It distinguishes participant-provided evidence from model output and records capability limits.

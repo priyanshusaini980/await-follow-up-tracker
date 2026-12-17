@@ -5,6 +5,10 @@
 
 This record states what the available Codex evidence supports. It does not treat a thread setting as proof of every historical turn's setting, infer hidden image-model identifiers, or claim a judging score.
 
+## Local work-log evidence — 2026-12-17
+
+The [work evidence ledger](codex-work-evidence-ledger.md) uses locally recorded turn contexts and distinct model-call usage records for selected Await work turns. These records provide historical model and effort settings for the selected turns. The earlier thread selector record below remains evidence of what the desktop API exposed at the time. Private exchanges and participant replies are excluded. Model identifiers for image-generation backends remain unverified.
+
 ## Confirmed project-thread setting
 
 | Date checked | Model shown by Codex | Reasoning effort shown | Evidence scope | Task fit |
@@ -20,9 +24,9 @@ Codex image generation was used for bundled artwork, and Canva was used for the 
 ## Evidence limitations and current status
 
 - The current Codex thread selector is documented with its source and scope.
-- Historic per-turn Codex model/effort settings are unavailable, so older work cannot be fully attributed at turn level.
+- Historical settings are available for selected work turns in the local logs. Turns outside those records remain unattributed.
 - Image-generation model identifiers are unavailable from the tool outputs.
-- The in-app rubric says **“Evidence complete”** because all available model/effort evidence and its limits are now documented. Historic per-turn settings remain unavailable; this status describes the evidence record, not complete historical attribution or a score claim.
+- The in-app rubric says **“Evidence complete”** because all available model/effort evidence and its limits are now documented. The local ledger supplies settings for selected work turns. This status describes the evidence record, without claiming complete historical attribution or a score.
 
 ## Logging practice for future work
 
