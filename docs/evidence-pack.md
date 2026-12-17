@@ -541,4 +541,4 @@ The challenge panel and release checklist now distinguish submission evidence fr
 
 ### 2026-12-17 — QA notification follow-up
 
-The owner reported receiving the QA notification again in the morning, with the reminder set to 9:00 AM. This is owner-reported evidence consistent with the scheduled recurring occurrence. The device and exact delivery time were not specified, so per-platform recurrence delivery remains unconfirmed. See the [device checklist](native-device-checklist.md).
+The owner reported receiving the QA notification again in the morning on both iPhone and Android, with the reminder set to 9:00 AM. This is owner-reported delivery evidence on both platforms, consistent with the scheduled recurring occurrence. Exact timestamps and notification identity were not independently verified. See the [device checklist](native-device-checklist.md).

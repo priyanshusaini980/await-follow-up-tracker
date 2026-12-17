@@ -49,4 +49,4 @@ The controller serializes operations per item and stops a replacement when cance
 
 ### 2026-12-17 — Morning QA alert report
 
-The owner reports receiving the QA notification again this morning with the reminder set for 9:00 AM. This provides additional owner-reported delivery evidence. The device, exact delivery time and whether this was the Dec 17 recurring occurrence were not specified. See the [device checklist](native-device-checklist.md).
+The owner reports receiving the QA notification again this morning on both iPhone and Android, with the reminder set for 9:00 AM. This provides additional owner-reported delivery evidence on both platforms and is consistent with the Dec 17 recurring occurrence. Exact timestamps and notification identity were not independently verified. See the [device checklist](native-device-checklist.md).
