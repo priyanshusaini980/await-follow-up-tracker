@@ -12,7 +12,7 @@ Profile fields (including the username) are encrypted with AES-GCM before they a
 - The account and Await follow-up list do not sync across devices.
 - Clearing browser/app data can remove the local account. There is no password reset or account recovery flow.
 - The encrypted profile can only be opened with its local key. Clearing the secure key or browser IndexedDB makes it unreadable; keep a separate account recovery plan because Await does not provide one.
-- The browser key is kept in browser IndexedDB, not a hardware-backed device keystore. Web encryption protects profile data at rest in local storage, but does not protect data while the app is open or from malicious scripts running in the same browser origin.
+- The browser key is kept in browser IndexedDB, not a hardware-backed device keystore. Web encryption protects profile data stored in IndexedDB, but does not protect data while the app is open or from malicious scripts running in the same browser origin.
 - Email OTP delivery setup and verification were terminated at the owner's request on December 14, 2026. This remains out of the current submission scope.
 
 These limits are shown here so the local account flow is not mistaken for a hosted identity or recovery service.

@@ -9,6 +9,7 @@
 ## Judging evidence
 
 - **Lifecycle coverage and depth** — [Eight-stage evidence review](lifecycle-coverage.md) links the questions, results and decisions for Understand through Automate. Remaining limits are recorded.
+- **Document** — [Documentation completion](documentation-completion.md) links setup, change history, privacy, verification and QR artifacts.
 - **Codex capability use and fit** — See [capability map](codex-capability-fit.md).
 - **Model and reasoning-effort discipline** — See [model record](model-and-effort-discipline.md) for available metadata and limits.
 - **Working result and engineering craft** — Web smoke, offline restart, automated tests, lint and accessibility spot checks are recorded.
@@ -23,3 +24,27 @@ The owner reports offline use of the installed web app on both phones. Native QA
 ## Reproduce locally
 
 From `await-mobile/`, run `npm install`, `npm test`, `npm run lint` and `npx expo export --platform web`.
+
+## Mandatory requirements review — 2026-12-17
+
+| Requirement in the workshop brief | Assessment | Evidence |
+| --- | --- | --- |
+| Public GitHub repo with commit history and AGENTS.md | Met | [Public source](https://github.com/priyanshusaini980/await-follow-up-tracker), [history](https://github.com/priyanshusaini980/await-follow-up-tracker/commits/main/), [AGENTS.md](../AGENTS.md) |
+| Codex evidence pack of stages and models used | Met with attribution limits | [Eight-stage evidence pack](evidence-pack.md), [model and effort record](model-and-effort-discipline.md), [capability map](codex-capability-fit.md). Thread-level model and effort are recorded; unavailable historical per-turn and image-model identifiers are disclosed. |
+| Live URL or runnable release | Met | [Live web app](https://priyanshusaini980.github.io/await-follow-up-tracker/) returned HTTP 200, as did its manifest and service worker. [Pages build and deployment](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49996632133) succeeded. |
+
+The brief describes a solo project completed within one month of the workshop. The recorded workshop date is Dec 8, 2026 and the calendar-month anniversary is Jan 8, 2027. The exact submission cutoff time and time zone were not provided. The project record describes one owner using Codex; the owner should confirm the solo-development declaration when submitting.
+
+## Judging evidence
+
+| Criterion | Weight | Evidence and limits |
+| --- | --- | --- |
+| Lifecycle coverage and depth | 30 | [Eight-stage review](lifecycle-coverage.md) traces work, outcomes and decisions. Interviews are a convenience sample; native alerts are owner-reported. |
+| Codex capability use and fit | 25 | [Capability map](codex-capability-fit.md) links Codex tasks to artifacts and results. |
+| Model and reasoning-effort discipline | 20 | [Model record](model-and-effort-discipline.md) records available thread metadata and attribution limits. |
+| Working result and engineering craft | 15 | [QA record](qa-record.md), [offline check](../await-mobile/scripts/offline-release-check.cjs), [documentation evidence](documentation-completion.md). Twenty Node tests, lint and offline restart passed. Formal audits and signed native builds remain open. |
+| Problem worth solving and originality | 10 | [Problem fit](problem-fit.md) records interviews and a limited outside-network comparison. Similar products exist, and broad demand or uniqueness is unproven. |
+
+**Readiness:** The three listed submission artifacts are available. Submit the public repository, evidence pack and live URL through the challenge's submission form. The organizer determines scores and any additional form requirements. No submission has been made from this repository.
+
+The Dec 17 runtime dependency audit reported six moderate entries and no high or critical entries. Suggested fixes included major-version changes. This is a dependency scan, and a formal security review remains open.

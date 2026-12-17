@@ -68,7 +68,7 @@ The workshop began on Dec 8, 2026. The [30-day plan](plan.md) records the intend
 
 **Decision:** Separate observed results, participant reports, automated checks and unverified cases. Keep personal information and private attachments out of the repository.
 
-**Evidence:** [README](../README.md), [evidence pack](evidence-pack.md), [model and effort record](model-and-effort-discipline.md), [capability map](codex-capability-fit.md).
+**Evidence:** [Documentation completion](documentation-completion.md), [README](../README.md), [evidence pack](evidence-pack.md), [model and effort record](model-and-effort-discipline.md), [capability map](codex-capability-fit.md).
 
 ## 7. Ship
 

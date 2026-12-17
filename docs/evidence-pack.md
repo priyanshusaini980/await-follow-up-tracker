@@ -26,7 +26,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 | 3. Build | Core flow implemented | [App source](../await-mobile/App.js) implements local follow-ups, contact history and recurrence. [Web storage](../await-mobile/src/lib/storage.web.js) and the release worker support offline use. |
 | 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. Twenty automated tests, lint and offline restart passed. |
 | 5. Review | Findings and decisions recorded | [Review](review.md) and [criteria review](criteria-review-2026-12-15.md) link feedback to date confirmations, platform labels and accessibility improvements. Formal audits remain open. |
-| 6. Document | Evidence and setup documented | [README](../README.md), this pack, [automation](automation-record.md), [model record](model-and-effort-discipline.md) and [release instructions](release-readiness.md) document scope and limits. |
+| 6. Document | Evidence complete | [Documentation completion](documentation-completion.md) maps the latest changes, setup, offline installation, privacy and verification. [README](../README.md), this pack and the [release checklist](release-readiness.md) link the supporting records. |
 | 7. Ship | Live web release | [Public source](https://github.com/priyanshusaini980/await-follow-up-tracker) and [installed web release](https://priyanshusaini980.github.io/await-follow-up-tracker/) are available. Signed native builds are not claimed. |
 | 8. Automate | Delivery reported on both phones | [Automation record](automation-record.md) and [native checklist](native-device-checklist.md) document scheduling, queue snapshots and owner-reported Expo Go alerts. Disable/re-enable and standalone delivery remain open. |
 
@@ -553,3 +553,10 @@ The owner reported receiving the QA notification again in the morning on both iP
 - **Checks:** SDK compatibility, lint, 20 Node tests, web export, offline restart and a browser check of the rubric passed. TypeScript could not run because the JavaScript project has no tsconfig.
 - **Remaining limits:** The interviews are a convenience sample, plan reviews were brief, and native alerts were owner-reported in Expo Go. Standalone native builds and formal audits remain open.
 - **Tools/model:** Codex repository editing, Node, Expo CLI and Playwright. The current turn's exact model and reasoning setting were not exposed.
+
+### 2026-12-17 — Documentation completion
+
+- **Task:** Bring the GitHub documentation up to date with the branded startup, offline web installation, IndexedDB, QR, QA reports and lifecycle rubric.
+- **Evidence:** [Documentation completion](documentation-completion.md) links the changes, setup, privacy boundaries, verification results and [rubric screenshot](assets/lifecycle-rubric.png). The [web QR](assets/await-offline-web-qr.png) was decoded to the public Await URL.
+- **Decision:** Mark the in-app Document stage “Evidence complete.” Remaining native and research checks stay open.
+- **Tools:** Codex repository editing, Expo CLI, Node and Playwright. The current turn's exact model and reasoning setting were not exposed.
