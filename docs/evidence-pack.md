@@ -389,7 +389,8 @@ For each future work session, append the date, task, exact model identifier, rea
 - [x] Complete web keyboard/accessibility spot checks and owner-reported VoiceOver/TalkBack spot checks; the formal audit and two-person plan review remain open.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [x] Run the app on iOS and Android through Expo Go and record owner-observed outcomes. Standalone native builds were not created; additional OS notification lifecycle checks remain open.
-- [ ] Validate permission, schedule, reschedule, disable/cancel, and recurring reminder behavior on native devices.
+- [x] Record native permission, scheduling, rescheduling, resolution queue checks, recurring occurrence creation, and owner-reported QA alert delivery on iPhone and Android in Expo Go.
+- [ ] Verify reminder disable/re-enable and standalone-build delivery on native devices as optional follow-up checks.
 - [x] Publish and verify the web release at the URL recorded in both READMEs.
 - [x] Maintain the dated Codex evidence pack and record the active project thread's model `gpt-6-luna` and reasoning effort `high` from Codex metadata.
 - [x] Record the exact Codex model variant and reasoning-effort setting from session details; note that the metadata is thread-level, not per-turn.

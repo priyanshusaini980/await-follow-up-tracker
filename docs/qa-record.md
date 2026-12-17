@@ -136,3 +136,9 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - The prior Expo tunnel process had logged “Tunnel connection has been closed”; the old QR consequently returned HTTP 502 with no server connected.
 - Restarted Expo with `npx expo start --tunnel --port 8085`. The new tunnel endpoint returned HTTP 200, and a QR generated for that address opened Await in Expo Go on iPhone.
 - The fresh Metro bundle contained the reminder-date confirmation update, and the native confirmation was observed after editing the synthetic QA item. This was a development-tunnel outage, not a deployed-app failure.
+
+## 2026-12-17 — Native QA notification follow-up
+
+- **Owner-reported pass:** The morning QA notification arrived on both iPhone and Android. The reminder was set for 9:00 AM. Earlier reports covered queue counts after save, edit and resolve, and the next daily occurrence on both phones.
+- **Scope:** Expo Go. The report is consistent with the Dec 17 recurring alert. Exact timestamps and notification identity were not independently inspected.
+- **Remaining:** Verify disable/re-enable and delivery in standalone native builds when those builds are available.

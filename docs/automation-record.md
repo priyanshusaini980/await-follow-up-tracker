@@ -1,7 +1,7 @@
 # Automate — implementation record
 
-**Review date:** 2026-12-14
-**Status:** Local reminder delivery at 9:00 AM was reported by the owner on iPhone and Android. iPhone date edits now have observed API-success confirmations for Dec 15 and Dec 16 scheduling. Android reschedule/resolve/relaunch checks are recorded; OS queue, cancellation, actual new-alert delivery, repeat delivery, and post-restart alert behavior remain open.
+**Review date:** 2026-12-17
+**Status:** Local QA alerts were reported on iPhone and Android in Expo Go, including the morning Dec 17 follow-up scheduled for 9:00 AM. Queue snapshots and recurring occurrence creation were also reported. Disable/re-enable and standalone-build delivery remain open checks. Exact delivery timestamps and notification identity were not independently inspected.
 
 ## Workflow
 
@@ -11,7 +11,7 @@
 - **Edit behavior:** Cancel the prior item notification and schedule using the updated item data.
 - **Resolution behavior:** Cancel the existing notification when the item is resolved. If recurrence is enabled, create the next follow-up and schedule its reminder.
 - **Safeguards:** User can turn reminders off; completed or past-dated items are skipped; notification permission is required; reminders are stored with the app/device notification scheduler.
-- **Limitations:** This is not remote push. Browser notifications are unsupported; the web preferences screen now marks reminders as mobile-only, and web code does not invoke the notification scheduler. The owner reports successful device-local delivery on both phones in Expo Go; the scheduled-notification list was not independently inspected. Rescheduling, cancellation, recurrence, and restart behavior remain unverified rather than known failures.
+- **Limitations:** This is not remote push. Browser notifications are unsupported; the web preferences screen now marks reminders as mobile-only, and web code does not invoke the notification scheduler. The owner reports device-local delivery on both phones in Expo Go, including after reboot on Dec 16 and again on Dec 17. Queue counts were reported after save, edit and resolve. Disable/re-enable and standalone-build delivery remain open; exact delivery timestamps and notification identity were not independently inspected.
 
 ## Evidence
 
