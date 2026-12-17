@@ -538,3 +538,7 @@ The owner clarified the alerts came from Expo Go. Separately, they report instal
 Codex reviewed the supplied challenge image against the repository, evidence pack and live-release record. The required deliverables are the public repository with AGENTS.md and history, this evidence pack, and a live URL or runnable release. The web release fulfills the latter. Native store builds, formal accessibility certification, additional research and further native alert checks are optional follow-up work.
 
 The challenge panel and release checklist now distinguish submission evidence from optional checks. Existing verification boundaries remain recorded. Codex ran lint, 18 unit tests and the web export successfully after the change. The current turn did not expose a separate model or reasoning-effort selector; see the existing model record for available thread metadata.
+
+### 2026-12-17 — QA notification follow-up
+
+The owner reported receiving the QA notification again in the morning, with the reminder set to 9:00 AM. This is owner-reported evidence consistent with the scheduled recurring occurrence. The device and exact delivery time were not specified, so per-platform recurrence delivery remains unconfirmed. See the [device checklist](native-device-checklist.md).

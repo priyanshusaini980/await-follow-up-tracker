@@ -46,3 +46,7 @@ The project owner confirmed an iPhone and Android device are available on 2026-1
 ### 2026-12-15 — Reminder controller tests
 
 The controller serializes operations per item and stops a replacement when cancellation fails. Five tests using an injected fake scheduler passed for replacement, cancellation, denial/past dates, rapid edits and failure recovery. This verifies application logic only. Physical OS scheduling and delivery remain separate checks. See [criteria review](criteria-review-2026-12-15.md).
+
+### 2026-12-17 — Morning QA alert report
+
+The owner reports receiving the QA notification again this morning with the reminder set for 9:00 AM. This provides additional owner-reported delivery evidence. The device, exact delivery time and whether this was the Dec 17 recurring occurrence were not specified. See the [device checklist](native-device-checklist.md).
