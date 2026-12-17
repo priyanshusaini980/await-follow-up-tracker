@@ -40,13 +40,13 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 | Stage | Relative days | Work | Evidence / exit condition |
 | --- | --- | --- | --- |
 | 1. Understand | 1–3 (Dec 8–10, 2026) | Interview up to five people who recently waited on a refund, application, repair, payment, document, or reply. Ask about a specific recent event, their workaround, and what went wrong. | Anonymized notes and a short synthesis. If fewer than three people describe a recent example with a meaningful workaround or cost, narrow or revisit the problem before expanding the product. |
-| 2. Plan | 4–5 (Dec 11–12, 2026) | Shape the smallest useful flow: capture a waiting item, set the next check-in, find it later, and close the loop. | This plan; a written v1 scope; one clickable or paper flow reviewed with at least two people. Record changes prompted by feedback. Review is pending. |
+| 2. Plan | 4–5 (Dec 11–12, 2026) | Shape the smallest useful flow: capture a waiting item, set the next check-in, find it later, and close the loop. | This plan; a written v1 scope; one clickable or paper flow reviewed with at least two people. Record changes prompted by feedback. Two brief reviewer responses were logged on Dec 15; see [field validation](field-validation-pack.md). |
 | 3. Build | 6–15 (Dec 13–22, 2026) | Implement the prioritized vertical slice. Fix data loss, confusing states, accessibility, and mobile/web layout before optional integrations. | Dated implementation decisions, small commits, and a runnable build. Keep an explicit list of deferred features. |
 | 4. Test | 16–19 (Dec 23–26, 2026) | Put the core flow in front of up to five people from the target situations. Observe task completion without coaching; capture failures and revise the highest-impact friction. | Anonymized observations and a change log. Target: at least four of five can create an item and find its next check-in without help; this is a target, not a result. |
 | 5. Review | 20–22 (Dec 27–29, 2026) | Review the product against the research, privacy constraints, accessibility basics, challenge rubric, and known platform limitations. | Dated review notes, prioritized fixes, and a record of accepted risks. Do not imply unverified platform behavior works. |
 | 6. Document | 23–25 (Dec 30, 2026–Jan 1, 2027) | Finish setup and usage guidance, architecture and privacy notes, release instructions, and the dated Codex evidence pack. | README and evidence pack are current, reproducible, and do not contain secrets or personal research details. |
 | 7. Ship | 26–28 (Jan 2–4, 2027) | Prepare a public repository and runnable release; verify the release URL and a clean setup path. | Public GitHub repo with meaningful commit history and `AGENTS.md`, plus a real runnable release URL recorded in the README. **Completed 2026-12-11:** public repository and web release verified. |
-| 8. Automate | 29–30 (Jan 5–6, 2027) | Select and verify one safe repeated task. Candidate: schedule a device-local reminder when an item has a future check-in and reminders are enabled; cancel or reschedule after edits or resolution. | Record trigger, action, opt-in and permission behavior, cancellation behavior, limitations, and observed result. Do not call this remote push. Recheck the shipped build after the automation work. Native verification remains pending. |
+| 8. Automate | 29–30 (Jan 5–6, 2027) | Select and verify one safe repeated task. Candidate: schedule a device-local reminder when an item has a future check-in and reminders are enabled; cancel or reschedule after edits or resolution. | Record trigger, action, opt-in and permission behavior, cancellation behavior, limitations, and observed result. Do not call this remote push. Recheck the shipped build after the automation work. Expo Go delivery was reported on both phones; standalone builds remain unverified. |
 
 ## Evidence and model discipline
 
@@ -67,6 +67,8 @@ Accounts, shared trackers, cloud sync, email/WhatsApp integrations, AI-generated
 
 ## Stage 2 completion record
 
-**Status:** Plan drafted and date-anchored on 2026-12-11; peer flow review remains pending. Understand's 3–5 numeric interview target was met on 2026-12-13 through short-form chat sessions; outside-network validation remains open.
-**Artifact:** This document.  
-**Open inputs:** Two plan reviewers; outside-network interviews; participant usability sessions; remaining native device evidence. Historic per-turn Codex selector details and exact image-generation model IDs are unavailable from the current tool metadata; their limits are recorded in [`model-and-effort-discipline.md`](model-and-effort-discipline.md).
+**Status:** Plan drafted and date-anchored on 2026-12-11. Two brief reviewer responses were recorded on 2026-12-15. V01 reported no concerns; V02 flagged inconsistent web/mobile reminders. The app labels reminders as mobile-only on web. Full walkthrough details were not captured.
+
+**Artifacts:** This plan, the [field validation pack](field-validation-pack.md) and [lifecycle coverage review](lifecycle-coverage.md).
+
+**Remaining limits:** The five interviews came through the owner's network. One outside-network comparison is recorded. Five usability participants confirmed unaided create/find through one observation and four reports. Standalone native-build checks and broader independent research remain open. Historical per-turn Codex selector details and exact image-generation model IDs are unavailable; see [model and effort discipline](model-and-effort-discipline.md).

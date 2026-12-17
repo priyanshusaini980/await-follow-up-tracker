@@ -8,7 +8,7 @@
 
 ## Judging evidence
 
-- **Lifecycle coverage and depth** — Five interviews, dated plan, implemented app, tests, reviews, documentation, web deployment and reminder automation are recorded.
+- **Lifecycle coverage and depth** — [Eight-stage evidence review](lifecycle-coverage.md) links the questions, results and decisions for Understand through Automate. Remaining limits are recorded.
 - **Codex capability use and fit** — See [capability map](codex-capability-fit.md).
 - **Model and reasoning-effort discipline** — See [model record](model-and-effort-discipline.md) for available metadata and limits.
 - **Working result and engineering craft** — Web smoke, offline restart, automated tests, lint and accessibility spot checks are recorded.

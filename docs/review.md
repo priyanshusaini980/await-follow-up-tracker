@@ -1,5 +1,8 @@
 # Review — product and engineering review
 
+> **Current evidence, 2026-12-17:** Two brief plan-review responses are recorded in [field validation](field-validation-pack.md). Five of five usability participants confirmed unaided create/find. Both phones reportedly received QA alerts in Expo Go on Dec 17. The original review below records earlier findings and open items. See [lifecycle coverage](lifecycle-coverage.md) for the current scope and remaining limits.
+
+
 **Review date:** 2026-12-14
 **Method:** Desk review of the app, challenge brief, product constraints, and isolated web smoke results; code-based accessibility label/contrast spot check on 2026-12-11; deployed-web keyboard navigation on 2026-12-12; owner-reported local reminder delivery on two Expo Go devices on 2026-12-13; responsive and accessibility-tree checks on 2026-12-13; iPhone/Android screen-reader spot checks and three consented anonymous usability sessions on 2026-12-14 (T01 observed, T02 and T03 participant-reported).
 **Not covered:** Two-person plan review, full focus-order testing, formal accessibility audit, threat model, or standalone native-build review. The usability target is met at 5/5 on mixed observed and self-reported evidence. Open checks are not recorded defects.

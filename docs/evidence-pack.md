@@ -4,8 +4,8 @@
 
 **Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-14
-**Evidence status:** Public repository and live web release recorded; partial native reminder-delivery evidence is logged; real research, participant testing, and remaining native-device checks are incomplete
+**Latest evidence update:** 2026-12-17
+**Evidence status:** All eight lifecycle stages have documented evidence. The web release is live, the usability target was met on mixed observed and reported evidence, and native QA delivery was reported on both phones. Research and native-build limitations remain documented.
 
 ## Problem understanding
 
@@ -19,16 +19,18 @@ The project brief describes a common gap: task managers track what the user must
 
 The user supplied the complete official sequence on 2026-12-11: **Understand, Plan, Build, Test, Review, Document, Ship, Automate**. These names are recorded here and in [`docs/plan.md`](plan.md). Names are mapped; that does not mean the corresponding work or evidence is complete.
 
-| Stage | Status | Evidence to capture |
+| Stage | Status | Evidence |
 | --- | --- | --- |
-| 1. Understand | Owner account plus five external short-form interviews; numeric target met, independent validation pending | [`docs/understand-synthesis.md`](understand-synthesis.md) separates owner P01 from external R01–R05. All five are confirmed 18+; R02–R05 consented to anonymous public notes. The interviews are short-form and were recruited through the owner's existing network, so they are not independent market validation. |
-| 2. Plan | Drafted; peer review pending | [`docs/plan.md`](plan.md): date-anchored 30-day schedule, product scope, success targets, evidence practice, risks, and release gates. Review the flow with at least two people. |
-| 3. Build | Implemented; entry, visual refinement, and launcher icon (2026-12-12) | Await core flow is runnable; first launch now has transparent account preview actions and a local-only continuation, plus a responsive editorial welcome and animated home surfaces. The selected 3D tracking-card mark is configured as the Expo launcher icon. See the 2026-12-12 work log, [`docs/review.md`](review.md), and `await-mobile/assets/await-app-icon.png`. |
-| 4. Test | Web smoke, five anonymous usability sessions (one observed, four participant-reported), and iPhone/Android Expo Go reminder flows (2026-12-14–15) | [`docs/qa-record.md`](qa-record.md) and [`docs/field-validation-pack.md`](field-validation-pack.md): T01–T05 confirmed unaided create/find, meeting the 4-of-5 target at 5/5. Native OS notification lifecycle remains open. |
-| 5. Review | Desk review, participant feedback loops, web keyboard, VoiceOver, and TalkBack spot checks (2026-12-14) | [`docs/review.md`](review.md) and [`docs/qa-record.md`](qa-record.md): T01 feedback led to date-specific confirmation; T03 suggested alternative success-copy wording, while the current toast already includes the updated date. Two-person plan review, focus containment, and formal accessibility/security audits remain open. |
-| 6. Document | Updated (2026-12-11) | Root and app READMEs, interview guide, QA record, automation record, review, release checklist, and this pack updated with the verified live URL. |
-| 7. Ship | Public web release live; latest successful Pages workflow completed (2026-12-14) | [`docs/release-readiness.md`](release-readiness.md): workflow [49313712410](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49313712410) succeeded, and the live root returned HTTP 200. Later commits update evidence documents only. |
-| 8. Automate | Basic delivery by owner report; iPhone schedule confirmations and Android app-level flows partially checked (2026-12-14) | [`docs/automation-record.md`](automation-record.md) and [`docs/native-device-checklist.md`](native-device-checklist.md): the owner reports both Expo Go reminders alerted at 9:00 AM on Dec 13. On Dec 14, iPhone showed “Device reminder set for 16 Dec 2026 at 9:00 AM” and, after a new reschedule, “Device reminder set for 15 Dec 2026 at 9:00 AM”; Android reschedule/resolve and saved-state persistence after relaunch were owner-reported. OS queue inspection, delivery of the new alert, cancellation, repeat delivery, and restart alert reliability remain unverified. |
+| 1. Understand | Numeric interview target met | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Problem fit](problem-fit.md) adds one outside-network comparison. Broad market validation remains open. |
+| 2. Plan | Dated plan and feedback logged | [Plan](plan.md) defines scope, risks and targets. [Two reviewer responses](field-validation-pack.md) informed the mobile-only reminder explanation. Full walkthrough details were not captured. |
+| 3. Build | Core flow implemented | [App source](../await-mobile/App.js) implements local follow-ups, contact history and recurrence. [Web storage](../await-mobile/src/lib/storage.web.js) and the release worker support offline use. |
+| 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. Twenty automated tests, lint and offline restart passed. |
+| 5. Review | Findings and decisions recorded | [Review](review.md) and [criteria review](criteria-review-2026-12-15.md) link feedback to date confirmations, platform labels and accessibility improvements. Formal audits remain open. |
+| 6. Document | Evidence and setup documented | [README](../README.md), this pack, [automation](automation-record.md), [model record](model-and-effort-discipline.md) and [release instructions](release-readiness.md) document scope and limits. |
+| 7. Ship | Live web release | [Public source](https://github.com/priyanshusaini980/await-follow-up-tracker) and [installed web release](https://priyanshusaini980.github.io/await-follow-up-tracker/) are available. Signed native builds are not claimed. |
+| 8. Automate | Delivery reported on both phones | [Automation record](automation-record.md) and [native checklist](native-device-checklist.md) document scheduling, queue snapshots and owner-reported Expo Go alerts. Disable/re-enable and standalone delivery remain open. |
+
+The [lifecycle coverage review](lifecycle-coverage.md) maps each stage to its question, work, decision, evidence and limits. The in-app rubric marks the evidence record complete for this scope. The organizer awards any points.
 
 ## Codex and model record
 
@@ -386,7 +388,7 @@ For each future work session, append the date, task, exact model identifier, rea
 - [x] Add dated local build, web test, desk review, documentation, export, and automation implementation evidence.
 - [ ] Review the plan and core flow with at least two people; log decisions in the field validation pack.
 - [ ] Complete remaining Understand work and participant usability evidence; five confirmed eligible external short-form interviews (R01–R05) meet the numeric target, but all came through the project owner's existing network. Recruit outside that network before calling it independent validation. Three usability sessions are logged (one observed, two participant-reported); only two have confirmed unaided create/find results, so continue until the planned 4-of-5 success target is measured.
-- [x] Complete web keyboard/accessibility spot checks and owner-reported VoiceOver/TalkBack spot checks; the formal audit and two-person plan review remain open.
+- [x] Complete web keyboard/accessibility spot checks and owner-reported VoiceOver/TalkBack spot checks; formal audit remains open. Two brief plan-review responses are recorded.
 - [x] Record meaningful commits in the public GitHub repository; commit email was changed to the GitHub no-reply address before publication.
 - [x] Run the app on iOS and Android through Expo Go and record owner-observed outcomes. Standalone native builds were not created; additional OS notification lifecycle checks remain open.
 - [x] Record native permission, scheduling, rescheduling, resolution queue checks, recurring occurrence creation, and owner-reported QA alert delivery on iPhone and Android in Expo Go.
@@ -543,3 +545,11 @@ The challenge panel and release checklist now distinguish submission evidence fr
 ### 2026-12-17 — QA notification follow-up
 
 The owner reported receiving the QA notification again in the morning on both iPhone and Android, with the reminder set to 9:00 AM. This is owner-reported delivery evidence on both platforms, consistent with the scheduled recurring occurrence. Exact timestamps and notification identity were not independently verified. See the [device checklist](native-device-checklist.md).
+
+### 2026-12-17 — Lifecycle coverage and depth review
+
+- **Task:** Reconcile the eight lifecycle stages with the current evidence and complete the rubric's evidence record.
+- **Decision:** Added [lifecycle coverage](lifecycle-coverage.md) with each stage's question, result, decision, evidence and limits. Updated the in-app rubric to “Evidence complete” and refreshed Plan and Test statuses. The label does not claim a judging score.
+- **Checks:** SDK compatibility, lint, 20 Node tests, web export, offline restart and a browser check of the rubric passed. TypeScript could not run because the JavaScript project has no tsconfig.
+- **Remaining limits:** The interviews are a convenience sample, plan reviews were brief, and native alerts were owner-reported in Expo Go. Standalone native builds and formal audits remain open.
+- **Tools/model:** Codex repository editing, Node, Expo CLI and Playwright. The current turn's exact model and reasoning setting were not exposed.

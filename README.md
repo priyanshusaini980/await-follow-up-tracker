@@ -55,7 +55,7 @@ The public Pages release was deployed and opened successfully in a clean browser
 
 The live web release satisfies the brief’s runnable-release requirement. Additional research, native builds and recurring-alert checks are optional follow-up work. The owner reports QA alerts after reboot in Expo Go and offline use of the separately installed web app on both phones. Sample records are demonstration data, not user research.
 
-See the [Codex evidence pack](docs/evidence-pack.md) for recorded decisions and the [submission checklist](docs/release-readiness.md) for required deliverables.
+See the [lifecycle coverage review](docs/lifecycle-coverage.md), [Codex evidence pack](docs/evidence-pack.md) and [submission checklist](docs/release-readiness.md) for recorded decisions and deliverables.
 
 ### Offline release check
 
