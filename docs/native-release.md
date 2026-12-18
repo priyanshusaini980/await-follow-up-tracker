@@ -33,3 +33,18 @@ Review the runtime, platform and channel before publishing. Updates cannot add n
 ## Verification
 
 On 2026-12-15, iOS and Android production JavaScript exports, unit tests, lint and Expo Doctor passed. A local iOS prebuild generated the native project with updates enabled, the expected HTTPS URL and a zero-millisecond launch wait. The EAS archive inspection passed. The EAS pre-build inspection reported a build failure without a detailed cause; the separate local Expo prebuild succeeded. The static web release was opened, its server stopped, and the welcome screen reopened from the browser cache. No signed native binary was available for a physical-device cold-reopen test. Local Xcode and iOS Simulator were unavailable. The EAS project had no builds at the time of inspection, and the device lookup reported no Apple teams found for the signed-in Expo account. Link an Apple Developer team and register the device before an ad hoc build.
+
+## 2026-12-18 — Android preview and development setup
+
+The linked project is on the Free plan with 0 of 30 builds used at the billing check. An [Android internal preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) was requested for commit `5584f22`. EAS generated a new managed Android keystore in its cloud and created the preview channel. No private key was downloaded. The build status and physical checks are tracked in the [device run sheet](native-device-checklist.md).
+
+The development profile has the SDK-compatible `expo-dev-client` dependency. It uses Metro for development. For an independently launchable app, install the internal preview instead. iOS ad hoc installation requires an Apple Developer team and registered device. No paid plan or Apple membership was purchased.
+
+From `await-mobile/`:
+
+```sh
+npx --yes eas-cli@latest build --platform android --profile preview
+npx --yes eas-cli@latest build --platform android --profile development
+```
+
+Use the managed credentials already created for this project. Check the current [Expo plan and limits](https://expo.dev/pricing) before starting additional builds.

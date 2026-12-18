@@ -50,3 +50,7 @@ The controller serializes operations per item and stops a replacement when cance
 ### 2026-12-17 — Morning QA alert report
 
 The owner reports receiving the QA notification again this morning on both iPhone and Android, with the reminder set for 9:00 AM. This provides additional owner-reported delivery evidence on both platforms and is consistent with the Dec 17 recurring occurrence. Exact timestamps and notification identity were not independently verified. See the [device checklist](native-device-checklist.md).
+
+## 2026-12-18 — standalone verification plan
+
+An Android internal preview was queued for the composer and backup revision. [The build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) reports the build status. The [device run sheet](native-device-checklist.md#2026-12-18--standalone-preview-validation) covers permission, scheduling, rescheduling, off/on, resolution, recurrence and actual delivery. No standalone device result has been collected yet. Earlier Expo Go reports remain owner-reported evidence.

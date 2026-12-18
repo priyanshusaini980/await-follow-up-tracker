@@ -1,14 +1,17 @@
 # Improvement checklist
 
-**Started 2026-12-18.** Track work since the December 17 submission. Status reflects evidence available on the date shown.
+**Updated 2026-12-18.** The challenge anniversary is 8 January 2027. The exact organizer cutoff is unknown. See the [release checklist](release-readiness.md) for submission requirements.
 
 | Area | Status | Evidence / next action |
 | --- | --- | --- |
-| Outside-network recruitment and observed usability | Prepared, results pending | [Study kit](outside-network-study.md). Owner recruits 3–5 adults and returns anonymous notes. |
-| Native preview builds and notification lifecycle | Pending | Check EAS access and signing, then record real-device results in the native and automation records. |
-| Composer and backup/restore | In progress | Implement locally and verify tests and web flows. |
-| Automated tests and accessibility | In progress | Extend tests, check keyboard, contrast, zoom and controls on the actual build. |
-| Positioning and actual screenshots | Pending | Capture real app screens after implementation. |
-| Model effort discipline and capability map | Pending | Document observed usage and decisions without inventing past rationale. |
-| Judge summary and consistency | Pending | Update README, evidence pack and challenge panel after verification. |
-| CI, live deployment and release tag | Pending | Verify each pushed change and live URL. Tag near the January 8 deadline after final review. |
+| Outside-network interviews | Pending human evidence | [Study kit](outside-network-study.md) has recruitment, screening, interview and notes. Owner recruits 3–5 eligible adults outside their network. |
+| Observed usability | Pending human evidence | [Study kit](outside-network-study.md) has the 15-minute tasks and observation table. Return anonymized notes and distinguish reports from observations. |
+| Android preview and development | Preview in progress | [EAS preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) queued on the free plan. Development profile and dev client are configured. Record build outcome and install when ready. |
+| Native notification lifecycle | Pending device checks | [Device run sheet](native-device-checklist.md) and [automation record](automation-record.md). iOS signing requires an Apple team and registered device. |
+| Composer and backup | Done on web, native runtime pending | [Product details](product-improvement-2026-12-18.md), [QA](qa-record.md). Native JavaScript exports passed. Test file handling on the preview. |
+| Automated tests and accessibility | Done for recorded web scope | [QA](qa-record.md), [review](review.md). Physical screen readers, scaling and touch checks remain pending. |
+| Positioning and screenshots | Done | [Comparison](problem-fit.md), [screens](../README.md#screens) and [walkthrough](assets/await-walkthrough.gif). New product hypotheses await user research. |
+| Model discipline and capability map | Done with attribution limits | [Model record](model-and-effort-discipline.md) and [capability map](codex-capability-fit.md). Current per-call tokens and cost are not exposed. |
+| Judge-first evidence | Done | [Summary](submission-summary.md), [root evidence pack](../Await-Codex-Evidence-Pack.md) and [README](../README.md). Historical ledger retained. |
+| Web release and CI | Verified for 5584f22 | [Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) passed. Refreshed browser showed backup controls. [Live app](https://priyanshusaini980.github.io/await-follow-up-tracker/). Update notice checks added for subsequent releases. |
+| Final tagged release | Pending deadline review | Near 8 January, rerun checks and live verification, review human/device results, then tag `v1.0-challenge` with notes. No tag has been created. |

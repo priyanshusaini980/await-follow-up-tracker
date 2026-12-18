@@ -49,3 +49,20 @@ Listings are developer descriptions, and the single review mentioned above is an
 One consenting participant reported using WhatsApp and phone notes as their usual method. They estimated 3–5 minutes for that workflow. On the live Await web app, they entered a fictional washing-machine repair with Dec 14 last contact and Dec 17 next check-in. They reported finding both dates in 7 seconds without help and preferred Await for keeping follow-up information and reminders together.
 
 The usual-method time was an estimate, not a timed trial. The 7 seconds were participant-reported for finding both dates. No independent observation, error count or repeated trial was recorded. One comparison cannot establish a general time saving or market demand.
+
+## 2026-12-18 — workflow comparison
+
+| Approach | What it tracks | Tradeoff for the Await use case |
+| --- | --- | --- |
+| Task managers | [Todoist](https://www.todoist.com/features) supports tasks, dates and recurring work. | A person can model a wait as a task. The user still chooses how to capture the other party’s promise and contact history. |
+| Reminder apps | [Microsoft To Do](https://support.microsoft.com/en-us/todo/add-due-dates-and-reminders-in-microsoft-to-do) supports due dates, reminders and repeats. | Reminders help with timing. The follow-up context and message can be maintained in task notes or elsewhere. |
+| CRM | [HubSpot tasks](https://knowledge.hubspot.com/tasks/create-tasks) can be associated with CRM records. | CRM is suited to managing customer relationships. Await aims at a personal, cross-category waiting list without a CRM setup. |
+| Email follow-up | [FollowUpThen](https://www.followupthen.com/) offers email-based reminders. | Email reminders fit correspondence. Repair, payment and application waits can also involve calls and portals. |
+
+These descriptions come from the vendors’ public documentation. We did not benchmark the products or establish that they lack these features. The hypothesis is that a single waiting record, next date, contact history and editable message draft make a useful small workflow. Close follow-up competitors already exist, as recorded above.
+
+### Decisions and evidence
+
+- Check-in dates and history respond to the [reported repair and payment experiences](understand-synthesis.md).
+- The [outside-network comparison](#2026-12-15--outside-network-comparison) supports exploring a centralized workflow. It was one reported comparison with an estimated baseline.
+- The local composer and JSON backup are product hypotheses from the new brief. No participant has yet validated their usefulness. The [study kit](outside-network-study.md) prepares further research.

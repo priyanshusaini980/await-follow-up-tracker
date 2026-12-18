@@ -50,6 +50,7 @@ jobs:
         run: |
           npm run workflow:smoke
           node scripts/a11y-audit.cjs
+          npm run update:check
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

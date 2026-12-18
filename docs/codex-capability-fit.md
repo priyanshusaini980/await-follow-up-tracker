@@ -52,3 +52,5 @@ Codex thread metadata retrieved on 2026-12-13 reports model **`gpt-6-luna`** and
 | Native release planning | [Native checklist](native-device-checklist.md) and [release guide](native-release.md) distinguish JavaScript exports, signed builds and device observations. |
 
 Independent agent exploration was not used. The checks were batched in one workspace and their outputs reviewed directly.
+
+The live browser check caught an already-open tab showing the previous interface after deployment. Refreshing revealed the new backup controls. A [web update notice](../await-mobile/scripts/web-update-notice.js) and [service-worker update test](../await-mobile/scripts/update-release-check.cjs) now provide a voluntary reload path for future updates.

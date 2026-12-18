@@ -151,3 +151,9 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - [Offline restart check](../await-mobile/scripts/offline-release-check.cjs) passed IndexedDB migration, server shutdown, browser restart and offline edits.
 - [Accessibility audit](../await-mobile/scripts/a11y-audit.cjs) reported no selected axe violations on registration, dashboard, form, details, contact log, composer, settings and dark dashboard. Keyboard focus and activation of Settings passed. The 640px viewport at 200% CSS zoom had no horizontal overflow.
 - The dependency audit reported six moderate entries and no high or critical entries. [Secret scan](../await-mobile/scripts/secret-scan.cjs) checks tracked text for a limited set of high-confidence formats. Neither check is a penetration test.
+
+## 2026-12-18 — deployment update notice
+
+[Pages run 50252068240](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) passed for commit 5584f22. The [live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) showed the new backup controls after a browser refresh. The already-open tab retained its older JavaScript until reload.
+
+The [update check](../await-mobile/scripts/update-release-check.cjs) passed a simulated service-worker update, dismissal and voluntary reload. First installation stays quiet. The notice never automatically reloads an editing session. The offline restart check passed again.

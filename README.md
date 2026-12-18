@@ -1,27 +1,32 @@
 # Await
 
-Await is a local-first follow-up tracker for refunds, applications, repairs, payments, documents and replies. Capture what you are waiting on, set the next check-in, log contact and close or repeat the follow-up.
+**Track what someone else owes you.** Await keeps the next check-in, contact history and an editable follow-up message together for refunds, repairs, applications, payments and replies. [Open the live app](https://priyanshusaini980.github.io/await-follow-up-tracker/).
 
-## Open Await
+[Judge summary](docs/submission-summary.md) · [Codex Evidence Pack](Await-Codex-Evidence-Pack.md) · [Lifecycle review](docs/lifecycle-coverage.md) · [Release checklist](docs/release-readiness.md)
 
-[Launch the public web app](https://priyanshusaini980.github.io/await-follow-up-tracker/)
+## Try it
 
-Scan the [web QR code](docs/assets/await-offline-web-qr.png) or open the link on your phone. On iPhone, use Safari → Share → Add to Home Screen. On Android, use Chrome → Install app. Open the installed icon while online and wait for **Offline app files are ready on this device**. It can then reopen offline without your computer. The QR opens the web app, not Expo Go.
+Open the [live web app](https://priyanshusaini980.github.io/await-follow-up-tracker/) or scan the [web QR](docs/assets/await-offline-web-qr.png). On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app. Open the installed icon online once and wait for **Offline app files are ready on this device**. It can then reopen offline.
 
-## What is included
+Create a local account, add a follow-up and set its next check-in. Open a record to log contact or draft a polite, firm or final-escalation message. Copy or share the draft, then log it as sent and set the next date. Settings exports and merges JSON backups. [Product behavior and limits](docs/product-improvement-2026-12-18.md)
 
-- A branded cream startup screen with a tap-to-open action, a forest-green welcome, and a white-and-green workspace.
-- Follow-ups with categories, search, status, progress, check-in dates, contact history, recurrence, agenda and insights.
-- Local accounts with encrypted profile fields and a hashed password. Follow-up records are stored locally without app-level encryption.
-- SQLite-backed storage on native devices and IndexedDB on web. The web app migrates older browser storage and saves new attachment copies for offline download.
-- Device-local 9:00 AM reminders on supported native installations with permission. Web does not schedule native notifications.
-- A challenge evidence view in **Settings → Build challenge evidence**.
+Each installation has separate local data. Cloud sync and password recovery are unavailable. Follow-up records and JSON backups are unencrypted. Keep backups private and avoid clearing storage. Native reminders require permission and an installed mobile app. Web dates do not trigger native alerts. [Privacy notice](await-mobile/public-pages/privacy.html)
 
-Each installation has separate data. There is no cloud sync, backup or password recovery. Clearing app or browser storage can erase records. Avoid storing highly sensitive information.
+## Screens
 
-## Run and verify locally
+Actual exported web app screens, captured with fictional data by the [browser workflow test](await-mobile/scripts/workflow-smoke.cjs). [Animated screen walkthrough](docs/assets/await-walkthrough.gif)
 
-Use Node.js 22. From the repository root:
+| Dashboard | Create a follow-up |
+| --- | --- |
+| [![Await dashboard](docs/assets/await-dashboard.png)](docs/assets/await-dashboard.png) | [![Create follow-up](docs/assets/await-create.png)](docs/assets/await-create.png) |
+| **Detail and history** | **Message composer** |
+| [![Follow-up detail](docs/assets/await-detail.png)](docs/assets/await-detail.png) | [![Message composer](docs/assets/await-composer.png)](docs/assets/await-composer.png) |
+| **Challenge evidence** | |
+| [![Challenge evidence view](docs/assets/await-challenge.png)](docs/assets/await-challenge.png) | |
+
+## Run and verify
+
+Use Node.js 22.
 
 ```sh
 cd await-mobile
@@ -29,32 +34,29 @@ npm ci
 npx expo start
 ```
 
-Expo Go needs a running development server or tunnel. For a static web export and checks:
+Expo Go needs a running development server. To verify the static release with Chrome installed
 
 ```sh
 npx expo install --check
+npx expo-doctor
+npm run typecheck
 npm test
 npm run lint
 npm run release:web
+npm run workflow:smoke
+node scripts/a11y-audit.cjs
+npm run update:check
 npm run offline:check
 ```
 
-The offline check requires Chrome. Set `CHROME_PATH` if needed. See the [app guide](await-mobile/README.md) for installation, storage and release details.
+Set `CHROME_PATH` if Chrome is installed elsewhere. [App guide](await-mobile/README.md) and [native release guide](docs/native-release.md) cover setup and signing. [QA record](docs/qa-record.md) records the checks and their limits.
 
-## Challenge evidence
+## Evidence and limits
 
-The workshop began December 8, 2026. The calendar-month anniversary is January 8, 2027. The organizer's exact cutoff time was not provided.
+The workshop was 8 December 2026. The calendar-month anniversary is 8 January 2027. The organizer’s cutoff time is unconfirmed. [Problem fit](docs/problem-fit.md) and [study kit](docs/outside-network-study.md) separate existing interviews from pending research. [Codex capability fit](docs/codex-capability-fit.md) and [model discipline](docs/model-and-effort-discipline.md) document the work and attribution limits.
 
-- [Documentation completion and verification](docs/documentation-completion.md)
-- [Lifecycle coverage and depth](docs/lifecycle-coverage.md)
-- [Dated Codex evidence pack](docs/evidence-pack.md)
-- [Criteria review](docs/criteria-review-2026-12-15.md), [problem fit](docs/problem-fit.md) and [submission checklist](docs/release-readiness.md)
-- [QA record](docs/qa-record.md), [native device checklist](docs/native-device-checklist.md) and [automation record](docs/automation-record.md)
-
-Five adult short-form interviews met the numeric target and came from the owner's network. Two reviewers gave brief plan feedback. Five of five usability participants confirmed unaided create/find, with one observed and four self-reported sessions. Native QA alerts were reported on both phones in Expo Go. Signed native builds, formal audits and broader independent research remain open.
+Five interviews came through the owner’s network. Five usability sessions include one observed and four reported create/find outcomes. Native alert delivery was owner-reported in Expo Go. Standalone device checks and additional outside-network sessions remain pending. [Device checklist](docs/native-device-checklist.md)
 
 ## Publishing
 
-The [GitHub Pages workflow](.github/workflows/pages.yml) checks, exports and deploys the web app on pushes to `main`. The [public source](https://github.com/priyanshusaini980/await-follow-up-tracker) contains the commit history and evidence. See [native release instructions](docs/native-release.md) for optional signed builds.
-
-AI generation, OCR, cloud sync, shared trackers and messaging integrations need additional services. The current message draft is a local template. Calendar integration requires a development build.
+[GitHub Actions](.github/workflows/pages.yml) checks and deploys the web export from `main`. The public repository contains [AGENTS.md](AGENTS.md) and the commit history. Local templates work without an AI service. Cloud sync, OCR and external messaging integrations are not connected.

@@ -1,36 +1,32 @@
 # Await — submission summary
 
-**Build challenge:** 1-Month Build Challenge  
-**Workshop date:** December 8, 2026  
-**Runnable release:** [Open Await](https://priyanshusaini980.github.io/await-follow-up-tracker/)  
-**Public source:** [GitHub repository](https://github.com/priyanshusaini980/await-follow-up-tracker)  
-**Evidence:** [Eight-stage evidence pack](evidence-pack.md)
+Await keeps track of what someone else owes you. A waiting record brings the next check-in, contact history and an editable follow-up draft together, across refunds, repairs, applications and replies.
 
-## The problem and build
+**[Open the live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) · [Public repository](https://github.com/priyanshusaini980/await-follow-up-tracker) · [Evidence pack](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/Await-Codex-Evidence-Pack.md)**
 
-People often wait on refunds, repairs, applications, payments, documents, or replies, then spend time remembering when to check in and what they have already tried. Await is a local-first follow-up tracker that puts the expected date, status, progress, and contact history in one place. On iOS and Android it can schedule opt-in 9:00 AM device-local reminders; it does not send remote push notifications. A responsive web release is available for review.
+The local-first Expo app supports follow-ups, recurrence, contact logging, a template-based composer and merge-only JSON restore. [Product details](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/product-improvement-2026-12-18.md) explain storage and privacy.
 
-## Lifecycle evidence
+| Judging category | Weight | Strongest evidence |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 30 | [Eight-stage review](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/lifecycle-coverage.md) and [outside-network study kit](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/outside-network-study.md) |
+| Codex capability use and fit | 25 | [Capability outcomes](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-capability-fit.md) |
+| Model and reasoning-effort discipline | 20 | [Model record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md) and [work ledger](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-work-evidence-ledger.md) |
+| Working result and engineering craft | 15 | [QA record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md), [workflow smoke](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/scripts/workflow-smoke.cjs) and [Pages checks](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) |
+| Problem worth solving and originality | 10 | [Problem fit and comparisons](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/problem-fit.md) |
 
-| Stage | Evidence and status |
+### Lifecycle in one minute
+
+| Stage | Evidence |
 | --- | --- |
-| Understand | Five adult short-form interviews meet the numeric target. Participants came through the owner's network, so this is exploratory convenience-sample evidence, not independent market validation. |
-| Plan | A dated 30-day plan and success measures are recorded. Two reviewers supplied plan feedback. |
-| Build | Expo app, local persistence, follow-up workflow, history, categories, reminders, and public web release are implemented. External integrations require setup and are labeled accordingly. |
-| Test | Recurrence unit tests, lint, SDK checks, Expo Doctor, web export, and isolated browser flows passed. Five usability sessions are logged. T01 was observed unaided; T02, T03 and T04 confirmed unaided create/find by self-report. T05 also confirmed unaided create/find by self-report. The target is met at 5/5 on this evidence. Additional native notification checks are optional follow-up work. |
-| Review | Desk review, source-level accessibility checks, and owner-reported VoiceOver/TalkBack spot checks are recorded. T01 feedback led to date-specific confirmation; T03 suggested alternative wording. Two plan reviews and an automated five-screen axe scan are recorded. Full accessibility compliance remains unverified. |
-| Document | README, AGENTS.md, release readiness, QA records, and this dated evidence pack are in the public repository. |
-| Ship | Public GitHub source and live GitHub Pages web release are available at the links above; latest workflow run [49313712410](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/49313712410) succeeded. Standalone mobile store builds were not produced. |
-| Automate | Local reminder scheduling is implemented. The owner reports 9:00 AM alerts on both Expo Go phones; an iPhone scheduling confirmation and Android reschedule/resolve/relaunch state were observed or reported. OS queue cancellation, disable/re-enable, new-alert delivery, and repeat/restart delivery remain unverified. |
+| Understand | Five adult interviews from the owner’s network and one reported outside-network comparison. [Synthesis](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/understand-synthesis.md) |
+| Plan | Dated roadmap and two brief reviews. [Plan](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/plan.md) |
+| Build | Local records, history, composer and backup. [Source](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/App.js) |
+| Test | 28 passing unit tests, web workflow and offline checks. [QA](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md) |
+| Review | Keyboard, accessibility and interaction findings. [Review](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/review.md) |
+| Document | Setup, privacy and release evidence. [Release checklist](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/release-readiness.md) |
+| Ship | Public Pages release and CI deployment. [Live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) |
+| Automate | Opt-in local reminders and queue checks, with Expo Go delivery owner-reported. [Automation record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/automation-record.md) |
 
-## Codex and model record
+The historical work snapshot records 134 selected turns, 3,092 model calls and about 441M tokens, with 113 high-effort and 21 low-effort turns. The current thread reports `gpt-6-luna` and `high`. Historical rationale and unexposed per-call settings cannot be inferred. [Effort discipline](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md)
 
-Codex was used for repository inspection, implementation, debugging, tests, browser smoke checks, accessibility source review, visual assets, and evidence writing. The current project-thread metadata reports **gpt-6-luna** with **high** reasoning effort. This is thread-level metadata, not a per-message execution log; historical selector changes and image-generation model identifiers are unavailable. Limits and artifact mapping are documented in [Codex capability fit](codex-capability-fit.md) and [Model and effort discipline](model-and-effort-discipline.md).
-
-## Submission boundaries
-
-Await is a local-first prototype. It supports device-local account registration and username/password login; email verification and remote account recovery are not provided. Profile fields are encrypted at rest with AES-GCM, and the password is stored as a bcrypt hash. Accounts do not sync between devices, and follow-up records remain unencrypted on-device. Calendar integration requires a development build. Owner-reported VoiceOver/TalkBack spot checks are not a formal accessibility audit. Standalone iOS/Android builds and several OS notification lifecycle cases remain unverified; these are recorded as open checks, not assumed passes.
-
-## Current criteria review — 2026-12-15
-
-See the [dated criteria review](criteria-review-2026-12-15.md) and [problem-fit analysis](problem-fit.md) for the latest reviewer feedback, contact logging, 16 passing tests and verification boundaries. Two reviewers responded. Five of five usability sessions have confirmed unaided create/find outcomes, one observed and four self-reported. Standalone builds and additional native delivery checks are optional and are outside the web submission scope.
+New outside-network sessions and physical standalone notification checks remain pending. The web app does not deliver native alerts. Local accounts do not sync, and backups are unencrypted. Rubric weights are not awarded scores.

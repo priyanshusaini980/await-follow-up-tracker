@@ -562,3 +562,12 @@ The owner reported receiving the QA notification again in the morning on both iP
 - **Evidence:** [Documentation completion](documentation-completion.md) links the changes, setup, privacy boundaries, verification results and [rubric screenshot](assets/lifecycle-rubric.png). The [web QR](assets/await-offline-web-qr.png) was decoded to the public Await URL.
 - **Decision:** Mark the in-app Document stage “Evidence complete.” Remaining native and research checks stay open.
 - **Tools:** Codex repository editing, Expo CLI, Node and Playwright. The current turn's exact model and reasoning setting were not exposed.
+
+### 2026-12-18 — improvement session
+
+- **Task and stages:** Prepared outside-network research, added a local follow-up composer and merge-only backups, reviewed web interactions and accessibility, strengthened CI, and refreshed positioning and judge evidence.
+- **Artifacts:** [Study kit](outside-network-study.md), [product changes](product-improvement-2026-12-18.md), [QA](qa-record.md), [review](review.md), [problem fit](problem-fit.md), [judge summary](submission-summary.md), and [improvement checklist](improvement-checklist.md).
+- **Result:** [Commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) passed [Pages run 50252068240](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240). A live browser showed the new controls after refresh. The [update notice check](../await-mobile/scripts/update-release-check.cjs) verified a voluntary reload after a worker update.
+- **Native:** An Android internal preview was requested on the free plan. [EAS build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) and [device run sheet](native-device-checklist.md) record the remaining checks.
+- **Model and effort:** Thread metadata reports `gpt-6-luna` and `high`. Per-call token totals, cost and selector changes were not exposed for this session. [Effort discipline](model-and-effort-discipline.md) describes future use and historical limits.
+- **Capabilities:** Repository inspection and editing, official-source research, browser testing, automated checks, GitHub Actions and EAS build setup. [Capability map](codex-capability-fit.md) links outcomes. No new participant or device results were invented.

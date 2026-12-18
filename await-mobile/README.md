@@ -19,7 +19,7 @@ The startup screen displays **My Financial Records**. Tap anywhere once the scre
 
 Open [Await](https://priyanshusaini980.github.io/await-follow-up-tracker/) or scan the [web QR](../docs/assets/await-offline-web-qr.png). On iPhone, use Safari → Share → Add to Home Screen. On Android, use Chrome → Install app. Open the installed icon while online and wait for **Offline app files are ready on this device**. The cached app can then reopen offline without a computer or running app server.
 
-The web app uses IndexedDB and migrates older browser local storage after a successful write. It stores new attachment copies with the follow-up for offline download. Each browser or app installation has its own data. Clearing storage can erase it. There is no cloud backup, sync or password recovery.
+The web app uses IndexedDB and migrates older browser local storage after a successful write. It stores new attachment copies with the follow-up for offline download. Each browser or app installation has its own data. Clearing storage can erase it. Settings → Backup and restore exports and merges local JSON backups. There is no cloud sync or password recovery. Backups are unencrypted and exclude account credentials.
 
 ## Accounts and reminders
 
@@ -43,4 +43,4 @@ To capture the local rubric evidence after exporting, run `node scripts/capture-
 
 The app uses Expo Router for Home, Trackers, Calendar, Activity, Insights and Settings. See the [documentation evidence](../docs/documentation-completion.md), [lifecycle review](../docs/lifecycle-coverage.md) and [QA record](../docs/qa-record.md) for results and limits.
 
-AI generation, OCR, cloud sync, messaging and shared trackers require additional services. The draft assistant uses a local editable template.
+AI generation, OCR, cloud sync, messaging and shared trackers require additional services. The follow-up composer uses local editable templates and logs sent messages with a next check-in.

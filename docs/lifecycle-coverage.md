@@ -93,3 +93,11 @@ The workshop began on Dec 8, 2026. The [30-day plan](plan.md) records the intend
 ## Coverage decision
 
 All eight stages have a dated plan, work or result, a decision and linked evidence. The strongest end-to-end evidence is the runnable web release and the recorded create/find and offline checks. Human research remains a small convenience sample and native alert results are owner-reported. The evidence supports complete documentation of lifecycle coverage for this scope. It does not establish a judge's score or completion of every optional validation.
+
+## 2026-12-18 — improvement evidence
+
+The [study kit](outside-network-study.md) prepares new outside-network interviews and observed usability sessions. Results remain pending. Existing interview and usability totals above retain their original scope.
+
+Build now includes an [editable local composer and merge-only JSON backup](product-improvement-2026-12-18.md). Test and Review include [28 unit tests, browser workflow, offline restart and accessibility checks](qa-record.md) and the [dated interaction findings](review.md). The web date input and update notice were added after browser checks exposed their respective problems.
+
+Ship has a [verified Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) and a refreshed live-browser check. An Android internal preview was queued. Automate still needs standalone device observations, as described in the [run sheet](native-device-checklist.md). The previous Expo Go reports remain separate.

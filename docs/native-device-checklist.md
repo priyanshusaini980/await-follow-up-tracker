@@ -187,3 +187,23 @@ On Dec 16 the owner clarified that the QA alerts came from Expo Go. The independ
 ### 2026-12-17 — QA notification follow-up
 
 The owner reports receiving the QA notification again this morning on both iPhone and Android. The reminder was set for 9:00 AM. This is consistent with the previously scheduled Dec 17 recurring occurrence. Exact delivery timestamps and notification identity were not independently verified.
+
+## 2026-12-18 — standalone preview validation
+
+**Pending physical-device evidence.** The Android internal preview was queued from [commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) in the [EAS build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b). Build completion and install results are recorded separately below. The development profile requires Metro for development. Use the preview profile for standalone tests.
+
+1. Install the Android preview from the EAS build page when it shows Finished. Allow the APK installation only if you trust the displayed EAS project. Keep Expo Go and the web app installed so their separate data is preserved.
+2. Open the installed Await icon. Record the phone model, OS version, app version and build ID. Allow notifications when prompted and record the result. Use fictional data only.
+3. Create `QA preview repair` for tomorrow. Open its details and select **Check device reminder**. Record permission and pending count.
+4. Edit its check-in to the next day. Wait for the save confirmation, reopen details and check again. Expect one pending reminder. Record the actual count and date.
+5. In Settings, turn Local reminders off. Check the item again and record the count. Turn reminders on and recheck. Expect zero then one if permission is allowed.
+6. Resolve the item. Check the pending count again. Create a separate item with a one-day repeat, resolve it, and check the new occurrence and its reminder.
+7. For delivery, leave a fictional item scheduled for 9:00 AM on a future day. Close the app and record whether the alert appears, its actual time, and whether the device was restarted. Check the next recurring occurrence separately. A pending count alone does not prove delivery.
+8. Return anonymous results using the table below. Screenshots may be cropped to the fictional item and permission result. Do not share account details.
+
+| Platform | Device / OS | Build ID / date | Permission | Save / edit | Off / on | Resolve | Repeat | Delivery / reboot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Android | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| iOS | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+
+An iOS ad hoc preview needs an Apple Developer team and a registered device. If you already have access, use `npx --yes eas-cli@latest device:create` and complete the Apple signing flow privately. Do not send passwords or signing keys in chat. If no membership is available, keep iOS standalone pending and use the existing Expo Go reports as limited evidence. See [native release setup](native-release.md).

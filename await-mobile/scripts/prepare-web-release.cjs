@@ -32,7 +32,10 @@ function files(dir, prefix = '') {
 }
 const htmlFiles = files(dist).filter(name => name.endsWith('.html'));
 const head = `<link rel="manifest" href="${url('manifest.webmanifest')}"><link rel="apple-touch-icon" href="${url('apple-touch-icon.png')}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F3EDDF">`;
-const register = `<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register(${JSON.stringify(url('sw.js'))},{scope:${JSON.stringify(scope)}}).catch(function(){});});}</script>`;
+const noticeScript = fs.readFileSync(path.join(__dirname, 'web-update-notice.js'), 'utf8')
+  .replace('__AWAIT_WORKER_URL__', JSON.stringify(url('sw.js')))
+  .replace('__AWAIT_SCOPE__', JSON.stringify(scope));
+const register = `<script>${noticeScript}</script>`;
 for (const name of htmlFiles) {
   const filename = path.join(dist, name);
   const html = fs.readFileSync(filename, 'utf8').replace('</head>', `${head}</head>`).replace('</body>', `${register}</body>`);

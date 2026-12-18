@@ -64,12 +64,12 @@ async function main() {
     await page.getByRole('button', { name: 'Trackers tab' }).click();
     await page.getByRole('button', { name: /Fictional repair update/ }).click();
     await page.getByText('Follow-up details', { exact: true }).waitFor();
-    await capture('detail');
     await page.getByRole('button', { name: 'Log contact' }).click();
     await page.getByLabel('Contact update').fill('Promised an update on Friday.');
     await page.getByRole('button', { name: 'Save contact' }).click();
     await page.getByRole('button', { name: /Fictional repair update/ }).click();
     if (process.env.CAPTURE_EVIDENCE) await page.waitForTimeout(2400); // Allow the contact toast to disappear.
+    await capture('detail');
     await page.getByRole('button', { name: 'Draft message' }).click();
     await page.getByRole('button', { name: 'Firm' }).click();
     const draft = page.getByLabel('Follow-up message draft');
@@ -84,7 +84,15 @@ async function main() {
     await page.getByRole('button', { name: 'Mark resolved ✓' }).click();
     await page.getByRole('button', { name: 'Open settings and privacy' }).click();
     await page.getByRole('button', { name: /Build challenge evidence/ }).click();
-    await page.getByText('Build evidence as you build the product', { exact: true }).scrollIntoViewIfNeeded();
+    await page.getByText('Build evidence as you build the product', { exact: true }).evaluate(element => {
+      element.scrollIntoView({ block: 'start' });
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        if (parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY)) {
+          parent.scrollTop -= 70;
+          break;
+        }
+      }
+    });
     await capture('challenge');
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export JSON' }).click();

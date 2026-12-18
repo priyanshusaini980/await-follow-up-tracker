@@ -42,6 +42,7 @@
     "lint": "expo lint",
     "test": "node --test",
     "workflow:smoke": "node scripts/workflow-smoke.cjs",
+    "update:check": "node scripts/update-release-check.cjs",
     "typecheck": "tsc --noEmit"
   },
   "private": true,
