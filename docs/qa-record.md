@@ -157,3 +157,7 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 [Pages run 50252068240](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) passed for commit 5584f22. The [live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) showed the new backup controls after a browser refresh. The already-open tab retained its older JavaScript until reload.
 
 The [update check](../await-mobile/scripts/update-release-check.cjs) passed a simulated service-worker update, dismissal and voluntary reload. First installation stays quiet. The notice never automatically reloads an editing session. The offline restart check passed again.
+
+[Pages run 50253419100](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed for commit 86c98d5. The live browser showed Backup and restore, the live page returned HTTP 200, and the deployed worker matched the local export by SHA-256. The [Android preview](native-build-record.md) completed as an APK. Physical-device tests remain pending.
+
+The [Android development build](native-build-record.md) also finished as an APK on 18 December. The native packages were built successfully. Device execution remains unverified.

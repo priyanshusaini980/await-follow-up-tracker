@@ -54,3 +54,7 @@ Codex thread metadata retrieved on 2026-12-13 reports model **`gpt-6-luna`** and
 Independent agent exploration was not used. The checks were batched in one workspace and their outputs reviewed directly.
 
 The live browser check caught an already-open tab showing the previous interface after deployment. Refreshing revealed the new backup controls. A [web update notice](../await-mobile/scripts/web-update-notice.js) and [service-worker update test](../await-mobile/scripts/update-release-check.cjs) now provide a voluntary reload path for future updates.
+
+The [Android preview](native-build-record.md) completed in EAS. The build logs showed Gradle compilation and the artifact metadata identified an APK. The account's Apple team lookup found no teams, so iOS signing remains pending. The [latest Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed and the live settings were checked.
+
+The [Android development build](native-build-record.md) also finished in EAS. The preview APK was downloaded and its archive integrity and SHA-256 checked for retention after the EAS download expires.

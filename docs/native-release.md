@@ -36,9 +36,9 @@ On 2026-12-15, iOS and Android production JavaScript exports, unit tests, lint a
 
 ## 2026-12-18 — Android preview and development setup
 
-The linked project is on the Free plan with 0 of 30 builds used at the billing check. An [Android internal preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) was requested for commit `5584f22`. EAS generated a new managed Android keystore in its cloud and created the preview channel. No private key was downloaded. The build status and physical checks are tracked in the [device run sheet](native-device-checklist.md).
+The linked project is on the Free plan with 0 of 30 builds used at the billing check. An [Android internal preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) was requested for commit `5584f22`. EAS generated a new managed Android keystore in its cloud and created the preview channel. No private key was downloaded. The preview finished with an APK. See the [build record](native-build-record.md) and [device run sheet](native-device-checklist.md) for physical checks.
 
-The development profile has the SDK-compatible `expo-dev-client` dependency. It uses Metro for development. For an independently launchable app, install the internal preview instead. iOS ad hoc installation requires an Apple Developer team and registered device. No paid plan or Apple membership was purchased.
+The [Android development build](native-build-record.md) also finished. The development profile has the SDK-compatible `expo-dev-client` dependency. It uses Metro for development. For an independently launchable app, install the internal preview instead. iOS ad hoc installation requires an Apple Developer team and registered device. No paid plan or Apple membership was purchased.
 
 From `await-mobile/`:
 

@@ -11,7 +11,7 @@ The local-first Expo app supports follow-ups, recurrence, contact logging, a tem
 | Lifecycle coverage and depth | 30 | [Eight-stage review](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/lifecycle-coverage.md) and [outside-network study kit](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/outside-network-study.md) |
 | Codex capability use and fit | 25 | [Capability outcomes](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-capability-fit.md) |
 | Model and reasoning-effort discipline | 20 | [Model record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md) and [work ledger](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-work-evidence-ledger.md) |
-| Working result and engineering craft | 15 | [QA record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md), [workflow smoke](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/scripts/workflow-smoke.cjs) and [Pages checks](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) |
+| Working result and engineering craft | 15 | [QA record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md), [workflow smoke](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/scripts/workflow-smoke.cjs) and [Pages checks](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) |
 | Problem worth solving and originality | 10 | [Problem fit and comparisons](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/problem-fit.md) |
 
 ### Lifecycle in one minute
@@ -29,4 +29,4 @@ The local-first Expo app supports follow-ups, recurrence, contact logging, a tem
 
 The historical work snapshot records 134 selected turns, 3,092 model calls and about 441M tokens, with 113 high-effort and 21 low-effort turns. The current thread reports `gpt-6-luna` and `high`. Historical rationale and unexposed per-call settings cannot be inferred. [Effort discipline](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md)
 
-New outside-network sessions and physical standalone notification checks remain pending. The web app does not deliver native alerts. Local accounts do not sync, and backups are unencrypted. Rubric weights are not awarded scores.
+The Android preview APK is built. [Native build record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/native-build-record.md). New outside-network sessions and physical standalone notification checks remain pending. The web app does not deliver native alerts. Local accounts do not sync, and backups are unencrypted. Rubric weights are not awarded scores.

@@ -76,7 +76,7 @@ The workshop began on Dec 8, 2026. The [30-day plan](plan.md) records the intend
 
 **Work and result:** The public repository contains the source and commit history. GitHub Pages hosts the installable web release. A clean browser verified the published app; an offline restart retained a saved record and attachment. The owner also reported home-screen use on both phones.
 
-**Decision:** Use a static, installable web release for the runnable deliverable. Initial installation requires internet access. Browser data can be cleared by the device, and there is no cloud backup or sync. Signed native builds remain outside the release scope.
+**Decision:** Use a static, installable web release for the runnable deliverable. Initial installation requires internet access. Browser data can be cleared by the device, and there is no cloud backup or sync. The web release is independent of the [Android preview APK](native-build-record.md). Standalone device verification remains pending.
 
 **Evidence:** [Live Await](https://priyanshusaini980.github.io/await-follow-up-tracker/), [public source](https://github.com/priyanshusaini980/await-follow-up-tracker), [release readiness](release-readiness.md).
 
@@ -100,4 +100,4 @@ The [study kit](outside-network-study.md) prepares new outside-network interview
 
 Build now includes an [editable local composer and merge-only JSON backup](product-improvement-2026-12-18.md). Test and Review include [28 unit tests, browser workflow, offline restart and accessibility checks](qa-record.md) and the [dated interaction findings](review.md). The web date input and update notice were added after browser checks exposed their respective problems.
 
-Ship has a [verified Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) and a refreshed live-browser check. An Android internal preview was queued. Automate still needs standalone device observations, as described in the [run sheet](native-device-checklist.md). The previous Expo Go reports remain separate.
+Ship has a [verified Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) and a refreshed live-browser check. An [Android internal preview APK](native-build-record.md) finished. Automate still needs standalone device observations, as described in the [run sheet](native-device-checklist.md). The previous Expo Go reports remain separate.

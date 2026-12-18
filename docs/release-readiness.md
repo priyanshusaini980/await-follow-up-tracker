@@ -53,6 +53,8 @@ The Dec 17 runtime dependency audit reported six moderate entries and no high or
 
 The [improvement checklist](improvement-checklist.md) tracks the remaining study and native-device work. The public web release from [commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) passed [Pages run 50252068240](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240). A refreshed browser displayed the new Backup and restore controls. An already-open tab retained the previous interface until refresh. The subsequent [update notice test](../await-mobile/scripts/update-release-check.cjs) covers a voluntary reload after a service-worker update.
 
-The Android internal preview is in progress. Physical installation, notification delivery, off/on, recurrence and native file handling remain pending. iOS ad hoc signing needs an Apple team and registered device. See the [device run sheet](native-device-checklist.md). The live web release remains the runnable challenge submission.
+The [Android preview APK](native-build-record.md) finished on 18 December. Physical installation, notification delivery, off/on, recurrence and native file handling remain pending. iOS ad hoc signing needs an Apple team and registered device. See the [device run sheet](native-device-checklist.md). The live web release remains the runnable challenge submission.
 
 Before the deadline, review the checklist, run the full CI and live checks, inspect the final evidence, then create the `v1.0-challenge` tag and release notes summarizing changes since 17 December. The tag is not yet created.
+
+The EAS account lookup found no Apple team. The owner can use an existing team and register the device privately if available.

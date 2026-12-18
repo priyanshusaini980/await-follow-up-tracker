@@ -571,3 +571,15 @@ The owner reported receiving the QA notification again in the morning on both iP
 - **Native:** An Android internal preview was requested on the free plan. [EAS build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) and [device run sheet](native-device-checklist.md) record the remaining checks.
 - **Model and effort:** Thread metadata reports `gpt-6-luna` and `high`. Per-call token totals, cost and selector changes were not exposed for this session. [Effort discipline](model-and-effort-discipline.md) describes future use and historical limits.
 - **Capabilities:** Repository inspection and editing, official-source research, browser testing, automated checks, GitHub Actions and EAS build setup. [Capability map](codex-capability-fit.md) links outcomes. No new participant or device results were invented.
+
+### 2026-12-18 — release and native build follow-up
+
+[Pages run 50253419100](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed for [commit 86c98d5](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/86c98d5). The live browser showed the current settings, HTTP returned 200, and the deployed worker matched the local export by SHA-256. The simulated update test passed.
+
+The [Android preview](native-build-record.md) finished as an internal APK. The Android development build was in progress at the last check. The EAS device lookup found no Apple teams, so iOS signing remains blocked. [Physical-device results](native-device-checklist.md) and new outside-network research remain pending.
+
+### 2026-12-18 — Android development build and preview retention
+
+The [Android development build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/5b2c7506-ef43-4552-9678-25aae09420b6) finished at 08:25 UTC from [commit 86c98d5](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/86c98d5). EAS produced an internal APK. The development client uses Metro.
+
+The preview APK was downloaded from EAS into the owner's Downloads folder because its EAS artifact expires on 1 January. ZIP integrity and SHA-256 were checked. The [build record](native-build-record.md) contains the checksum and file name. Physical installation, notification delivery and native file handling remain pending in the [device run sheet](native-device-checklist.md). No device result is claimed.

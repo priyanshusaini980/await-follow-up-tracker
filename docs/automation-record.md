@@ -53,4 +53,6 @@ The owner reports receiving the QA notification again this morning on both iPhon
 
 ## 2026-12-18 — standalone verification plan
 
-An Android internal preview was queued for the composer and backup revision. [The build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) reports the build status. The [device run sheet](native-device-checklist.md#2026-12-18--standalone-preview-validation) covers permission, scheduling, rescheduling, off/on, resolution, recurrence and actual delivery. No standalone device result has been collected yet. Earlier Expo Go reports remain owner-reported evidence.
+An Android internal preview was requested for the composer and backup revision. [The build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) reports the build status. The [device run sheet](native-device-checklist.md#2026-12-18--standalone-preview-validation) covers permission, scheduling, rescheduling, off/on, resolution, recurrence and actual delivery. No standalone device result has been collected yet. Earlier Expo Go reports remain owner-reported evidence.
+
+The [Android preview](native-build-record.md) finished with an APK on 18 December. Notification behavior on that standalone build remains untested on a physical phone. The owner has been asked to run the device checklist.

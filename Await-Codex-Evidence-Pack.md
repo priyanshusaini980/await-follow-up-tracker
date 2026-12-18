@@ -13,7 +13,7 @@ The local-first Expo app supports follow-ups, recurrence, contact logging, a tem
 | Lifecycle coverage and depth | 30 | [Eight-stage review](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/lifecycle-coverage.md) and [outside-network study kit](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/outside-network-study.md) |
 | Codex capability use and fit | 25 | [Capability outcomes](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-capability-fit.md) |
 | Model and reasoning-effort discipline | 20 | [Model record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md) and [work ledger](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/codex-work-evidence-ledger.md) |
-| Working result and engineering craft | 15 | [QA record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md), [workflow smoke](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/scripts/workflow-smoke.cjs) and [Pages checks](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) |
+| Working result and engineering craft | 15 | [QA record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/qa-record.md), [workflow smoke](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/await-mobile/scripts/workflow-smoke.cjs) and [Pages checks](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) |
 | Problem worth solving and originality | 10 | [Problem fit and comparisons](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/problem-fit.md) |
 
 ### Lifecycle in one minute
@@ -31,7 +31,7 @@ The local-first Expo app supports follow-ups, recurrence, contact logging, a tem
 
 The historical work snapshot records 134 selected turns, 3,092 model calls and about 441M tokens, with 113 high-effort and 21 low-effort turns. The current thread reports `gpt-6-luna` and `high`. Historical rationale and unexposed per-call settings cannot be inferred. [Effort discipline](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/model-and-effort-discipline.md)
 
-New outside-network sessions and physical standalone notification checks remain pending. The web app does not deliver native alerts. Local accounts do not sync, and backups are unencrypted. Rubric weights are not awarded scores.
+The Android preview APK is built. [Native build record](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/native-build-record.md). New outside-network sessions and physical standalone notification checks remain pending. The web app does not deliver native alerts. Local accounts do not sync, and backups are unencrypted. Rubric weights are not awarded scores.
 
 ---
 
@@ -13412,3 +13412,30 @@ Model-call usage: not recorded.
 ### 2026-12-18 — improvement session
 
 The [dated work log](docs/evidence-pack.md#2026-12-18--improvement-session) records the composer, backups, study preparation, browser and CI checks, model attribution limits and native-build status. [Commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) passed [Pages run 50252068240](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240). The new work is summarized here without adding private conversations or unexposed token figures to the historical transcript.
+
+### 2026-12-18 — deployment and native follow-up
+
+[Pages run 50253419100](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed. [The Android build record](docs/native-build-record.md) records the finished preview APK, the development build and the iOS signing blocker. [The device run sheet](docs/native-device-checklist.md) remains pending physical observations.
+
+### 2026-12-18 — work-only progress messages
+
+The work request was to execute the Await improvement brief, keep evidence honest and record remaining human checks. The following work updates are preserved in order. Individual message timestamps and token counts were not exposed. The project thread metadata reports `gpt-6-luna` with `high` effort. See the [model record](docs/model-and-effort-discipline.md) for scope.
+
+1. “I’ll read the improvement brief, check it against the current Await project, and work through the requested changes with verification.”
+2. “I’ve reviewed the brief and current evidence. I’ll prioritize the work this way. 1. Prepare outside-network interview and observed-usability materials. New results need your participants. 2. Build the local message composer and backup/restore, preserving existing records. 3. Check native build readiness and document any EAS or device steps you need to complete. 4. Expand tests, accessibility checks and CI, then verify the deployed release. 5. Refresh positioning, screenshots, judge summary and evidence. Leave the tagged release for the deadline window. I’ll keep human and device results pending until you provide them. For now, please have an Android phone and an outside-network volunteer available. I’ll provide the exact steps when those checks are ready.”
+3. “The study kit is committed. The composer and merge-only backup flow are implemented locally. I’m checking data preservation and platform behavior before publishing them.”
+4. “The composer and backup flow now preserve legacy contact text and avoid overwriting existing records on restore. I’m rerunning the exported-app checks and refreshing the screenshots before publishing this phase.”
+5. “I’m applying the Expo release guidance for the native-build check. It calls for checking the existing project, signing credentials and build costs before starting a remote build.”
+6. “The browser checks exposed a date control that could not open on web. I’ve replaced it with a working date input and added a test for it. The Expo account is on the free plan, with no builds used this month. I’ll check Android signing before attempting a preview.”
+7. “The composer, backup/restore and expanded checks are published in [commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22). All 28 tests and the local web, offline and accessibility checks passed. I’m checking the Android preview build and deployment now.”
+8. “GitHub Actions passed, but the browser still showed the older Settings screen. I’m tracing whether the deployed files or the browser’s offline cache are responsible before calling the release live.”
+9. “The deployed files are current. An already-open browser tab kept the previous JavaScript until I refreshed it. I’ll add an update notice for future releases so users know when a refresh is available.”
+10. “The refreshed live app shows the new controls. I’ve also prepared the judge summary, source comparisons and screenshots, and verified the update notice with a simulated service-worker change. The Android preview is still building.”
+11. “The Android preview is compiling native modules in EAS. The development build is also running. I found no Apple team on the Expo account, so iOS signing still needs the account owner.”
+12. “The Android preview finished successfully and produced an APK. I’m recording the build and preparing the device checks. The development build is still compiling.”
+
+The [dated work log](docs/evidence-pack.md) links the results. The current session’s per-call token counts and costs were unavailable.
+
+### 2026-12-18 — Android build completion
+
+The [development APK](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/5b2c7506-ef43-4552-9678-25aae09420b6) finished at 08:25 UTC. The [build record](docs/native-build-record.md) includes the retained preview APK checksum. The [work log](docs/evidence-pack.md#2026-12-18--android-development-build-and-preview-retention) records the verification limits.

@@ -1,11 +1,11 @@
 # Native device validation — Await
 
-**Prepared:** 2026-12-12; updated 2026-12-14
+**Prepared 2026-12-12. Updated 2026-12-18.**
 **Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save/reschedule/repeat, recurrence, background/foreground persistence, VoiceOver, and a successful local reminder scheduling confirmation were observed. Android TalkBack, app-level reschedule/resolution, and saved-state persistence after relaunch were owner-reported. A fresh iPhone schedule for Dec 15 at 9:00 AM was accepted by the scheduling API; actual delivery, OS queue inspection, cancellation, post-restart delivery, Android repeat behavior, and broader native checks remain open.
 
 ## Run prerequisite
 
-The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent. EAS is signed in as `@1saini1`, but no EAS builds exist. Cloud simulator availability reports unavailable on the current account plan. These are test-environment limits, not confirmed app defects.
+The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent. EAS is signed in as `@1saini1`. The [Android preview APK](native-build-record.md) has finished. Physical checks are pending. Cloud simulator availability reports unavailable on the current account plan. These are test-environment limits, not confirmed app defects.
 
 The project owner signed into EAS, and the project `@1saini1/await-mobile` is linked. Expo Go reminder delivery has already been reported by the owner on both phones. Use the checklist below to complete lifecycle checks in Expo Go. Calendar integration is not available in Expo Go; that feature needs a development build. The app now identifies web reminders as mobile-only. Do not record a device as tested until the installed app and OS versions are written below.
 
@@ -190,9 +190,9 @@ The owner reports receiving the QA notification again this morning on both iPhon
 
 ## 2026-12-18 — standalone preview validation
 
-**Pending physical-device evidence.** The Android internal preview was queued from [commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) in the [EAS build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b). Build completion and install results are recorded separately below. The development profile requires Metro for development. Use the preview profile for standalone tests.
+**Android preview built successfully. Physical-device evidence is pending.** The Android internal preview was built from [commit 5584f22](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5584f22) in the [EAS build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b). EAS finished the APK at 08:19 UTC on 18 December. Installation and device results remain pending. The [build record](native-build-record.md) records the build metadata. The development profile requires Metro for development. Use the preview profile for standalone tests.
 
-1. Install the Android preview from the EAS build page when it shows Finished. Allow the APK installation only if you trust the displayed EAS project. Keep Expo Go and the web app installed so their separate data is preserved.
+1. Install the Android preview from the EAS build page, which now shows Finished. The owner also has a local APK in Downloads, identified in the [build record](native-build-record.md). Transfer it to the phone through a trusted method if needed. Allow installation from that source only if trusted, then disable that permission again. Keep Expo Go and the web app installed so their separate data is preserved.
 2. Open the installed Await icon. Record the phone model, OS version, app version and build ID. Allow notifications when prompted and record the result. Use fictional data only.
 3. Create `QA preview repair` for tomorrow. Open its details and select **Check device reminder**. Record permission and pending count.
 4. Edit its check-in to the next day. Wait for the save confirmation, reopen details and check again. Expect one pending reminder. Record the actual count and date.
