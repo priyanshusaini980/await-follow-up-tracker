@@ -45,6 +45,6 @@ The brief describes a solo project completed within one month of the workshop. T
 | Working result and engineering craft | 15 | [QA record](qa-record.md), [offline check](../await-mobile/scripts/offline-release-check.cjs), [documentation evidence](documentation-completion.md). Twenty Node tests, lint and offline restart passed. Formal audits and signed native builds remain open. |
 | Problem worth solving and originality | 10 | [Problem fit](problem-fit.md) records interviews and a limited outside-network comparison. Similar products exist, and broad demand or uniqueness is unproven. |
 
-**Readiness:** The three listed submission artifacts are available. Submit the public repository, evidence pack and live URL through the challenge's submission form. The organizer determines scores and any additional form requirements. No submission has been made from this repository.
+**Readiness:** The three listed submission artifacts are available. Submit the public repository, evidence pack and live URL through the challenge's submission form. The organizer determines scores and any additional form requirements. Submitted via the challenge form on 17 December 2026 with the public repository, evidence pack and live URL.
 
 The Dec 17 runtime dependency audit reported six moderate entries and no high or critical entries. Suggested fixes included major-version changes. This is a dependency scan, and a formal security review remains open.
