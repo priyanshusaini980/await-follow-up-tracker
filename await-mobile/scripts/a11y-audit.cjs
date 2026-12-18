@@ -69,6 +69,29 @@ async function main() {
     await scan('Follow-up details');
     await page.getByRole('button', { name: 'Log contact' }).click();
     await scan('Contact log');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await page.getByRole('button', { name: /Fictional audit item/ }).click();
+    await page.getByRole('button', { name: 'Draft message' }).click();
+    await page.getByLabel('Follow-up message draft').waitFor();
+    await scan('Composer');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    const settings = page.getByRole('button', { name: 'Open settings and privacy' });
+    await settings.focus();
+    await page.keyboard.press('Enter');
+    await page.getByText('Backup and restore', { exact: true }).waitFor();
+    await scan('Settings');
+    await page.getByRole('switch', { name: 'Dark appearance' }).click();
+    await page.getByRole('button', { name: 'Dashboard tab' }).click();
+    await scan('Dark dashboard');
+    await page.setViewportSize({ width: 640, height: 900 });
+    await page.evaluate(() => { document.documentElement.style.zoom = '200%'; });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    if (overflow && process.env.A11Y_DETAILS) console.log(JSON.stringify(await page.evaluate(() => ({
+      width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+      elements: [...document.querySelectorAll('body *')].map(el => ({ tag: el.tagName, cls: el.className?.toString().slice(0, 90), right: Math.round(el.getBoundingClientRect().right), width: Math.round(el.getBoundingClientRect().width) }))
+        .filter(el => el.right > innerWidth + 1).slice(0, 16)
+    }))));
+    findings.push({ screen: '640px / 200% CSS zoom', violations: overflow ? [{ id: 'horizontal-overflow' }] : [] });
     console.log(JSON.stringify(findings, null, 2));
     if (findings.some(f => f.violations.length)) process.exitCode = 1;
   } finally {

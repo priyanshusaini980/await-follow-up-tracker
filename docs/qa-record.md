@@ -142,3 +142,12 @@ The test record was created only on `127.0.0.1`, not in the user's `localhost` a
 - **Owner-reported pass:** The morning QA notification arrived on both iPhone and Android. The reminder was set for 9:00 AM. Earlier reports covered queue counts after save, edit and resolve, and the next daily occurrence on both phones.
 - **Scope:** Expo Go. The report is consistent with the Dec 17 recurring alert. Exact timestamps and notification identity were not independently inspected.
 - **Remaining:** Verify disable/re-enable and delivery in standalone native builds when those builds are available.
+
+## 2026-12-18 — composer, backup and web workflow
+
+- [Unit tests](../await-mobile/tests) passed 28/28, including calendar boundaries, message generation, restore collisions, legacy contact text and retained sample labels. [TypeScript configuration](../await-mobile/tsconfig.json) checks the three pure JavaScript modules listed there.
+- Lint, Expo SDK dependency check and Expo Doctor passed, with 20/20 Doctor checks. Android and iOS JavaScript exports passed. These exports do not establish signed native builds.
+- [Browser smoke](../await-mobile/scripts/workflow-smoke.cjs) passed creation, explicit date selection, draft history and clipboard, sent logging, resolution, JSON download and merge, reload and delete confirmation. It used fictional data in an isolated browser profile.
+- [Offline restart check](../await-mobile/scripts/offline-release-check.cjs) passed IndexedDB migration, server shutdown, browser restart and offline edits.
+- [Accessibility audit](../await-mobile/scripts/a11y-audit.cjs) reported no selected axe violations on registration, dashboard, form, details, contact log, composer, settings and dark dashboard. Keyboard focus and activation of Settings passed. The 640px viewport at 200% CSS zoom had no horizontal overflow.
+- The dependency audit reported six moderate entries and no high or critical entries. [Secret scan](../await-mobile/scripts/secret-scan.cjs) checks tracked text for a limited set of high-confidence formats. Neither check is a penetration test.

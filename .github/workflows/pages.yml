@@ -31,8 +31,12 @@ jobs:
         working-directory: await-mobile
         run: |
           npx expo install --check
+          npx expo-doctor
+          npm run typecheck
           npm test
           npm run lint
+          node scripts/secret-scan.cjs
+          npm audit --audit-level=high
       - name: Export web release
         working-directory: await-mobile
         run: npx expo export --platform web
@@ -41,6 +45,11 @@ jobs:
         run: |
           node scripts/prepare-web-release.cjs
           cp dist/index.html dist/404.html
+      - name: Verify exported workflows
+        working-directory: await-mobile
+        run: |
+          npm run workflow:smoke
+          node scripts/a11y-audit.cjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

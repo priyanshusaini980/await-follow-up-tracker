@@ -39,3 +39,11 @@ For each substantial Codex work session, add a dated row to the evidence pack wi
 5. The artifact changed, decision made, and checks performed.
 6. Unknown or unavailable values written as **not exposed**, with no retrospective guess.
 
+
+## Effort discipline — 2026-12-18
+
+Use low effort for small copy edits, formatting, straightforward documentation and simple checks. Use high effort for architecture, data preservation, debugging, accessibility investigations and release decisions where mistakes carry larger consequences. Batch related checks and read targeted sections of large records to limit repeated context use.
+
+The historical snapshot in the [work ledger](codex-work-evidence-ledger.md) records 134 selected work turns, 3,092 model calls and approximately 441M tokens, with 113 high-effort and 21 low-effort turns. The high-effort skew is real. The record does not establish a task-by-task rationale for those historical settings.
+
+The current project thread reports `gpt-6-luna` and `high` in thread metadata. The session used that available setting for data safety, platform debugging and release checks, with related commands batched. No per-call token total, cost or changed effort selector was exposed for this session. Low effort above is a practice recommendation for future sessions, not a claim that it was selected here.

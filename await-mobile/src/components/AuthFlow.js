@@ -117,8 +117,8 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
       </View>
 
       <Text style={styles.eyebrow}>{creating ? 'NEW TO AWAIT' : 'YOUR AWAIT ACCOUNT'}</Text>
-      <Text style={styles.title}>{creating ? 'Create your account.' : 'Welcome back.'}</Text>
-      <Text style={styles.subtitle}>{creating ? 'A few details, then your space is ready.' : 'Sign in with your username and password.'}</Text>
+      <Text style={styles.title}>{creating ? 'Create a local account.' : 'Welcome back.'}</Text>
+      <Text style={styles.subtitle}>{creating ? 'Your account stays on this device. Cloud sync is not connected.' : 'Sign in to the account on this device.'}</Text>
 
       {creating ? <>
         {field('Name', profile.name, value => updateProfile('name', value), { autoComplete: 'name' })}

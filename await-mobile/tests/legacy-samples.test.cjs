@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { isUntouchedSample, removeUntouchedSamples } = require('../src/lib/legacy-samples');
+const { isLegacySampleId, isUntouchedSample, removeUntouchedSamples } = require('../src/lib/legacy-samples');
 
 const createdAt = new Date(2026, 11, 15, 12).getTime();
 const sample = {
@@ -24,4 +24,10 @@ test('preserves edited examples and all user-created records', () => {
     { ...sample, id: 'constructor' },
   ];
   assert.deepEqual(removeUntouchedSamples([sample, ...records]), records);
+});
+
+test('retained legacy examples can be labelled without changing their contents', () => {
+  assert.equal(isLegacySampleId('s1'), true);
+  assert.equal(isLegacySampleId('my-record'), false);
+  assert.equal(isLegacySampleId('constructor'), false);
 });

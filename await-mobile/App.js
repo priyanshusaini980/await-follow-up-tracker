@@ -15,6 +15,10 @@ import appearance from './src/lib/appearance';
 import legacySamples from './src/lib/legacy-samples';
 import { deleteLocalAccount } from './src/lib/auth';
 import reminderController from './src/lib/reminder-controller';
+import messages from './src/lib/follow-up-message';
+import backup from './src/lib/workspace-backup';
+import { portableRecords, saveBackup, readBackupFile, materializeRecords } from './src/lib/backup-io';
+import MessageComposer from './src/components/MessageComposer';
 import * as Notifications from 'expo-notifications';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -43,7 +47,7 @@ const dateOnly = (date = new Date()) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const addDays = (date, count) => { const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() + count); return dateOnly(d); };
-const prettyDate = (value, options = { month: 'short', day: 'numeric' }) => value ? new Date(`${value}T12:00:00`).toLocaleDateString(undefined, options) : 'No date';
+const prettyDate = (value, options = { month: 'short', day: 'numeric' }) => messages.validDate(value) ? new Date(`${value}T12:00:00`).toLocaleDateString(undefined, options) : value || 'No date';
 const daysAway = value => Math.round((new Date(`${value}T12:00:00`).getTime() - new Date(`${dateOnly()}T12:00:00`).getTime()) / 86400000);
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 if (Platform.OS !== 'web') {
@@ -105,11 +109,15 @@ function AwaitApp({ initialTab }) {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [selected, setSelected] = useState(null);
-  const [draftOpen, setDraftOpen] = useState(false);
-  const [draft, setDraft] = useState('');
+  const [draftItem, setDraftItem] = useState(null);
+  const [pendingBackup, setPendingBackup] = useState(null);
+  const [backupBusy, setBackupBusy] = useState(false);
+  const [backupError, setBackupError] = useState('');
   const [contactItem, setContactItem] = useState(null);
   const [contactNote, setContactNote] = useState('');
   const [toast, setToast] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [privacyExpanded, setPrivacyExpanded] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
@@ -256,15 +264,69 @@ function AwaitApp({ initialTab }) {
     setSelected(null); showToast(item.repeatDays > 0 ? 'Closed; next reminder created' : 'Loop closed');
   }
   function deleteItem(item) {
-    Alert.alert('Delete this follow-up?', item.title, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => { cancelReminder(item.id); setRecords(prev => prev.filter(x => x.id !== item.id)); setSelected(null); showToast('Follow-up deleted'); } },
-    ]);
+    setSelected(null);
+    setDeleteTarget(item);
+  }
+  function confirmDeleteItem() {
+    if (!deleteTarget) return;
+    cancelReminder(deleteTarget.id);
+    setRecords(prev => prev.filter(x => x.id !== deleteTarget.id));
+    setDeleteTarget(null);
+    showToast('Follow-up deleted');
   }
   function makeDraft(item) {
-    const contact = item.contact ? `Hi ${item.contact},` : 'Hello,';
-    setDraft(`${contact}\n\nI’m following up about ${item.title.toLowerCase()}. Could you please share an update when you have a moment?\n\nThank you!`);
-    setSelected(null); setDraftOpen(true);
+    setSelected(null);
+    setDraftItem(item);
+  }
+  function logSentMessage({ draft, tone, sentDate, nextDate }) {
+    try {
+      const event = messages.sentEvent(draft, tone, sentDate, nextDate, uid(), Date.now());
+      const current = records.find(item => item.id === draftItem?.id);
+      if (!current) { showToast('Follow-up no longer exists'); setDraftItem(null); return; }
+      const updated = { ...current, lastContact: sentDate, dueDate: nextDate, events: [event, ...(current.events || [])] };
+      setRecords(prev => prev.map(item => item.id === updated.id ? updated : item));
+      scheduleReminder(updated);
+      setDraftItem(null);
+      showToast('Sent message logged and next check-in updated');
+    } catch (error) { showToast(error.message); }
+  }
+  async function exportData() {
+    if (backupBusy) return;
+    setBackupBusy(true); setBackupError('');
+    try {
+      const portable = await portableRecords(records);
+      const text = JSON.stringify(backup.createBackup(portable, categories), null, 2);
+      if (text.length > backup.MAX_BACKUP_BYTES) throw new Error('Backup exceeds the 25 MB limit.');
+      await saveBackup(text, 'await-backup-' + dateOnly() + '.json');
+      showToast('Backup prepared');
+    } catch (error) { setBackupError(error.message || 'Could not export the backup.'); }
+    finally { setBackupBusy(false); }
+  }
+  async function selectBackup() {
+    if (backupBusy) return;
+    setBackupBusy(true); setBackupError('');
+    try {
+      const result = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true, multiple: false });
+      if (!result.canceled) setPendingBackup(backup.parseBackup(await readBackupFile(result.assets[0])));
+    } catch (error) { setBackupError(error.message || 'Could not read the backup.'); }
+    finally { setBackupBusy(false); }
+  }
+  async function restoreData() {
+    if (!pendingBackup || backupBusy) return;
+    setBackupBusy(true); setBackupError('');
+    try {
+      const portable = await portableRecords(records);
+      const merged = backup.mergeBackup(portable, categories, pendingBackup, uid);
+      const added = await materializeRecords(merged.records.slice(records.length));
+      const nextRecords = [...records, ...added];
+      // Commit before updating the visible state. Existing records are never replaced.
+      await Storage.setItem(CATEGORY_KEY, JSON.stringify(merged.categories));
+      await Storage.setItem(STORE_KEY, JSON.stringify(nextRecords));
+      setCategories(merged.categories); setRecords(nextRecords); setPendingBackup(null);
+      showToast('Restored ' + merged.added + ' follow-ups · ' + merged.skipped + ' already present');
+      if (Platform.OS !== 'web') added.forEach(item => { if (item.status !== 'done') scheduleReminder(item); });
+    } catch (error) { setBackupError(error.message || 'Restore failed. Existing follow-ups were kept.'); }
+    finally { setBackupBusy(false); }
   }
   async function attachDocument() {
     try { const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: false }); if (!result.canceled) return await prepareAttachment(result.assets[0], result.assets[0].name, 'document'); } catch { showToast('Could not read the selected document'); }
@@ -275,6 +337,7 @@ function AwaitApp({ initialTab }) {
     return null;
   }
   async function addToCalendar(item) {
+    if (Platform.OS === 'web') { showToast('Calendar integration requires a mobile development build.'); return; }
     try {
       const Calendar = await import('expo-calendar');
       const permission = await Calendar.requestCalendarPermissions(true);
@@ -308,7 +371,7 @@ function AwaitApp({ initialTab }) {
     return <Pressable accessibilityRole="button" onPress={() => setSelected(item)} style={({ pressed }) => [cardStyle, styles.recordCard, { opacity: pressed ? 0.84 : 1 }]}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.recordIcon, { backgroundColor: c.accentSoft }]}><Text style={{ color: c.accent, fontSize: 18, fontWeight: '700' }}>{ICONS[item.category] || '◌'}</Text></View>
       <View style={{ flex: 1, gap: 5 }}>
-        <Text numberOfLines={1} style={[styles.recordTitle, { color: c.ink }]}>{item.title}</Text>
+        <Text numberOfLines={1} style={[styles.recordTitle, { color: c.ink }]}>{item.title}{legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text>
         <Text numberOfLines={1} style={[styles.recordMeta, { color: c.muted }]}>{item.contact || item.category}{item.lastContact ? ` · Last contact ${prettyDate(item.lastContact)}` : ''}</Text>
         <View style={styles.recordFooter}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Text style={[styles.recordMeta, { color: c.muted }]}>{item.category} · {item.progress || 0}%</Text></View>
       </View>
@@ -420,12 +483,12 @@ function AwaitApp({ initialTab }) {
   }
 
   function SettingsScreen() {
-    const integration = (name, detail) => <View key={name} style={[styles.integrationRow, { borderBottomColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{name}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{detail}</Text></View><Tag bg={c.amberSoft} color={c.amber}>Setup needed</Tag></View>;
+    const integration = (name, detail) => <View key={name} style={[styles.integrationRow, { borderBottomColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{name}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{detail}</Text></View><Tag bg={name === 'Local message composer' ? c.greenSoft : c.amberSoft} color={name === 'Local message composer' ? c.green : c.amber}>{name === 'Local message composer' ? 'Available' : 'Not connected'}</Tag></View>;
     const stages = [
       { name: 'Understand', status: 'Target met', detail: 'Five adult short-form interviews and a synthesis are logged. The owner-network sample is exploratory; an outside-network comparison is also recorded.' },
       { name: 'Plan', status: 'Feedback logged', detail: 'The dated roadmap and success targets are recorded. Two reviewers gave brief feedback; one flagged inconsistent web and mobile reminders. The app labels reminders as mobile-only.' },
-      { name: 'Build', status: 'Built', detail: 'The local-first tracker supports capture, search, contact history, resolution and recurrence. The installable web app stores records in IndexedDB and caches its app files for offline use.' },
-      { name: 'Test', status: 'Tested', detail: 'Twenty automated tests, lint and an offline browser restart check passed. Five of five participants confirmed unaided create/find, with one observed and four self-reported sessions. Native checks were reported in Expo Go.' },
+      { name: 'Build', status: 'Built', detail: 'The local-first tracker supports capture, search, contact history, message drafts, resolution, recurrence and JSON backup. The installable web app stores records in IndexedDB and caches its app files for offline use.' },
+      { name: 'Test', status: 'Tested', detail: '28 automated tests, lint, browser workflow and offline restart checks passed. Five of five participants confirmed unaided create/find, with one observed and four self-reported sessions. Native checks were reported in Expo Go.' },
       { name: 'Review', status: 'Reviewed', detail: 'Desk, keyboard and owner-reported screen-reader spot checks are recorded. Reviewer feedback informed platform-specific reminder copy; Formal accessibility certification is outside the challenge scope.' },
       { name: 'Document', status: 'Evidence complete', detail: 'GitHub documents setup, offline installation, local data, privacy, QA and release checks. The documentation review links the latest changes and records verification limits.' },
       { name: 'Ship', status: 'Live web', detail: 'Public source and GitHub Pages release are deployed; the live home screen was opened in a clean browser.' },
@@ -433,6 +496,16 @@ function AwaitApp({ initialTab }) {
     ];
     return <><PageHeading c={c} eyebrow="YOUR WORKSPACE" title="Settings" subtitle="Make Await feel like yours." />
       <InstallApp c={c} />
+      <View style={[styles.infoBox, { backgroundColor: c.subCard, marginBottom: 14, gap: 9 }]}>
+        <Text accessibilityRole="header" style={{ color: c.ink, fontWeight: '800' }}>Backup and restore</Text>
+        <Text style={{ color: c.muted }}>Export follow-ups, attachments and categories as JSON. Account credentials are excluded. Keep the file private.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <Action label="Export JSON" c={c} onPress={exportData} />
+          <Action label="Import JSON" outline c={c} onPress={selectBackup} />
+        </View>
+        {backupBusy && <Text style={{ color: c.muted }}>Working with backup…</Text>}
+        {!!backupError && <Text accessibilityRole="alert" style={{ color: c.red }}>{backupError}</Text>}
+      </View>
       <Pressable accessibilityRole="button" onPress={() => navigateTo('Activity')} style={[styles.infoBox, { backgroundColor: c.subCard, marginBottom: 14 }]}><Text style={{ color: c.ink, fontWeight: '700' }}>Activity timeline ›</Text><Text style={{ color: c.muted, marginTop: 4 }}>Review changes to your follow-ups.</Text></Pressable>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: challengeExpanded }} onPress={() => setChallengeExpanded(value => !value)} style={[styles.infoBox, { backgroundColor: c.subCard, marginBottom: 14 }]}>
         <Text style={{ color: c.ink, fontWeight: '700' }}>Build challenge evidence {challengeExpanded ? '⌃' : '›'}</Text>
@@ -443,9 +516,17 @@ function AwaitApp({ initialTab }) {
       </>}
       <View style={[cardStyle, styles.settingsCard]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 8 }]}>Preferences</Text><View style={styles.settingRow}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Dark appearance</Text><Text style={[styles.recordMeta, { color: c.muted }]}>Switch between light and dark</Text></View><Switch accessibilityLabel="Dark appearance" value={dark} onValueChange={setDark} trackColor={{ true: c.accent }} /></View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Local reminders</Text><Text style={[styles.recordMeta, { color: c.muted }]}>{Platform.OS === 'web' ? '9:00 AM device alerts are available in the iOS and Android app.' : 'Notify at 9:00 AM on the follow-up date'}</Text></View>{Platform.OS === 'web' ? <Tag bg={c.amberSoft} color={c.amber}>Mobile only</Tag> : <Switch accessibilityLabel="Local reminders" accessibilityHint="Schedules device alerts at 9 AM for open follow-ups." value={reminders} onValueChange={value => { setReminders(value); if (value) records.filter(r => r.status !== 'done').forEach(r => scheduleReminder(r, true)); else records.forEach(r => cancelReminder(r.id)); }} trackColor={{ true: c.accent }} />}</View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Language</Text><Text style={[styles.recordMeta, { color: c.muted }]}>English · more languages need localization</Text></View><Text style={{ color: c.accent, fontWeight: '700' }}>EN</Text></View></View>
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 10 }]}>Categories</Text><View style={styles.categoryWrap}>{categories.map(x => <Tag key={x} bg={c.accentSoft} color={c.accent}>{x}</Tag>)}</View><View style={{ flexDirection: 'row', gap: 8, marginTop: 13 }}><TextInput accessibilityLabel="New category name" value={newCat} onChangeText={setNewCat} placeholder="Add a category" placeholderTextColor={c.muted} style={[fieldStyle, { flex: 1, minHeight: 43 }]} /><Action label="Add" small c={c} onPress={() => { addCategory(newCat); setNewCat(''); }} /></View></View>
-      <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink }]}>Connections</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4, marginBottom: 5 }]}>External services need secure credentials and a backend connection.</Text>{integration('AI message assistant', 'Local editable draft is available; connect a model API for AI generation.')}{integration('Gmail & Outlook', 'Email sync requires OAuth and a backend.')}{integration('WhatsApp', 'Messaging integration needs an approved provider connection.')}{integration('Shared trackers', 'Family and team sync needs accounts and a shared database.')}{integration('Screenshot extraction', 'Images can be attached; OCR needs an AI service.')}{integration('Account & cloud sync', 'This prototype stores data only on this device.')}</View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Workspace admin preview" onPress={() => Alert.alert('Admin preview', `Local workspace overview\n\n${openCount} open · ${dueCount} due · ${doneCount} resolved\n${categories.length} categories\n\nA multi-user admin panel needs account roles and a shared backend.`)} style={[styles.infoBox, { backgroundColor: c.accentSoft, marginTop: 14 }]}><Text style={{ color: c.accent, fontWeight: '800' }}>Workspace admin preview ›</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Review local usage summary and configuration.</Text></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Privacy and data information" onPress={() => Alert.alert('Privacy & data', Platform.OS === 'web' ? 'Your follow-up records are stored in this browser’s IndexedDB on this device. Cloud backup and account sync are not connected. Browser data can be cleared by the device. Avoid adding highly sensitive information.' : 'Your follow-up records are stored locally on this device using SQLite-backed app storage. Cloud backup and account sync are not connected. Avoid adding highly sensitive information until encrypted sync is implemented.')} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy & data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>See where your local data lives.</Text></Pressable>
+      <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink }]}>Connections</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4, marginBottom: 5 }]}>External services need secure credentials and a backend connection.</Text>{integration('Local message composer', 'Available from each follow-up. Drafts use local templates.')}{integration('Gmail & Outlook', 'Email sync requires OAuth and a backend.')}{integration('WhatsApp', 'Messaging integration needs an approved provider connection.')}{integration('Shared trackers', 'Family and team sync needs accounts and a shared database.')}{integration('Screenshot extraction', 'Images can be attached; OCR needs an AI service.')}{integration('Cloud sync', 'Local accounts and follow-ups stay on this device. Cloud sync is not connected.')}</View>
+      <View style={[styles.infoBox, { backgroundColor: c.accentSoft, marginTop: 14 }]}>
+        <Text style={{ color: c.accent, fontWeight: '800' }}>Local workspace overview</Text>
+        <Text style={{ color: c.ink, marginTop: 4 }}>{openCount} open · {dueCount} due · {doneCount} resolved · {categories.length} categories</Text>
+      </View>
+      <Pressable accessibilityRole="button" accessibilityLabel="Privacy and data information" accessibilityState={{ expanded: privacyExpanded }}
+        onPress={() => setPrivacyExpanded(value => !value)} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}>
+        <Text style={{ color: c.ink, fontWeight: '800' }}>Privacy & data {privacyExpanded ? '⌃' : '›'}</Text>
+        <Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>See where your local data lives.</Text>
+        {privacyExpanded && <Text style={{ color: c.ink, marginTop: 8 }}>{Platform.OS === 'web' ? 'Follow-ups are stored in this browser’s IndexedDB.' : 'Follow-ups are stored in SQLite on this device.'} Local accounts do not sync. Export a private backup before clearing storage. Follow-up records and backups are not encrypted by Await.</Text>}
+      </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Delete local account and data" onPress={() => setDeleteOpen(true)} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.red, fontWeight: '800' }}>Delete account and local data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Permanently remove this installation’s account and follow-ups.</Text></Pressable>
       <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://priyanshusaini980.github.io/await-follow-up-tracker/privacy.html').catch(() => showToast('Could not open privacy policy'))} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy policy ↗</Text></Pressable>
     </>;
@@ -499,6 +580,16 @@ function AwaitApp({ initialTab }) {
       </View>
     </View>
     {!!toast && <View style={[styles.toast, { backgroundColor: c.navy }]}><Text style={{ color: c.bg, fontWeight: '700' }}>{toast}</Text></View>}
+    <Modal visible={!!deleteTarget} transparent animationType="fade" onRequestClose={() => setDeleteTarget(null)}>
+      <View style={styles.modalShade}><View style={[styles.modalCard, { backgroundColor: c.card }]}>
+        <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Delete this follow-up?</Text>
+        <Text style={{ color: c.muted, marginTop: 8 }}>This removes {deleteTarget?.title} and its activity from this device.</Text>
+        <View style={styles.modalActions}>
+          <Action label="Cancel" outline c={c} onPress={() => setDeleteTarget(null)} />
+          <Action label="Delete follow-up" c={c} onPress={confirmDeleteItem} />
+        </View>
+      </View></View>
+    </Modal>
     <Modal visible={deleteOpen} transparent animationType="fade" onRequestClose={() => { if (!deleting) setDeleteOpen(false); }}>
       <View style={styles.modalShade}><View style={[styles.modalCard, { backgroundColor: c.card }]}>
         <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Delete account and data?</Text>
@@ -511,7 +602,7 @@ function AwaitApp({ initialTab }) {
       </View></View>
     </Modal>
     <ItemForm key={formOpen ? (editing?.id || 'new') : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); }} initial={editing} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
-    <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} onLogContact={logContact} />
+    <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} onLogContact={logContact} onAttachmentError={() => showToast('Could not open this attachment')} />
     <Modal visible={!!contactItem} transparent animationType="slide" onRequestClose={() => setContactItem(null)}>
       <View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}>
         <ModalHeader title="Log a contact" subtitle="Record the update you received." c={c} onClose={() => setContactItem(null)} />
@@ -519,7 +610,19 @@ function AwaitApp({ initialTab }) {
         <View style={styles.modalActions}><Action label="Cancel" outline c={c} onPress={() => setContactItem(null)} /><Action label="Save contact" c={c} onPress={saveContact} /></View>
       </KeyboardAvoidingView></View>
     </Modal>
-    <Modal visible={draftOpen} transparent animationType="slide" onRequestClose={() => setDraftOpen(false)}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}><ModalHeader title="A thoughtful follow-up" subtitle="Edit this draft so it sounds like you." c={c} onClose={() => setDraftOpen(false)} /><View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginBottom: 12 }]}><Text style={{ color: c.amber, fontSize: 12, fontWeight: '700' }}>Draft preview uses a local template. Connect an AI service to enable generated suggestions.</Text></View><TextInput accessibilityLabel="Follow-up message draft" value={draft} onChangeText={setDraft} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 145 }]} /><View style={styles.modalActions}><Action label="Close" outline c={c} onPress={() => setDraftOpen(false)} /><Action label="Share draft" c={c} onPress={() => Share.share({ message: draft })} /></View></KeyboardAvoidingView></View></Modal>
+    {draftItem && <MessageComposer key={draftItem.id} item={draftItem} today={dateOnly()} c={c}
+      onClose={() => setDraftItem(null)} onLog={logSentMessage} notify={showToast} />}
+    <Modal visible={!!pendingBackup} transparent animationType="fade" onRequestClose={() => { if (!backupBusy) setPendingBackup(null); }}>
+      <View style={styles.modalShade}><View style={[styles.modalCard, { backgroundColor: c.card }]}>
+        <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Restore backup?</Text>
+        <Text style={{ color: c.muted, marginTop: 8 }}>This backup contains {pendingBackup?.records.length || 0} follow-ups. Restore merges records, keeps existing edits, and copies conflicting IDs.</Text>
+        {!!backupError && <Text accessibilityRole="alert" style={{ color: c.red }}>{backupError}</Text>}
+        <View style={styles.modalActions}>
+          <Action label="Cancel" outline c={c} onPress={() => { if (!backupBusy) setPendingBackup(null); }} />
+          <Action label={backupBusy ? 'Restoring…' : 'Merge and restore'} c={c} onPress={restoreData} />
+        </View>
+      </View></View>
+    </Modal>
   </SafeAreaView>;
 }
 
@@ -527,13 +630,14 @@ function ModalHeader({ title, subtitle, c, onClose }) { return <View style={styl
 
 function ItemForm({ visible, onClose, initial, categories, c, fieldStyle, onSave, attachDocument, attachScreenshot }) {
   const [title, setTitle] = useState(initial?.title || ''); const [category, setCategory] = useState(initial?.category || 'Other'); const [contact, setContact] = useState(initial?.contact || ''); const [notes, setNotes] = useState(initial?.notes || ''); const [dueDate, setDueDate] = useState(initial?.dueDate || addDays(dateOnly(), 3)); const [lastContact, setLastContact] = useState(initial?.lastContact || ''); const [progress, setProgress] = useState(String(initial?.progress || 10)); const [repeatDays, setRepeatDays] = useState(String(initial?.repeatDays || 0)); const [attachments, setAttachments] = useState(initial?.attachments || []); const [showDate, setShowDate] = useState(false); const [dateValue, setDateValue] = useState(new Date(`${initial?.dueDate || addDays(dateOnly(), 3)}T12:00:00`));
+  const [formError, setFormError] = useState('');
   const addFile = async fn => { const file = await fn(); if (file) setAttachments(prev => [...prev, file]); };
-  function submit() { if (!title.trim()) { Alert.alert('Add a short title', 'What are you waiting on?'); return; } onSave({ title: title.trim(), category, contact: contact.trim(), notes: notes.trim(), dueDate, lastContact, progress: Math.max(0, Math.min(100, Number(progress) || 0)), repeatDays: Math.max(0, Number(repeatDays) || 0), attachments, status: initial?.status || 'waiting' }); }
+  function submit() { if (!title.trim()) { setFormError('Add a short title for this follow-up.'); return; } onSave({ title: title.trim(), category, contact: contact.trim(), notes: notes.trim(), dueDate, lastContact, progress: Math.max(0, Math.min(100, Number(progress) || 0)), repeatDays: Math.max(0, Number(repeatDays) || 0), attachments, status: initial?.status || 'waiting' }); }
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title={initial ? 'Edit follow-up' : 'New follow-up'} subtitle="Capture what’s pending and decide when to check in." c={c} onClose={onClose} /><ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 16 }}>
-    <FormField label="What are you waiting on? *" c={c}><TextInput value={title} onChangeText={setTitle} placeholder="e.g. Refund for duplicate payment" placeholderTextColor={c.muted} style={fieldStyle} maxLength={90} /></FormField>
+    <FormField label="What are you waiting on? *" c={c}><TextInput value={title} onChangeText={value => { setTitle(value); if (value.trim()) setFormError(''); }} placeholder="e.g. Refund for duplicate payment" placeholderTextColor={c.muted} style={fieldStyle} maxLength={90} />{!!formError && <Text accessibilityRole="alert" style={{ color: c.red }}>{formError}</Text>}</FormField>
     <FormField label="Category" c={c}><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>{categories.map(x => <Pressable key={x} accessibilityRole="button" accessibilityLabel={`Category: ${x}`} accessibilityState={{ selected: category === x }} onPress={() => setCategory(x)} style={[styles.chip, { borderColor: category === x ? c.accent : c.line, backgroundColor: category === x ? c.accentSoft : c.card }]}><Text style={{ color: category === x ? c.accent : c.muted, fontWeight: '700', fontSize: 12 }}>{x}</Text></Pressable>)}</ScrollView></FormField>
     <FormField label="Person or organization" c={c}><TextInput value={contact} onChangeText={setContact} placeholder="e.g. Support team, recruiter, repair shop" placeholderTextColor={c.muted} style={fieldStyle} /></FormField>
-    <FormField label="Next check-in date *" c={c}><Pressable accessibilityRole="button" accessibilityHint="Change next check-in date" onPress={() => { setDateValue(new Date(`${dueDate}T12:00:00`)); setShowDate(true); }} style={[fieldStyle, styles.dateInput]}><Text style={{ color: c.ink, fontWeight: '700' }}>{prettyDate(dueDate, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })}</Text><Text style={{ color: c.accent, fontWeight: '700' }}>Change</Text></Pressable><View style={styles.dateChips}>{[['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([label, n]) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={`Set check-in: ${label}`} accessibilityState={{ selected: dueDate === addDays(dateOnly(), n) }} onPress={() => setDueDate(addDays(dateOnly(), n))} style={[styles.smallChip, { backgroundColor: dueDate === addDays(dateOnly(), n) ? c.accentSoft : c.subCard, borderColor: c.line }]}><Text style={{ color: dueDate === addDays(dateOnly(), n) ? c.accent : c.muted, fontSize: 11, fontWeight: '700' }}>{label}</Text></Pressable>)}</View>{showDate && <DateTimePicker value={dateValue} mode="date" display={Platform.OS === 'ios' ? 'spinner' : 'default'} minimumDate={new Date()} onChange={(event, date) => { if (Platform.OS === 'android') setShowDate(false); if (date) { setDateValue(date); setDueDate(dateOnly(date)); } }} />}{showDate && Platform.OS === 'ios' && <Action label="Use this date" small c={c} onPress={() => setShowDate(false)} />}</FormField>
+    <FormField label="Next check-in date *" c={c}><Pressable accessibilityRole="button" accessibilityHint="Change next check-in date" onPress={() => { setDateValue(new Date(`${dueDate}T12:00:00`)); setShowDate(true); }} style={[fieldStyle, styles.dateInput]}><Text style={{ color: c.ink, fontWeight: '700' }}>{prettyDate(dueDate, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })}</Text><Text style={{ color: c.accent, fontWeight: '700' }}>Change</Text></Pressable><View style={styles.dateChips}>{[['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([label, n]) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={`Set check-in: ${label}`} accessibilityState={{ selected: dueDate === addDays(dateOnly(), n) }} onPress={() => setDueDate(addDays(dateOnly(), n))} style={[styles.smallChip, { backgroundColor: dueDate === addDays(dateOnly(), n) ? c.accentSoft : c.subCard, borderColor: c.line }]}><Text style={{ color: dueDate === addDays(dateOnly(), n) ? c.accent : c.muted, fontSize: 11, fontWeight: '700' }}>{label}</Text></Pressable>)}</View>{showDate && Platform.OS === 'web' && React.createElement('input', { type: 'date', 'aria-label': 'Next check-in date', value: dueDate, min: dateOnly(), onChange: event => { if (messages.validDate(event.target.value)) { setDueDate(event.target.value); setShowDate(false); } }, style: { minHeight: 44, padding: 10, border: '1px solid ' + c.line, borderRadius: 10, color: c.ink, backgroundColor: c.card, fontSize: 16 } })}{showDate && Platform.OS !== 'web' && <DateTimePicker value={dateValue} mode="date" display={Platform.OS === 'ios' ? 'spinner' : 'default'} minimumDate={new Date()} onChange={(event, date) => { if (Platform.OS === 'android') setShowDate(false); if (date) { setDateValue(date); setDueDate(dateOnly(date)); } }} />}{showDate && Platform.OS === 'ios' && <Action label="Use this date" small c={c} onPress={() => setShowDate(false)} />}</FormField>
     <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Last contact (optional)" c={c}><TextInput value={lastContact} onChangeText={setLastContact} placeholder="YYYY-MM-DD" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Progress %" c={c}><TextInput value={progress} onChangeText={setProgress} keyboardType="number-pad" placeholder="10" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View></View>
     <FormField label="Context or reference" c={c}><TextInput value={notes} onChangeText={setNotes} placeholder="What was promised? Any useful reference number?" placeholderTextColor={c.muted} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 78 }]} maxLength={350} /></FormField>
     <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Repeat after (days)" c={c}><TextInput value={repeatDays} onChangeText={setRepeatDays} keyboardType="number-pad" placeholder="0 = no repeat" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Reminder" c={c}><View style={[fieldStyle, styles.reminderPill]}><Text style={{ color: c.green, fontWeight: '800' }}> {Platform.OS === 'web' ? 'Date only on web' : '◷  9:00 AM local'}</Text></View></FormField></View></View>
@@ -551,18 +655,18 @@ function FormField({ label, children, c }) {
   return <View style={{ gap: 7, marginBottom: 14 }}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '700' }}>{label}</Text>{accessibleChildren}</View>;
 }
 
-function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, onStatus, onCalendar, onShare, onDelete, onLogContact }) {
+function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, onStatus, onCalendar, onShare, onDelete, onLogContact, onAttachmentError }) {
   if (!item) return null;
   const due = dueText(item);
   return <Modal visible={!!item} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><View style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title="Follow-up details" subtitle="Your next step, all in one place." c={c} onClose={onClose} /><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
-    <View style={[styles.detailHero, { backgroundColor: c.accentSoft }]}><Text style={[styles.overline, { color: c.accent }]}>{item.category.toUpperCase()}</Text><Text style={[styles.pageTitle, { color: c.ink, marginTop: 5 }]}>{item.title}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>{item.contact || 'No contact added'}</Text><View style={{ marginTop: 12, flexDirection: 'row', gap: 7 }}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Tag bg={c.card} color={c.muted}>{item.progress || 0}% progress</Tag></View></View>
+    <View style={[styles.detailHero, { backgroundColor: c.accentSoft }]}><Text style={[styles.overline, { color: c.accent }]}>{item.category.toUpperCase()}</Text><Text style={[styles.pageTitle, { color: c.ink, marginTop: 5 }]}>{item.title}{legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>{item.contact || 'No contact added'}</Text><View style={{ marginTop: 12, flexDirection: 'row', gap: 7 }}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Tag bg={c.card} color={c.muted}>{item.progress || 0}% progress</Tag></View></View>
     <View style={styles.detailGrid}><DetailCell label="NEXT CHECK-IN" value={prettyDate(item.dueDate, { month: 'long', day: 'numeric', year: 'numeric' })} c={c} /><DetailCell label="LAST CONTACT" value={prettyDate(item.lastContact)} c={c} /><DetailCell label="STATUS" value={item.status === 'follow-up' ? 'Needs follow-up' : item.status === 'done' ? 'Resolved' : 'Waiting'} c={c} /><DetailCell label="REPEAT" value={item.repeatDays ? `Every ${item.repeatDays} days` : 'No repeat'} c={c} /></View>
     <DeviceReminderCheck key={item.id} itemId={item.id} c={c} waitForIdle={remindersController.waitForIdle} />
     {item.notes ? <View style={{ marginTop: 18 }}><Label c={c}>CONTEXT</Label><Text style={[styles.detailText, { color: c.ink }]}>{item.notes}</Text></View> : null}
-    {item.attachments?.length ? <View style={{ marginTop: 18 }}><Label c={c}>ATTACHMENTS</Label>{item.attachments.map((f, i) => f.dataUrl ? <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Download ${f.name}`} onPress={() => downloadAttachment(f)} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[styles.recordMeta, { color: c.accent }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name} ↓</Text></Pressable> : <Text key={i} style={[styles.recordMeta, { color: c.ink, marginTop: 7 }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name}</Text>)}<Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>Screenshot extraction needs an AI service connection.</Text></View> : null}
+    {item.attachments?.length ? <View style={{ marginTop: 18 }}><Label c={c}>ATTACHMENTS</Label>{item.attachments.map((f, i) => (f.dataUrl || (Platform.OS !== 'web' && f.uri)) ? <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Download ${f.name}`} onPress={() => Promise.resolve().then(() => downloadAttachment(f)).catch(onAttachmentError)} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[styles.recordMeta, { color: c.accent }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name} ↓</Text></Pressable> : <Text key={i} style={[styles.recordMeta, { color: c.ink, marginTop: 7 }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name}</Text>)}<Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>Screenshot extraction needs an AI service connection.</Text></View> : null}
     <View style={{ marginTop: 18 }}><Label c={c}>ACTIVITY</Label><View style={{ marginTop: 10, gap: 10 }}>{(item.events || []).map(event => <View key={event.id} style={{ flexDirection: 'row', gap: 9, alignItems: 'center' }}><View style={[styles.timelineDot, { backgroundColor: c.accent }]} /><View><Text style={{ color: c.ink, fontWeight: '600', fontSize: 12 }}>{event.label}</Text>{event.note ? <Text style={{ color: c.ink, fontSize: 12 }}>{event.note}</Text> : null}<Text style={{ color: c.muted, fontSize: 11 }}>{new Date(event.at).toLocaleString()}</Text></View></View>)}</View></View>
     <View style={[styles.infoBox, { backgroundColor: c.amberSoft, marginTop: 18 }]}><Text style={{ color: c.amber, fontWeight: '800', fontSize: 12 }}>Next-step suggestion</Text><Text style={[styles.recordMeta, { color: c.ink, marginTop: 4 }]}>{daysAway(item.dueDate) < -7 ? 'It has been over a week. Include your reference number and ask for a clear resolution date.' : daysAway(item.dueDate) < 0 ? 'Your check-in date passed. Send a short, polite status request.' : Platform.OS === 'web' ? 'Keep the next check-in date visible in your agenda.' : 'A 9:00 AM local reminder is available when reminders and permissions are enabled.'}</Text></View>
-    <View style={styles.detailActions}><Action label="Edit" outline small c={c} onPress={() => onEdit(item)} /><Action label="Log contact" outline small c={c} onPress={() => onLogContact(item)} /><Action label="Draft message" small c={c} onPress={() => onDraft(item)} /><Action label="Calendar" outline small c={c} onPress={() => onCalendar(item)} /><Action label="Share" outline small c={c} onPress={() => onShare(item)} /><Action label="Delete" outline small c={c} onPress={() => onDelete(item)} /></View>
+    <View style={styles.detailActions}><Action label="Edit" outline small c={c} onPress={() => onEdit(item)} /><Action label="Log contact" outline small c={c} onPress={() => onLogContact(item)} />{item.status !== 'done' && <Action label="Draft message" small c={c} onPress={() => onDraft(item)} />}{Platform.OS !== 'web' && <Action label="Calendar" outline small c={c} onPress={() => onCalendar(item)} />}<Action label="Share" outline small c={c} onPress={() => onShare(item)} /><Action label="Delete" outline small c={c} onPress={() => onDelete(item)} /></View>
     {item.status !== 'done' ? <><View style={styles.statusChoices}><Action label="Waiting" outline small c={c} onPress={() => onStatus(item, 'waiting')} /><Action label="Needs follow-up" outline small c={c} onPress={() => onStatus(item, 'follow-up')} /><Action label="Mark resolved ✓" small c={c} onPress={() => onComplete(item)} /></View></> : <Action label="Reopen follow-up" outline c={c} onPress={() => onStatus(item, 'waiting')} />}
   </ScrollView></View></View></Modal>;
 }
@@ -584,5 +688,5 @@ const styles = StyleSheet.create({
   filterPill: { borderWidth: 1, borderRadius: 25, paddingHorizontal: 15, minHeight: 38, justifyContent: 'center' }, brand: { flexDirection: 'row', alignItems: 'center', gap: 10 }, brandIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' }, brandName: { fontSize: 19, fontWeight: '800', letterSpacing: -0.6, lineHeight: 21 }, brandSub: { fontSize: 7, fontWeight: '800', letterSpacing: 0.5, marginTop: 2 }, profile: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   greeting: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, gap: 12 }, overline: { fontSize: 9, fontWeight: '800', letterSpacing: 1.1 }, heroTitle: { fontSize: 34, lineHeight: 36, fontWeight: '800', letterSpacing: -1.2, marginTop: 5 }, mutedStyle: { fontSize: 12, lineHeight: 18, marginTop: 6 }, addCircle: { width: 49, height: 49, borderRadius: 17, alignItems: 'center', justifyContent: 'center' }, heroCard: { borderRadius: 19, padding: 18, minHeight: 130, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', overflow: 'hidden', borderWidth: 1, borderColor: '#21354A' }, heroCardOver: { color: '#70DDB5', fontSize: 9, fontWeight: '800', letterSpacing: 1 }, heroCardTitle: { color: '#fff', fontSize: 17, fontWeight: '800', marginTop: 7, maxWidth: 245 }, heroCardSub: { color: '#C5D2D5', fontSize: 11, marginTop: 6 }, heroArtwork: { width: 138, height: 84, marginLeft: 8 },
   statRow: { flexDirection: 'row', gap: 10, marginTop: 14 }, card: { borderWidth: 1, borderRadius: 15 }, statCard: { flex: 1, minHeight: 106, padding: 13 }, statIcon: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center' }, statNumber: { fontSize: 24, fontWeight: '800', letterSpacing: -0.7, marginTop: 7 }, statLabel: { fontSize: 10, fontWeight: '600', marginTop: 1 }, sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 27, marginBottom: 11 }, sectionTitle: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 }, chips: { flexDirection: 'row', gap: 7, paddingVertical: 2 }, chip: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 8, minHeight: 44, justifyContent: 'center' }, input: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 12, paddingVertical: 11, minHeight: 44, fontSize: 13 }, searchInput: { marginTop: 12, borderRadius: 11 }, recordCard: { padding: 13, flexDirection: 'row', gap: 10, alignItems: 'center' }, recordIcon: { width: 39, height: 39, borderRadius: 13, alignItems: 'center', justifyContent: 'center' }, recordTitle: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2 }, recordMeta: { fontSize: 13, lineHeight: 19 }, recordFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 2 }, tag: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, alignSelf: 'flex-start' }, chevron: { fontSize: 22, marginLeft: 1 }, empty: { alignItems: 'center', padding: 25, gap: 8 }, voiceCard: { borderRadius: 15, padding: 13, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 11 }, voiceIcon: { width: 35, height: 35, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, pageTitle: { fontFamily: 'InstrumentSerif', fontSize: 32, fontWeight: '400' }, agendaRow: { flexDirection: 'row', gap: 10, alignItems: 'stretch', marginBottom: 10 }, dateBlock: { width: 53, borderRadius: 13, alignItems: 'center', justifyContent: 'center', gap: 2 }, agendaCard: { flex: 1, padding: 13, flexDirection: 'row', alignItems: 'center' }, infoBox: { padding: 14, borderRadius: 13 }, timelineRow: { flexDirection: 'row', gap: 12 }, timelineRail: { width: 12, alignItems: 'center' }, timelineDot: { width: 8, height: 8, borderRadius: 4 }, timelineLine: { width: 1, flex: 1, minHeight: 25 }, insightGrid: { flexDirection: 'row', gap: 10 }, insightCard: { flex: 1, padding: 16, minHeight: 118 }, bigEmoji: { fontSize: 16 }, barRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }, barTrack: { flex: 1, height: 7, borderRadius: 9, overflow: 'hidden' }, barFill: { height: 7, borderRadius: 9 }, settingsCard: { padding: 17 }, settingRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }, categoryWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 }, integrationRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 11, borderBottomWidth: 1 }, challengeStage: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 }, challengeMarker: { width: 23, height: 23, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, challengeRubric: { borderWidth: 1, borderRadius: 12, padding: 12, marginTop: 16 }, rubricRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, borderTopWidth: 1, borderTopColor: '#D6CFBC' }, resetButton: { marginTop: 16, borderWidth: 1, borderRadius: 12, minHeight: 46, alignItems: 'center', justifyContent: 'center' }, bottomNav: { minHeight: 64, borderTopWidth: 1, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingBottom: Platform.OS === 'ios' ? 0 : 3 }, navItem: { flex: 1, minWidth: 54, minHeight: 64, alignItems: 'center', justifyContent: 'center', gap: 2 }, navIcon: { minWidth: 48, height: 30, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }, navDot: { width: 4, height: 4, borderRadius: 2, position: 'absolute', bottom: 1 }, toast: { position: 'absolute', bottom: 73, left: 30, right: 30, minHeight: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
-  modalShade: { flex: 1, backgroundColor: '#193D2C88', justifyContent: 'flex-end' }, formModal: { maxHeight: '93%', borderTopLeftRadius: 23, borderTopRightRadius: 23, paddingHorizontal: 18, paddingTop: 15, paddingBottom: 20 }, modalCard: { marginHorizontal: 16, borderRadius: 20, padding: 17 }, modalHead: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }, modalTitle: { fontFamily: 'InstrumentSerif', fontSize: 30, fontWeight: '400' }, close: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, paddingTop: 12 }, action: { minHeight: 44, paddingHorizontal: 15, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, actionSmall: { minHeight: 44, paddingHorizontal: 11, borderRadius: 9 }, dateInput: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, dateChips: { flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' }, smallChip: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 7, minHeight: 44, justifyContent: 'center' }, twoFields: { flexDirection: 'row', gap: 9 }, reminderPill: { justifyContent: 'center' }, attachmentRow: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 9, marginTop: 7 }, detailHero: { padding: 15, borderRadius: 15 }, detailGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, marginTop: 17 }, detailText: { fontSize: 13, lineHeight: 19, marginTop: 7 }, detailActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 18 }, statusChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 10 }, label: { fontSize: 9, letterSpacing: 0.8, fontWeight: '800' },
+  modalShade: { flex: 1, backgroundColor: '#193D2C88', justifyContent: Platform.OS === 'web' ? 'center' : 'flex-end', alignItems: 'center' }, formModal: { width: '100%', maxWidth: 760, maxHeight: '93%', borderTopLeftRadius: 23, borderTopRightRadius: 23, paddingHorizontal: 18, paddingTop: 15, paddingBottom: 20 }, modalCard: { width: '96%', maxWidth: 520, borderRadius: 20, padding: 17 }, modalHead: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }, modalTitle: { fontFamily: 'InstrumentSerif', fontSize: 30, fontWeight: '400' }, close: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, paddingTop: 12 }, action: { minHeight: 44, paddingHorizontal: 15, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, actionSmall: { minHeight: 44, paddingHorizontal: 11, borderRadius: 9 }, dateInput: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, dateChips: { flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' }, smallChip: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 7, minHeight: 44, justifyContent: 'center' }, twoFields: { flexDirection: 'row', gap: 9 }, reminderPill: { justifyContent: 'center' }, attachmentRow: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 9, marginTop: 7 }, detailHero: { padding: 15, borderRadius: 15 }, detailGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, marginTop: 17 }, detailText: { fontSize: 13, lineHeight: 19, marginTop: 7 }, detailActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 18 }, statusChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 10 }, label: { fontSize: 9, letterSpacing: 0.8, fontWeight: '800' },
 });

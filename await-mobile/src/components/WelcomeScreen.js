@@ -22,12 +22,12 @@ export default function WelcomeScreen({ onAuthenticated }) {
         <View style={[styles.copy, wide ? { flex: 1 } : styles.mobileCopy]}>
           <Text style={[editorial.eyebrow, styles.eyebrow]}>YOUR WAITING SPACE</Text>
           <Text accessibilityRole="header" style={[styles.title, { fontSize: wide ? 76 : 52, lineHeight: wide ? 80 : 56 }]}>Keep what’s waiting in view.</Text>
-          <Text style={styles.body}>Refunds, replies, repairs and applications. Give every open loop a place and a next step.</Text>
+          <Text style={styles.body}>Track what someone else owes you. Keep check-ins and contact history together, then draft a follow-up in a few taps.</Text>
           <View style={styles.actions}>
             <Pressable accessibilityRole="button" accessibilityLabel="Create account" onPress={() => setAuthMode('create')} style={styles.primary}><Text style={styles.primaryText}>Create account</Text></Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={() => setAuthMode('signin')} style={styles.secondary}><Text style={styles.secondaryText}>Sign in</Text></Pressable>
           </View>
-          <Text style={styles.privacy}>Private by design. Your list stays on this device.</Text>
+          <Text style={styles.privacy}>Local accounts and follow-ups stay on this device. Cloud sync is not connected.</Text>
           <InstallApp c={c} />
         </View>
         <View style={[styles.preview, wide ? { flex: 1 } : styles.mobilePreview]}>

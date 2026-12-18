@@ -38,3 +38,17 @@ These are short summaries of task instructions used during the work, not verbati
 ## Model record
 
 Codex thread metadata retrieved on 2026-12-13 reports model **`gpt-6-luna`** and reasoning effort **`high`** for this project conversation. This is thread-level selector state; the available history does not show per-turn changes. Image-generation tools still do not expose their underlying model identifiers. See the [evidence pack model record](evidence-pack.md#codex-and-model-record).
+
+## 2026-12-18 — capability outcomes
+
+| Capability | Outcome and evidence |
+| --- | --- |
+| Research | Official product documentation informed the [positioning comparison](problem-fit.md). [Study kit](outside-network-study.md) prepares human research without inventing findings. |
+| Browser testing | The [smoke test](../await-mobile/scripts/workflow-smoke.cjs) exposed a web date picker that rendered nothing. The browser date input and inline validation now work. [QA](qa-record.md) records the checks. |
+| Code and review | [Composer](../await-mobile/src/components/MessageComposer.js) and [backup rules](../await-mobile/src/lib/workspace-backup.js) add a local workflow and preserve conflicting records. [Review](review.md) records the accessibility fixes. |
+| Visual generation and capture | Earlier generated artwork is bundled locally, as recorded above. The [current screen captures](../README.md#screens) come from the actual exported app using fictional data. |
+| Security checks | The [secret scan](../await-mobile/scripts/secret-scan.cjs) and npm audit cover limited patterns and known dependency advisories. Six moderate advisories remain. No formal security audit is claimed. |
+| GitHub and CI | The [workflow](../.github/workflows/pages.yml) runs SDK checks, tests, lint, scoped type checking, security checks, web export and browser smoke before deploying. |
+| Native release planning | [Native checklist](native-device-checklist.md) and [release guide](native-release.md) distinguish JavaScript exports, signed builds and device observations. |
+
+Independent agent exploration was not used. The checks were batched in one workspace and their outputs reviewed directly.

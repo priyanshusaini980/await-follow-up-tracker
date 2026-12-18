@@ -34,3 +34,12 @@
 ## 2026-12-15 — Automated accessibility follow-up
 
 Axe-core reported no violations on five tested web screens after accessible-name and contrast changes. Five of five participants confirmed unaided create/find through observation or self-report. Full accessibility compliance and native OS notification delivery remain unverified. See the [criteria review](criteria-review-2026-12-15.md).
+
+## 2026-12-18 — interaction and accessibility review
+
+- The native date picker renders nothing on web. The form now exposes a labelled browser date input and the [workflow smoke](../await-mobile/scripts/workflow-smoke.cjs) changes it.
+- An empty title previously relied on a native alert. The form now shows an inline error on every platform.
+- The date control’s accessible name initially differed from its visible text. The name now includes the date and “Change”. The [axe audit](../await-mobile/scripts/a11y-audit.cjs) passed after the fix.
+- Reviewed the light and dark web screens, keyboard Settings activation, 200% CSS zoom at a 640px viewport, and the composer screenshot. Controls in the composer and form use at least 44px target height. Very narrow layouts below a 320px effective width can overflow.
+- Retained legacy examples are labelled as samples. New workspaces start empty. Existing local accounts are explicitly labelled as local, and web-only controls no longer offer a calendar action that requires native access.
+- Physical screen-reader navigation, device text scaling and native touch targets remain to be verified. Owner-reported earlier spot checks remain separate from the automated web results.

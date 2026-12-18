@@ -13,6 +13,10 @@ function localDayOffset(timestamp, days) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+function isLegacySampleId(id) {
+  return typeof id === 'string' && Object.prototype.hasOwnProperty.call(samples, id);
+}
+
 function isUntouchedSample(record) {
   const sample = record && Object.prototype.hasOwnProperty.call(samples, record.id) ? samples[record.id] : null;
   if (!sample || !Number.isFinite(record.createdAt)) return false;
@@ -34,4 +38,4 @@ function removeUntouchedSamples(records) {
   return records.filter(record => !isUntouchedSample(record));
 }
 
-module.exports = { isUntouchedSample, removeUntouchedSamples };
+module.exports = { isLegacySampleId, isUntouchedSample, removeUntouchedSamples };
