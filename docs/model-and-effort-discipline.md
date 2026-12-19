@@ -47,3 +47,7 @@ Use low effort for small copy edits, formatting, straightforward documentation a
 The historical snapshot in the [work ledger](codex-work-evidence-ledger.md) records 134 selected work turns, 3,092 model calls and approximately 441M tokens, with 113 high-effort and 21 low-effort turns. The high-effort skew is real. The record does not establish a task-by-task rationale for those historical settings.
 
 The current project thread reports `gpt-6-luna` and `high` in thread metadata. The session used that available setting for data safety, platform debugging and release checks, with related commands batched. No per-call token total, cost or changed effort selector was exposed for this session. Low effort above is a practice recommendation for future sessions, not a claim that it was selected here.
+
+## 2026-12-19 — judge-facing update
+
+The active thread metadata again reported `gpt-6-luna` with `high` effort. Architecture and storage safety, first-run behavior, browser debugging and release verification warranted the available setting. Copy and documentation changes were batched. A lower setting would suit those smaller tasks in a separate session. Per-call usage and cost were unavailable. [Work record](evidence-pack.md#2026-12-19--judge-first-repository-and-live-experience)

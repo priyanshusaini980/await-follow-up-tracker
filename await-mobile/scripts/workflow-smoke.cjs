@@ -2,7 +2,6 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '../dist');
 const base = '/await-follow-up-tracker/';
@@ -38,17 +37,27 @@ async function main() {
   try {
     await page.goto('http://127.0.0.1:' + server.address().port + base);
     const open = page.getByRole('button', { name: 'Open Await' });
-    await open.or(page.getByRole('button', { name: 'Create account' })).first().waitFor();
+    await open.or(page.getByRole('button', { name: 'Open local workspace' })).first().waitFor();
     if (await open.isVisible()) await open.click();
-    await page.getByRole('button', { name: 'Create account' }).click();
-    await page.getByLabel('Name', { exact: true }).fill('Example Person');
-    await page.getByLabel('Phone number').fill('2025550100');
-    await page.getByLabel('Email address').fill('example@example.invalid');
-    await page.getByLabel('Create a username').fill('exampleuser');
-    await page.getByLabel('Date of birth').fill('05222003');
-    await page.getByLabel('Set a password').fill(crypto.randomBytes(24).toString('hex'));
-    await page.getByRole('dialog').getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Open local workspace' }).click();
     await page.getByRole('button', { name: 'Add your first follow-up' }).waitFor({ timeout: 30000 });
+    await capture('first-run');
+    // Walk through the opt-in fictional sample without touching real records.
+    await page.getByRole('button', { name: 'Try a sample follow-up' }).click();
+    await page.getByText('Sample follow-up', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Save sample' }).click();
+    await page.getByRole('button', { name: 'Open sample details' }).click();
+    await page.getByText('Follow-up added', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Draft message' }).click();
+    await page.getByLabel('Follow-up message draft').waitFor();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByRole('button', { name: 'Open sample details' }).click();
+    await page.getByRole('button', { name: 'Mark resolved ✓' }).click();
+    await page.getByRole('button', { name: 'Open sample details' }).click();
+    await page.getByText('Marked as resolved', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await page.getByRole('button', { name: 'Delete follow-up' }).click();
+    await page.getByRole('button', { name: 'Add your first follow-up' }).waitFor();
     await page.getByRole('button', { name: 'Add your first follow-up' }).click();
     await page.getByRole('button', { name: 'Save follow-up' }).click();
     await page.getByText('Add a short title for this follow-up.').waitFor();
@@ -121,8 +130,25 @@ async function main() {
     await page.getByRole('button', { name: 'Delete', exact: true }).click();
     await page.getByRole('button', { name: 'Delete follow-up' }).click();
     if (await page.getByRole('button', { name: /Imported fictional record/ }).count()) throw new Error('Delete did not remove the record.');
+    // An existing local profile must not be bypassed by the account-free path.
+    const legacyContext = await browser.newContext();
+    try {
+      await legacyContext.addInitScript(() => {
+        localStorage.setItem('await.local-account.v1', JSON.stringify({
+          encryptedProfile: { version: 1 }, passwordHash: 'synthetic-test-placeholder',
+        }));
+      });
+      const legacyPage = await legacyContext.newPage();
+      await legacyPage.goto('http://127.0.0.1:' + server.address().port + base);
+      const legacyOpen = legacyPage.getByRole('button', { name: 'Open Await' });
+      await legacyOpen.or(legacyPage.getByRole('button', { name: 'Sign in on this device' })).first().waitFor();
+      if (await legacyOpen.isVisible()) await legacyOpen.click();
+      await legacyPage.getByRole('button', { name: 'Sign in on this device' }).click();
+      await legacyPage.getByLabel('Username').waitFor();
+      if (await legacyPage.getByRole('button', { name: 'Open local workspace' }).count()) throw new Error('Existing account was bypassed.');
+    } finally { await legacyContext.close(); }
     if (errors.length) throw new Error('Browser errors: ' + errors.join('; '));
-    console.log(JSON.stringify({ result: 'pass', create: true, composer: true, sentHistory: true, resolve: true, export: true, import: true, reload: true }));
+    console.log(JSON.stringify({ result: 'pass', sampleWalkthrough: true, existingAccountGuard: true, create: true, composer: true, sentHistory: true, resolve: true, export: true, import: true, reload: true }));
   } finally {
     await context.close(); await browser.close(); server.close();
   }

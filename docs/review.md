@@ -43,3 +43,9 @@ Axe-core reported no violations on five tested web screens after accessible-name
 - Reviewed the light and dark web screens, keyboard Settings activation, 200% CSS zoom at a 640px viewport, and the composer screenshot. Controls in the composer and form use at least 44px target height. Very narrow layouts below a 320px effective width can overflow.
 - Retained legacy examples are labelled as samples. New workspaces start empty. Existing local accounts are explicitly labelled as local, and web-only controls no longer offer a calendar action that requires native access.
 - Physical screen-reader navigation, device text scaling and native touch targets remain to be verified. Owner-reported earlier spot checks remain separate from the automated web results.
+
+## 2026-12-19 — first-run interaction review
+
+The welcome screen previously required six profile fields before a new visitor could explore the product. The [updated welcome screen](../await-mobile/src/components/WelcomeScreen.js) opens a local workspace without registration and retains sign-in for an existing local profile. A labelled sample on the empty dashboard guides the visitor through history, drafting and resolution.
+
+The [web audit](../await-mobile/scripts/a11y-audit.cjs) checked accessible names and contrast in light and dark views, keyboard activation, and 200% CSS zoom at 640px. The welcome actions use at least 46px height and the sample actions at least 44px. The [workflow test](../await-mobile/scripts/workflow-smoke.cjs) exercised the complete sample path. Web accessibility-tree and axe checks provide limited evidence. Physical screen-reader and touch testing on the new native build remain pending.

@@ -583,3 +583,13 @@ The [Android preview](native-build-record.md) finished as an internal APK. The A
 The [Android development build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/5b2c7506-ef43-4552-9678-25aae09420b6) finished at 08:25 UTC from [commit 86c98d5](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/86c98d5). EAS produced an internal APK. The development client uses Metro.
 
 The preview APK was downloaded from EAS into the owner's Downloads folder because its EAS artifact expires on 1 January. ZIP integrity and SHA-256 were checked. The [build record](native-build-record.md) contains the checksum and file name. Physical installation, notification delivery and native file handling remain pending in the [device run sheet](native-device-checklist.md). No device result is claimed.
+
+### 2026-12-19 — judge-first repository and live experience
+
+The organizer confirmed the original submitted pack is locked. The project was submitted on 17 December. The public repository and live app are the current improvement surfaces. This repository pack is supporting material.
+
+The [README](../README.md) now opens with the rubric, eight stages, model scope, limitations and current app captures. The [first-run flow](../await-mobile/src/components/WelcomeScreen.js) opens a new local workspace without registration. Existing local accounts retain a device sign-in path. The [sample walkthrough](../await-mobile/App.js) is opt-in, labelled, removable and does not schedule alerts.
+
+The [browser workflow](../await-mobile/scripts/workflow-smoke.cjs) passed the sample create, history, draft, resolve and delete path, existing-account guard, normal creation, composer, backup and reload. [QA](qa-record.md) records the 28 unit tests, accessibility and offline checks. [Review](review.md) records the web interaction check. Independent interviews and standalone device observations remain pending.
+
+Thread metadata reported `gpt-6-luna` and `high` on 19 December. The selector was unchanged for this work. Related checks were batched. Per-call tokens and cost were not exposed. [Model discipline](model-and-effort-discipline.md) records the task fit.

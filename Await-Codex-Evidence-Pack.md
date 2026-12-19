@@ -1,5 +1,7 @@
 # Await Codex Evidence Pack
 
+**Submission status, 19 December 2026** The project was submitted on 17 December. The organizer confirmed the original submitted evidence pack is locked. This repository copy is supporting material. The README and live app reflect subsequent improvements. [Release record](docs/release-readiness.md)
+
 ## Judge summary — 18 December 2026
 
 Await keeps track of what someone else owes you. A waiting record brings the next check-in, contact history and an editable follow-up draft together, across refunds, repairs, applications and replies.

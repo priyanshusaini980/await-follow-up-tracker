@@ -2,7 +2,6 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const { chromium } = require('playwright-core');
 const axe = require('axe-core');
 
@@ -46,20 +45,16 @@ async function main() {
   try {
     await page.goto('http://127.0.0.1:' + server.address().port + base);
     const open = page.getByRole('button', { name: 'Open Await' });
-    await open.or(page.getByRole('button', { name: 'Create account' })).first().waitFor();
+    await open.or(page.getByRole('button', { name: 'Open local workspace' })).first().waitFor();
     if (await open.isVisible()) await open.click();
-    await page.getByRole('button', { name: 'Create account' }).click();
-    await scan('Registration');
-    const password = crypto.randomBytes(24).toString('hex');
-    await page.getByLabel('Name', { exact: true }).fill('Test Person');
-    await page.getByLabel('Phone number').fill('2025550100');
-    await page.getByLabel('Email address').fill('test@example.invalid');
-    await page.getByLabel('Create a username').fill('audituser');
-    await page.getByLabel('Date of birth').fill('05222003');
-    await page.getByLabel('Set a password').fill(password);
-    await page.getByRole('dialog').getByRole('button', { name: 'Create account', exact: true }).click();
+    await scan('Welcome');
+    await page.getByRole('button', { name: 'Open local workspace' }).focus();
+    await page.keyboard.press('Enter');
     await page.getByRole('button', { name: 'Add your first follow-up' }).waitFor({ timeout: 30000 });
     await scan('Dashboard');
+    await page.getByRole('button', { name: 'Try a sample follow-up' }).click();
+    await scan('Sample form');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     await page.getByRole('button', { name: 'Add your first follow-up' }).click();
     await scan('New follow-up');
     await page.getByLabel('What are you waiting on?').fill('Fictional audit item');
@@ -80,6 +75,9 @@ async function main() {
     await page.keyboard.press('Enter');
     await page.getByText('Backup and restore', { exact: true }).waitFor();
     await scan('Settings');
+    await page.getByRole('button', { name: /Build challenge evidence/ }).click();
+    await scan('Challenge evidence');
+    await page.getByRole('button', { name: /Build challenge evidence/ }).click();
     await page.getByRole('switch', { name: 'Dark appearance' }).click();
     await page.getByRole('button', { name: 'Dashboard tab' }).click();
     await scan('Dark dashboard');

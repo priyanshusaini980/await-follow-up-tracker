@@ -2,7 +2,6 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const os = require('node:os');
 const { chromium } = require('playwright-core');
 
@@ -42,7 +41,7 @@ async function main() {
     const url = 'http://127.0.0.1:' + server.address().port + base;
     await page.goto(url);
     const open = page.getByRole('button', { name: 'Open Await' });
-    await open.or(page.getByRole('button', { name: 'Create account' })).first().waitFor();
+    await open.or(page.getByRole('button', { name: 'Open local workspace' })).first().waitFor();
     if (await open.isVisible()) await open.click();
     // Existing data must migrate without being discarded.
     await page.waitForFunction(async () => {
@@ -59,14 +58,7 @@ async function main() {
       db.close();
       return value && JSON.parse(value)[0] === 'Legacy category' && localStorage.getItem('await.categories.v1') === null;
     });
-    await page.getByRole('button', { name: 'Create account' }).click();
-    await page.getByLabel('Name', { exact: true }).fill('Test Person');
-    await page.getByLabel('Phone number').fill('2025550100');
-    await page.getByLabel('Email address').fill('test@example.invalid');
-    await page.getByLabel('Create a username').fill('offlineaudit');
-    await page.getByLabel('Date of birth').fill('05222003');
-    await page.getByLabel('Set a password').fill(crypto.randomBytes(24).toString('hex'));
-    await page.getByRole('dialog').getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Open local workspace' }).click();
     await page.getByRole('button', { name: 'Add your first follow-up' }).click();
     await page.getByLabel('What are you waiting on?').fill('Fictional offline check');
     await page.getByRole('button', { name: 'Save follow-up' }).click();

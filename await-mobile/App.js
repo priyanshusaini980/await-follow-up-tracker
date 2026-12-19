@@ -108,6 +108,7 @@ function AwaitApp({ initialTab }) {
   const [reminders, setReminders] = useState(true);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [sampleDraft, setSampleDraft] = useState(null);
   const [selected, setSelected] = useState(null);
   const [draftItem, setDraftItem] = useState(null);
   const [pendingBackup, setPendingBackup] = useState(null);
@@ -160,7 +161,7 @@ function AwaitApp({ initialTab }) {
   useEffect(() => { if (loaded) Storage.setItem(CATEGORY_KEY, JSON.stringify(categories)).catch(() => {}); }, [categories, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(PREFERENCES_KEY, JSON.stringify({ dark, reminders, themeVersion: appearance.THEME_VERSION })).catch(() => {}); }, [dark, reminders, loaded]);
   async function continueLocally() {
-    await Storage.setItem(ONBOARDING_KEY, 'true').catch(() => {});
+    await Storage.setItem(ONBOARDING_KEY, 'true');
     setHasEntered(true);
   }
   async function deleteAccountAndWorkspace() {
@@ -219,7 +220,7 @@ function AwaitApp({ initialTab }) {
     } catch { showToast('Could not cancel the device reminder. Check notification settings.'); }
   }
   async function scheduleReminder(item, force = false) {
-    if (Platform.OS === 'web') return false;
+    if (Platform.OS === 'web' || item.isSample) return false;
     try {
       const result = await remindersController.schedule(item, reminders || force);
       if (result === 'denied') {
@@ -229,13 +230,22 @@ function AwaitApp({ initialTab }) {
       return result === 'scheduled';
     } catch { showToast('Follow-up saved, but the device reminder could not be scheduled. Check notification permission and try again.'); return false; }
   }
-  function startNew() { setEditing(null); setFormOpen(true); }
-  function startEdit(item) { setSelected(null); setEditing(item); setFormOpen(true); }
+  function startNew() { setEditing(null); setSampleDraft(null); setFormOpen(true); }
+  function startSample() {
+    setEditing(null);
+    setSampleDraft({
+      title: 'Laptop repair estimate', category: 'Repair', contact: 'Example repair shop',
+      notes: 'The shop promised an estimate before ordering the part.',
+      dueDate: addDays(dateOnly(), 3), lastContact: dateOnly(), progress: 10, repeatDays: 0,
+    });
+    setFormOpen(true);
+  }
+  function startEdit(item) { setSelected(null); setSampleDraft(null); setEditing(item); setFormOpen(true); }
   function saveRecord(value) {
     const existing = editing;
-    const item = { ...value, id: existing?.id || uid(), createdAt: existing?.createdAt || Date.now(), events: addEvent({ events: existing?.events || [] }, existing ? 'Details updated' : 'Follow-up added').events };
+    const item = { ...value, ...(existing?.isSample || sampleDraft ? { isSample: true } : {}), id: existing?.id || uid(), createdAt: existing?.createdAt || Date.now(), events: addEvent({ events: existing?.events || [] }, existing ? 'Details updated' : 'Follow-up added').events };
     setRecords(prev => existing ? prev.map(x => x.id === existing.id ? item : x) : [item, ...prev]);
-    setFormOpen(false); setEditing(null);
+    setFormOpen(false); setEditing(null); setSampleDraft(null);
     const checkInDate = prettyDate(item.dueDate, { month: 'short', day: 'numeric', year: 'numeric' });
     const reminderScheduled = scheduleReminder(item);
     showToast(existing ? `Follow-up updated · next check-in ${checkInDate}` : 'Follow-up saved');
@@ -371,7 +381,7 @@ function AwaitApp({ initialTab }) {
     return <Pressable accessibilityRole="button" onPress={() => setSelected(item)} style={({ pressed }) => [cardStyle, styles.recordCard, { opacity: pressed ? 0.84 : 1 }]}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.recordIcon, { backgroundColor: c.accentSoft }]}><Text style={{ color: c.accent, fontSize: 18, fontWeight: '700' }}>{ICONS[item.category] || '◌'}</Text></View>
       <View style={{ flex: 1, gap: 5 }}>
-        <Text numberOfLines={1} style={[styles.recordTitle, { color: c.ink }]}>{item.title}{legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text>
+        <Text numberOfLines={1} style={[styles.recordTitle, { color: c.ink }]}>{item.title}{item.isSample || legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text>
         <Text numberOfLines={1} style={[styles.recordMeta, { color: c.muted }]}>{item.contact || item.category}{item.lastContact ? ` · Last contact ${prettyDate(item.lastContact)}` : ''}</Text>
         <View style={styles.recordFooter}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Text style={[styles.recordMeta, { color: c.muted }]}>{item.category} · {item.progress || 0}%</Text></View>
       </View>
@@ -383,6 +393,7 @@ function AwaitApp({ initialTab }) {
     const overdue = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) < 0).length;
     const today = records.filter(r => r.status !== 'done' && daysAway(r.dueDate) === 0).length;
     const next = records.filter(r => r.status !== 'done').sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 3);
+    const sample = records.find(r => r.isSample);
     return <>
       <PageHeading c={c} eyebrow="YOUR WORKSPACE" title="Dashboard" />
       <View style={styles.summary}>
@@ -408,8 +419,8 @@ function AwaitApp({ initialTab }) {
         </View>
       </View>
       <View style={{ marginTop: 30 }}>
-        {records.length === 0 ? <EmptyPanel c={c} title="A clean slate." action={<View style={{ marginTop: 10 }}><PillButton c={c} label="Add your first follow-up" onPress={startNew} /></View>}>
-          Add the first thing you’re waiting on: a refund, a reply, a repair. Await keeps track of the date so you don’t have to.
+        {records.length === 0 ? <EmptyPanel c={c} title="Start your first follow-up." action={<View style={{ marginTop: 10, gap: 8, alignItems: 'flex-start' }}><PillButton c={c} label="Add your first follow-up" onPress={startNew} /><Action c={c} label="Try a sample follow-up" outline onPress={startSample} /></View>}>
+          Add a real wait or try a fictional repair example. Open its history and mark it resolved to see the full flow.
         </EmptyPanel> : <View style={{ gap: 16 }}>
           <PillButton c={c} label="New follow-up" onPress={startNew} />
           <View style={styles.dashboardSectionHead}>
@@ -420,6 +431,11 @@ function AwaitApp({ initialTab }) {
           </View>
           {next.length ? <View style={{ gap: 10 }}>{next.map(item => <View key={item.id}>{recordCard(item)}</View>)}</View>
             : <EmptyPanel c={c} title="All caught up.">Your resolved follow-ups are available in Trackers.</EmptyPanel>}
+        </View>}
+        {sample && <View style={[styles.infoBox, { backgroundColor: c.accentSoft, marginTop: 16, gap: 8 }]}>
+          <Text accessibilityRole="header" style={{ color: c.ink, fontWeight: '700' }}>Sample walkthrough</Text>
+          <Text style={{ color: c.muted }}>{sample.status === 'done' ? 'Open the sample to review its history. You can delete it from the details.' : 'Open the sample, review its history, try a draft message, then mark it resolved. Samples do not schedule alerts.'}</Text>
+          <Action c={c} outline label="Open sample details" onPress={() => setSelected(sample)} />
         </View>}
       </View>
     </>;
@@ -485,14 +501,14 @@ function AwaitApp({ initialTab }) {
   function SettingsScreen() {
     const integration = (name, detail) => <View key={name} style={[styles.integrationRow, { borderBottomColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>{name}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{detail}</Text></View><Tag bg={name === 'Local message composer' ? c.greenSoft : c.amberSoft} color={name === 'Local message composer' ? c.green : c.amber}>{name === 'Local message composer' ? 'Available' : 'Not connected'}</Tag></View>;
     const stages = [
-      { name: 'Understand', status: 'Target met', detail: 'Five adult short-form interviews and a synthesis are logged. The owner-network sample is exploratory; an outside-network comparison is also recorded.' },
+      { name: 'Understand', status: 'Evidence logged', detail: 'Five interviews came through the owner’s network. One outside-network comparison was reported. New independent interviews remain pending.' },
       { name: 'Plan', status: 'Feedback logged', detail: 'The dated roadmap and success targets are recorded. Two reviewers gave brief feedback; one flagged inconsistent web and mobile reminders. The app labels reminders as mobile-only.' },
-      { name: 'Build', status: 'Built', detail: 'The local-first tracker supports capture, search, contact history, message drafts, resolution, recurrence and JSON backup. The installable web app stores records in IndexedDB and caches its app files for offline use.' },
-      { name: 'Test', status: 'Tested', detail: '28 automated tests, lint, browser workflow and offline restart checks passed. Five of five participants confirmed unaided create/find, with one observed and four self-reported sessions. Native checks were reported in Expo Go.' },
+      { name: 'Build', status: 'Built', detail: 'The local-first tracker supports capture, search, contact history, editable message drafts, resolution, recurrence and JSON backup. The web app stores records in IndexedDB and caches its app files for offline use.' },
+      { name: 'Test', status: 'Tested', detail: '28 automated tests, lint, browser workflow and offline restart checks passed. One create/find session was observed and four were participant-reported. Native checks were reported in Expo Go.' },
       { name: 'Review', status: 'Reviewed', detail: 'Desk, keyboard and owner-reported screen-reader spot checks are recorded. Reviewer feedback informed platform-specific reminder copy; Formal accessibility certification is outside the challenge scope.' },
       { name: 'Document', status: 'Evidence complete', detail: 'GitHub documents setup, offline installation, local data, privacy, QA and release checks. The documentation review links the latest changes and records verification limits.' },
       { name: 'Ship', status: 'Live web', detail: 'Public source and GitHub Pages release are deployed; the live home screen was opened in a clean browser.' },
-      { name: 'Automate', status: 'Delivery reported', detail: 'The owner reported receiving the morning QA alert on both iPhone and Android in Expo Go. Reminders were set for 9 AM. Queue checks and recurring occurrences were also reported. Disable/re-enable and standalone builds remain open.' },
+      { name: 'Automate', status: 'Delivery reported', detail: 'The owner reported receiving 9 AM QA alerts on both phones in Expo Go. Android preview and development APKs were built. Standalone device delivery and disable/re-enable checks remain pending.' },
     ];
     return <><PageHeading c={c} eyebrow="YOUR WORKSPACE" title="Settings" subtitle="Make Await feel like yours." />
       <InstallApp c={c} />
@@ -512,7 +528,7 @@ function AwaitApp({ initialTab }) {
         <Text style={{ color: c.muted, marginTop: 4 }}>Review the project’s lifecycle and submission notes.</Text>
       </Pressable>
       {challengeExpanded && <>
-      <View style={[cardStyle, styles.settingsCard, { marginBottom: 14, borderColor: c.accent, borderWidth: 1 }]}><Text style={[styles.overline, { color: c.accent }]}>THE 1-MONTH BUILD CHALLENGE</Text><Text style={[styles.sectionTitle, { color: c.ink, marginTop: 7 }]}>Build evidence as you build the product</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5, lineHeight: 17 }]}>The brief asks for all eight lifecycle stages, a public GitHub repo with commit history and AGENTS.md, a Codex evidence pack, and a runnable release. The web release and 3–5 interview target are complete. Two reviewers responded. Five of five usability participants reported or demonstrated unaided create/find. The live web release satisfies the runnable-release requirement.</Text><View style={{ marginTop: 17, gap: 12 }}>{stages.map((stage, i) => { const active = ['Minimum met', 'Target met', 'Drafted', 'Built', 'Web checked', 'Web + iOS smoke', 'Reviewed', 'Updated', 'Live web', 'Implemented', 'Delivery reported', 'Feedback logged', 'Tested', 'Evidence complete'].includes(stage.status); return <View key={stage.name} style={styles.challengeStage}><View style={[styles.challengeMarker, { backgroundColor: active ? c.accent : c.line }]}><Text style={{ color: active ? '#fff' : c.muted, fontSize: 10, fontWeight: '800' }}>{i + 1}</Text></View><View style={{ flex: 1 }}><View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><Text style={{ color: c.ink, fontWeight: '700', fontSize: 12 }}>{stage.name}</Text><Tag bg={active ? c.greenSoft : c.subCard} color={active ? c.green : c.muted}>{stage.status}</Tag></View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{stage.detail}</Text></View></View>; })}</View><View style={[styles.challengeRubric, { backgroundColor: c.subCard, borderColor: c.line }]}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '800', marginBottom: 8 }}>Judging rubric · 100 points</Text>{[['Lifecycle coverage and depth', '30', 'Evidence complete', c.green], ['Codex capability use and fit', '25', 'Evidence complete', c.green], ['Model and reasoning-effort discipline', '20', 'Evidence complete', c.green], ['Working result and engineering craft', '15', 'Web evidence documented', c.green], ['Problem worth solving and originality', '10', 'Evidence documented', c.green]].map(([label, score, evidenceStatus, statusColor]) => <View key={label} style={[styles.rubricRow, { borderTopColor: c.line }]}><Text style={[styles.recordMeta, { color: c.muted, flex: 1 }]}>{label}{evidenceStatus ? <Text style={{ color: statusColor, fontWeight: '700' }}> · {evidenceStatus}</Text> : null}</Text><Text style={{ color: c.ink, fontSize: 11, fontWeight: '800' }}>{score}</Text></View>)}</View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 10 }]}>All eight lifecycle stages have linked evidence and recorded decisions. Research and native test limitations remain documented. Rubric values are category weights, not awarded scores. Prizes shown in the brief: ₹3,00,000 · ₹2,00,000 · ₹1,00,000.</Text><Pressable accessibilityRole="link" accessibilityLabel="Read lifecycle coverage evidence" onPress={() => Linking.openURL('https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/lifecycle-coverage.md').catch(() => showToast('Could not open lifecycle evidence'))} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={{ color: c.accent, fontWeight: '700' }}>Read lifecycle coverage evidence ›</Text></Pressable><Pressable accessibilityRole="link" accessibilityLabel="Read documentation evidence" onPress={() => Linking.openURL('https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/documentation-completion.md').catch(() => showToast('Could not open documentation evidence'))} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={{ color: c.accent, fontWeight: '700' }}>Read documentation evidence ›</Text></Pressable></View>
+      <View style={[cardStyle, styles.settingsCard, { marginBottom: 14, borderColor: c.accent, borderWidth: 1 }]}><Text style={[styles.overline, { color: c.accent }]}>THE 1-MONTH BUILD CHALLENGE</Text><Text style={[styles.sectionTitle, { color: c.ink, marginTop: 7 }]}>Build evidence as you build the product</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5, lineHeight: 17 }]}>The project was submitted on 17 December 2026. The organizer confirmed the original submitted evidence pack is locked. The public repository and live app have been improved since submission. Five owner-network interviews and one observed plus four reported create/find sessions are recorded. Independent research and standalone device checks remain pending.</Text><View style={{ marginTop: 17, gap: 12 }}>{stages.map((stage, i) => { const active = ['Minimum met', 'Target met', 'Evidence logged', 'Drafted', 'Built', 'Web checked', 'Web + iOS smoke', 'Reviewed', 'Updated', 'Live web', 'Implemented', 'Delivery reported', 'Feedback logged', 'Tested', 'Evidence complete'].includes(stage.status); return <View key={stage.name} style={styles.challengeStage}><View style={[styles.challengeMarker, { backgroundColor: active ? c.accent : c.line }]}><Text style={{ color: active ? '#fff' : c.muted, fontSize: 10, fontWeight: '800' }}>{i + 1}</Text></View><View style={{ flex: 1 }}><View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><Text style={{ color: c.ink, fontWeight: '700', fontSize: 12 }}>{stage.name}</Text><Tag bg={active ? c.greenSoft : c.subCard} color={active ? c.green : c.muted}>{stage.status}</Tag></View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{stage.detail}</Text></View></View>; })}</View><View style={[styles.challengeRubric, { backgroundColor: c.subCard, borderColor: c.line }]}><Text style={{ color: c.ink, fontSize: 12, fontWeight: '800', marginBottom: 8 }}>Judging rubric · 100 points</Text>{[['Lifecycle coverage and depth', '30', 'Evidence complete', c.green], ['Codex capability use and fit', '25', 'Evidence complete', c.green], ['Model and reasoning-effort discipline', '20', 'Evidence complete', c.green], ['Working result and engineering craft', '15', 'Web evidence documented', c.green], ['Problem worth solving and originality', '10', 'Evidence documented', c.green]].map(([label, score, evidenceStatus, statusColor]) => <View key={label} style={[styles.rubricRow, { borderTopColor: c.line }]}><Text style={[styles.recordMeta, { color: c.muted, flex: 1 }]}>{label}{evidenceStatus ? <Text style={{ color: statusColor, fontWeight: '700' }}> · {evidenceStatus}</Text> : null}</Text><Text style={{ color: c.ink, fontSize: 11, fontWeight: '800' }}>{score}</Text></View>)}</View><Text style={[styles.recordMeta, { color: c.muted, marginTop: 10 }]}>All eight lifecycle stages have linked evidence and recorded decisions. Research and native test limitations remain documented. Rubric values are category weights, not awarded scores. Prizes shown in the brief: ₹3,00,000 · ₹2,00,000 · ₹1,00,000.</Text><Pressable accessibilityRole="link" accessibilityLabel="Read lifecycle coverage evidence" onPress={() => Linking.openURL('https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/lifecycle-coverage.md').catch(() => showToast('Could not open lifecycle evidence'))} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={{ color: c.accent, fontWeight: '700' }}>Read lifecycle coverage evidence ›</Text></Pressable><Pressable accessibilityRole="link" accessibilityLabel="Read judge summary" onPress={() => Linking.openURL('https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/docs/submission-summary.md').catch(() => showToast('Could not open judge summary'))} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={{ color: c.accent, fontWeight: '700' }}>Read judge summary ›</Text></Pressable></View>
       </>}
       <View style={[cardStyle, styles.settingsCard]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 8 }]}>Preferences</Text><View style={styles.settingRow}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Dark appearance</Text><Text style={[styles.recordMeta, { color: c.muted }]}>Switch between light and dark</Text></View><Switch accessibilityLabel="Dark appearance" value={dark} onValueChange={setDark} trackColor={{ true: c.accent }} /></View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Local reminders</Text><Text style={[styles.recordMeta, { color: c.muted }]}>{Platform.OS === 'web' ? '9:00 AM device alerts are available in the iOS and Android app.' : 'Notify at 9:00 AM on the follow-up date'}</Text></View>{Platform.OS === 'web' ? <Tag bg={c.amberSoft} color={c.amber}>Mobile only</Tag> : <Switch accessibilityLabel="Local reminders" accessibilityHint="Schedules device alerts at 9 AM for open follow-ups." value={reminders} onValueChange={value => { setReminders(value); if (value) records.filter(r => r.status !== 'done').forEach(r => scheduleReminder(r, true)); else records.forEach(r => cancelReminder(r.id)); }} trackColor={{ true: c.accent }} />}</View><View style={[styles.settingRow, { borderTopWidth: 1, borderTopColor: c.line }]}><View style={{ flex: 1 }}><Text style={{ color: c.ink, fontWeight: '700' }}>Language</Text><Text style={[styles.recordMeta, { color: c.muted }]}>English · more languages need localization</Text></View><Text style={{ color: c.accent, fontWeight: '700' }}>EN</Text></View></View>
       <View style={[cardStyle, styles.settingsCard, { marginTop: 14 }]}><Text style={[styles.sectionTitle, { color: c.ink, marginBottom: 10 }]}>Categories</Text><View style={styles.categoryWrap}>{categories.map(x => <Tag key={x} bg={c.accentSoft} color={c.accent}>{x}</Tag>)}</View><View style={{ flexDirection: 'row', gap: 8, marginTop: 13 }}><TextInput accessibilityLabel="New category name" value={newCat} onChangeText={setNewCat} placeholder="Add a category" placeholderTextColor={c.muted} style={[fieldStyle, { flex: 1, minHeight: 43 }]} /><Action label="Add" small c={c} onPress={() => { addCategory(newCat); setNewCat(''); }} /></View></View>
@@ -527,7 +543,7 @@ function AwaitApp({ initialTab }) {
         <Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>See where your local data lives.</Text>
         {privacyExpanded && <Text style={{ color: c.ink, marginTop: 8 }}>{Platform.OS === 'web' ? 'Follow-ups are stored in this browser’s IndexedDB.' : 'Follow-ups are stored in SQLite on this device.'} Local accounts do not sync. Export a private backup before clearing storage. Follow-up records and backups are not encrypted by Await.</Text>}
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Delete local account and data" onPress={() => setDeleteOpen(true)} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.red, fontWeight: '800' }}>Delete account and local data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Permanently remove this installation’s account and follow-ups.</Text></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Delete local data" onPress={() => setDeleteOpen(true)} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.red, fontWeight: '800' }}>Delete local data</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 4 }]}>Permanently remove follow-ups, preferences and any local profile.</Text></Pressable>
       <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://priyanshusaini980.github.io/await-follow-up-tracker/privacy.html').catch(() => showToast('Could not open privacy policy'))} style={[styles.infoBox, { backgroundColor: c.subCard, marginTop: 12 }]}><Text style={{ color: c.ink, fontWeight: '800' }}>Privacy policy ↗</Text></Pressable>
     </>;
   }
@@ -548,7 +564,7 @@ function AwaitApp({ initialTab }) {
       setStartupDismissed(true);
     }}
   />;
-  if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onAuthenticated={async result => { await continueLocally(); showToast(result?.created ? 'Account created. You’re signed in.' : 'Signed in successfully.'); }} /></>;
+  if (!hasEntered) return <><StatusBar style="dark" /><WelcomeScreen onContinue={continueLocally} onAuthenticated={async () => { await continueLocally(); showToast('Signed in on this device.'); }} /></>;
 
   return <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: c.bg }]}><StatusBar style={dark ? 'light' : 'dark'} />
     <View style={[styles.topbar, { backgroundColor: c.card, borderBottomColor: c.line }]}>
@@ -592,8 +608,8 @@ function AwaitApp({ initialTab }) {
     </Modal>
     <Modal visible={deleteOpen} transparent animationType="fade" onRequestClose={() => { if (!deleting) setDeleteOpen(false); }}>
       <View style={styles.modalShade}><View style={[styles.modalCard, { backgroundColor: c.card }]}>
-        <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Delete account and data?</Text>
-        <Text style={[styles.recordMeta, { color: c.muted, marginTop: 8 }]}>This permanently removes your local profile, follow-ups and preferences from this installation. Calendar events and original files remain where you saved them.</Text>
+        <Text accessibilityRole="header" style={[styles.modalTitle, { color: c.ink }]}>Delete local data?</Text>
+        <Text style={[styles.recordMeta, { color: c.muted, marginTop: 8 }]}>This permanently removes follow-ups, preferences and any local profile from this installation. Calendar events and original files remain where you saved them.</Text>
         {!!deleteError && <Text accessibilityRole="alert" style={{ color: c.red, marginTop: 8 }}>{deleteError}</Text>}
         <View style={styles.modalActions}>
           <Action label="Cancel" outline c={c} onPress={() => { if (!deleting) setDeleteOpen(false); }} />
@@ -601,7 +617,7 @@ function AwaitApp({ initialTab }) {
         </View>
       </View></View>
     </Modal>
-    <ItemForm key={formOpen ? (editing?.id || 'new') : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); }} initial={editing} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
+    <ItemForm key={formOpen ? (editing?.id || (sampleDraft ? 'sample' : 'new')) : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); setSampleDraft(null); }} initial={editing || sampleDraft} isEditing={!!editing} isSample={!!sampleDraft || !!editing?.isSample} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
     <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} onLogContact={logContact} onAttachmentError={() => showToast('Could not open this attachment')} />
     <Modal visible={!!contactItem} transparent animationType="slide" onRequestClose={() => setContactItem(null)}>
       <View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}>
@@ -628,12 +644,12 @@ function AwaitApp({ initialTab }) {
 
 function ModalHeader({ title, subtitle, c, onClose }) { return <View style={styles.modalHead}><View style={{ flex: 1 }}><Text style={[styles.modalTitle, { color: c.ink }]}>{title}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 3 }]}>{subtitle}</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Close dialog" onPress={onClose} style={[styles.close, { backgroundColor: c.subCard }]}><Text style={{ color: c.muted, fontSize: 22 }}>×</Text></Pressable></View>; }
 
-function ItemForm({ visible, onClose, initial, categories, c, fieldStyle, onSave, attachDocument, attachScreenshot }) {
+function ItemForm({ visible, onClose, initial, isEditing, isSample, categories, c, fieldStyle, onSave, attachDocument, attachScreenshot }) {
   const [title, setTitle] = useState(initial?.title || ''); const [category, setCategory] = useState(initial?.category || 'Other'); const [contact, setContact] = useState(initial?.contact || ''); const [notes, setNotes] = useState(initial?.notes || ''); const [dueDate, setDueDate] = useState(initial?.dueDate || addDays(dateOnly(), 3)); const [lastContact, setLastContact] = useState(initial?.lastContact || ''); const [progress, setProgress] = useState(String(initial?.progress || 10)); const [repeatDays, setRepeatDays] = useState(String(initial?.repeatDays || 0)); const [attachments, setAttachments] = useState(initial?.attachments || []); const [showDate, setShowDate] = useState(false); const [dateValue, setDateValue] = useState(new Date(`${initial?.dueDate || addDays(dateOnly(), 3)}T12:00:00`));
   const [formError, setFormError] = useState('');
   const addFile = async fn => { const file = await fn(); if (file) setAttachments(prev => [...prev, file]); };
   function submit() { if (!title.trim()) { setFormError('Add a short title for this follow-up.'); return; } onSave({ title: title.trim(), category, contact: contact.trim(), notes: notes.trim(), dueDate, lastContact, progress: Math.max(0, Math.min(100, Number(progress) || 0)), repeatDays: Math.max(0, Number(repeatDays) || 0), attachments, status: initial?.status || 'waiting' }); }
-  return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title={initial ? 'Edit follow-up' : 'New follow-up'} subtitle="Capture what’s pending and decide when to check in." c={c} onClose={onClose} /><ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 16 }}>
+  return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title={isSample ? (isEditing ? 'Edit sample follow-up' : 'Sample follow-up') : (isEditing ? 'Edit follow-up' : 'New follow-up')} subtitle={isSample ? 'Fictional example. Save it to explore history and resolution. Samples do not schedule alerts.' : 'Capture what’s pending and decide when to check in.'} c={c} onClose={onClose} /><ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 16 }}>
     <FormField label="What are you waiting on? *" c={c}><TextInput value={title} onChangeText={value => { setTitle(value); if (value.trim()) setFormError(''); }} placeholder="e.g. Refund for duplicate payment" placeholderTextColor={c.muted} style={fieldStyle} maxLength={90} />{!!formError && <Text accessibilityRole="alert" style={{ color: c.red }}>{formError}</Text>}</FormField>
     <FormField label="Category" c={c}><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>{categories.map(x => <Pressable key={x} accessibilityRole="button" accessibilityLabel={`Category: ${x}`} accessibilityState={{ selected: category === x }} onPress={() => setCategory(x)} style={[styles.chip, { borderColor: category === x ? c.accent : c.line, backgroundColor: category === x ? c.accentSoft : c.card }]}><Text style={{ color: category === x ? c.accent : c.muted, fontWeight: '700', fontSize: 12 }}>{x}</Text></Pressable>)}</ScrollView></FormField>
     <FormField label="Person or organization" c={c}><TextInput value={contact} onChangeText={setContact} placeholder="e.g. Support team, recruiter, repair shop" placeholderTextColor={c.muted} style={fieldStyle} /></FormField>
@@ -642,7 +658,7 @@ function ItemForm({ visible, onClose, initial, categories, c, fieldStyle, onSave
     <FormField label="Context or reference" c={c}><TextInput value={notes} onChangeText={setNotes} placeholder="What was promised? Any useful reference number?" placeholderTextColor={c.muted} multiline textAlignVertical="top" style={[fieldStyle, { minHeight: 78 }]} maxLength={350} /></FormField>
     <View style={styles.twoFields}><View style={{ flex: 1 }}><FormField label="Repeat after (days)" c={c}><TextInput value={repeatDays} onChangeText={setRepeatDays} keyboardType="number-pad" placeholder="0 = no repeat" placeholderTextColor={c.muted} style={fieldStyle} /></FormField></View><View style={{ flex: 1 }}><FormField label="Reminder" c={c}><View style={[fieldStyle, styles.reminderPill]}><Text style={{ color: c.green, fontWeight: '800' }}> {Platform.OS === 'web' ? 'Date only on web' : '◷  9:00 AM local'}</Text></View></FormField></View></View>
     <FormField label="Documents & screenshots" c={c}><View style={{ flexDirection: 'row', gap: 8 }}><Action label="＋ Document" outline small c={c} onPress={() => addFile(attachDocument)} /><Action label="＋ Screenshot" outline small c={c} onPress={() => addFile(attachScreenshot)} /></View>{attachments.map((file, i) => <View key={`${file.name}-${i}`} style={[styles.attachmentRow, { backgroundColor: c.subCard }]}><Text style={{ color: c.accent }}>{file.kind === 'image' ? '▧' : '▤'}</Text><Text numberOfLines={1} style={{ flex: 1, color: c.ink, fontSize: 12 }}>{file.name}</Text><Pressable accessibilityRole="button" accessibilityLabel={`Remove attachment: ${file.name}`} accessibilityHint="Removes this file from the follow-up." onPress={() => setAttachments(prev => prev.filter((_, j) => j !== i))} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c.red, fontSize: 18 }}>×</Text></Pressable></View>)}</FormField>
-    </ScrollView><View style={styles.modalActions}><Action label="Cancel" outline c={c} onPress={onClose} /><Action label={initial ? 'Save changes' : 'Save follow-up'} c={c} onPress={submit} /></View></KeyboardAvoidingView></View></Modal>;
+    </ScrollView><View style={styles.modalActions}><Action label="Cancel" outline c={c} onPress={onClose} /><Action label={isEditing ? 'Save changes' : isSample ? 'Save sample' : 'Save follow-up'} c={c} onPress={submit} /></View></KeyboardAvoidingView></View></Modal>;
 }
 
 function FormField({ label, children, c }) {
@@ -659,9 +675,9 @@ function DetailsModal({ item, onClose, c, dueText, onEdit, onDraft, onComplete, 
   if (!item) return null;
   const due = dueText(item);
   return <Modal visible={!!item} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalShade}><View style={[styles.formModal, { backgroundColor: c.card }]}><ModalHeader title="Follow-up details" subtitle="Your next step, all in one place." c={c} onClose={onClose} /><ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
-    <View style={[styles.detailHero, { backgroundColor: c.accentSoft }]}><Text style={[styles.overline, { color: c.accent }]}>{item.category.toUpperCase()}</Text><Text style={[styles.pageTitle, { color: c.ink, marginTop: 5 }]}>{item.title}{legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>{item.contact || 'No contact added'}</Text><View style={{ marginTop: 12, flexDirection: 'row', gap: 7 }}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Tag bg={c.card} color={c.muted}>{item.progress || 0}% progress</Tag></View></View>
+    <View style={[styles.detailHero, { backgroundColor: c.accentSoft }]}><Text style={[styles.overline, { color: c.accent }]}>{item.category.toUpperCase()}</Text><Text style={[styles.pageTitle, { color: c.ink, marginTop: 5 }]}>{item.title}{item.isSample || legacySamples.isLegacySampleId(item.id) ? ' · Sample' : ''}</Text><Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>{item.contact || 'No contact added'}</Text><View style={{ marginTop: 12, flexDirection: 'row', gap: 7 }}><Tag bg={due.bg} color={due.color}>{due.text}</Tag><Tag bg={c.card} color={c.muted}>{item.progress || 0}% progress</Tag></View></View>
     <View style={styles.detailGrid}><DetailCell label="NEXT CHECK-IN" value={prettyDate(item.dueDate, { month: 'long', day: 'numeric', year: 'numeric' })} c={c} /><DetailCell label="LAST CONTACT" value={prettyDate(item.lastContact)} c={c} /><DetailCell label="STATUS" value={item.status === 'follow-up' ? 'Needs follow-up' : item.status === 'done' ? 'Resolved' : 'Waiting'} c={c} /><DetailCell label="REPEAT" value={item.repeatDays ? `Every ${item.repeatDays} days` : 'No repeat'} c={c} /></View>
-    <DeviceReminderCheck key={item.id} itemId={item.id} c={c} waitForIdle={remindersController.waitForIdle} />
+    {!item.isSample && <DeviceReminderCheck key={item.id} itemId={item.id} c={c} waitForIdle={remindersController.waitForIdle} />}
     {item.notes ? <View style={{ marginTop: 18 }}><Label c={c}>CONTEXT</Label><Text style={[styles.detailText, { color: c.ink }]}>{item.notes}</Text></View> : null}
     {item.attachments?.length ? <View style={{ marginTop: 18 }}><Label c={c}>ATTACHMENTS</Label>{item.attachments.map((f, i) => (f.dataUrl || (Platform.OS !== 'web' && f.uri)) ? <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Download ${f.name}`} onPress={() => Promise.resolve().then(() => downloadAttachment(f)).catch(onAttachmentError)} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[styles.recordMeta, { color: c.accent }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name} ↓</Text></Pressable> : <Text key={i} style={[styles.recordMeta, { color: c.ink, marginTop: 7 }]}>{f.kind === 'image' ? '▧ ' : '▤ '}{f.name}</Text>)}<Text style={[styles.recordMeta, { color: c.muted, marginTop: 5 }]}>Screenshot extraction needs an AI service connection.</Text></View> : null}
     <View style={{ marginTop: 18 }}><Label c={c}>ACTIVITY</Label><View style={{ marginTop: 10, gap: 10 }}>{(item.events || []).map(event => <View key={event.id} style={{ flexDirection: 'row', gap: 9, alignItems: 'center' }}><View style={[styles.timelineDot, { backgroundColor: c.accent }]} /><View><Text style={{ color: c.ink, fontWeight: '600', fontSize: 12 }}>{event.label}</Text>{event.note ? <Text style={{ color: c.ink, fontSize: 12 }}>{event.note}</Text> : null}<Text style={{ color: c.muted, fontSize: 11 }}>{new Date(event.at).toLocaleString()}</Text></View></View>)}</View></View>

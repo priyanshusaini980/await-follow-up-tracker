@@ -58,3 +58,7 @@ The live browser check caught an already-open tab showing the previous interface
 The [Android preview](native-build-record.md) completed in EAS. The build logs showed Gradle compilation and the artifact metadata identified an APK. The account's Apple team lookup found no teams, so iOS signing remains pending. The [latest Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed and the live settings were checked.
 
 The [Android development build](native-build-record.md) also finished in EAS. The preview APK was downloaded and its archive integrity and SHA-256 checked for retention after the EAS download expires.
+
+## 2026-12-19 — judge-facing update
+
+Repository inspection identified the registration barrier and stale challenge copy. The [welcome screen](../await-mobile/src/components/WelcomeScreen.js) and [sample flow](../await-mobile/App.js) remove that barrier for new workspaces and preserve existing local accounts. The [browser workflow](../await-mobile/scripts/workflow-smoke.cjs) verified the path and captured the [current screens](../README.md#screens). [QA](qa-record.md) records accessibility, offline and security-check limits.

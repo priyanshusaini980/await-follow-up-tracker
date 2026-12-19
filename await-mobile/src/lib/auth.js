@@ -124,6 +124,12 @@ async function decryptProfile(encryptedProfile) {
 // If an account was made by an earlier local-only build, encrypt it at startup.
 const profileMigrationReady = readAccount().catch(() => null);
 
+// Check the actual store so a failed read cannot bypass an existing profile.
+export async function hasLocalAccount() {
+  await profileMigrationReady;
+  return Boolean(await readAccount());
+}
+
 export async function createAwaitAccount({ profile, username, password }) {
   await profileMigrationReady;
   const usernameNormalized = username.trim().toLowerCase();

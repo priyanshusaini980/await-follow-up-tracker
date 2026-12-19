@@ -13,7 +13,7 @@ npx expo start
 
 Expo Go opens a development session while Metro is available. Use a development build for native features unsupported in Expo Go, including calendar integration. See [native release instructions](../docs/native-release.md) for optional standalone builds.
 
-The startup screen displays **My Financial Records**. Tap anywhere once the screen is ready to open the existing workspace. First-time users can create a local account; returning users can sign in.
+The startup screen displays **My Financial Records**. Tap anywhere once the screen is ready to open the existing workspace. First-time users can open a local workspace without creating an account. Existing local accounts can sign in on the device where they were created.
 
 ## Web installation
 
@@ -23,7 +23,7 @@ The web app uses IndexedDB and migrates older browser local storage after a succ
 
 ## Accounts and reminders
 
-Registration collects name, phone, email, username, date of birth (`MM/DD/YYYY`) and password. Profile fields are encrypted and passwords are hashed. Follow-up records and attachment copies are not encrypted by Await. See [local account behavior](../docs/account-auth-setup.md) and the [privacy policy](https://priyanshusaini980.github.io/await-follow-up-tracker/privacy.html).
+New workspaces need no registration. Existing local profiles contain the name, phone, email, username and date of birth collected by earlier versions. Profile fields are encrypted and passwords are hashed. Follow-up records and attachment copies are not encrypted by Await. See [local account behavior](../docs/account-auth-setup.md) and the [privacy policy](https://priyanshusaini980.github.io/await-follow-up-tracker/privacy.html).
 
 Native reminders schedule a local 9:00 AM alert for a future check-in with permission. Editing, resolving and repeating a follow-up update the relevant reminder. The web app does not schedule native alerts. The owner reported QA delivery on iPhone and Android in Expo Go. See the [device checklist](../docs/native-device-checklist.md) for verification boundaries.
 
@@ -44,3 +44,5 @@ To capture the local rubric evidence after exporting, run `node scripts/capture-
 The app uses Expo Router for Home, Trackers, Calendar, Activity, Insights and Settings. See the [documentation evidence](../docs/documentation-completion.md), [lifecycle review](../docs/lifecycle-coverage.md) and [QA record](../docs/qa-record.md) for results and limits.
 
 AI generation, OCR, cloud sync, messaging and shared trackers require additional services. The follow-up composer uses local editable templates and logs sent messages with a next check-in.
+
+The empty dashboard offers a fictional sample walkthrough. Save it, open its history, try a draft and mark it resolved. Delete the sample from its details when finished. Samples do not schedule device alerts.

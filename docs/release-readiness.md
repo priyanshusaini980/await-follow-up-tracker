@@ -1,5 +1,10 @@
 # Ship — challenge submission readiness
 
+> **Current status, 19 December 2026**
+> Submitted 17 December. The organizer confirmed the original submitted evidence pack is locked. The public repository and live app remain the current improvement surfaces. The pack in this repository is supporting material. The final tagged release is planned near 8 January, subject to the organizer’s cutoff.
+>
+> [Judge summary](submission-summary.md) · [Improvement checklist](improvement-checklist.md) · [Live app](https://priyanshusaini980.github.io/await-follow-up-tracker/)
+
 ## Required deliverables
 
 - [x] [Public GitHub repository](https://github.com/priyanshusaini980/await-follow-up-tracker) with commit history and AGENTS.md.
@@ -45,7 +50,7 @@ The brief describes a solo project completed within one month of the workshop. T
 | Working result and engineering craft | 15 | [QA record](qa-record.md), [offline check](../await-mobile/scripts/offline-release-check.cjs), [documentation evidence](documentation-completion.md). Twenty Node tests, lint and offline restart passed. Formal audits and signed native builds remain open. |
 | Problem worth solving and originality | 10 | [Problem fit](problem-fit.md) records interviews and a limited outside-network comparison. Similar products exist, and broad demand or uniqueness is unproven. |
 
-**Readiness:** The three listed submission artifacts are available. Submit the public repository, evidence pack and live URL through the challenge's submission form. The organizer determines scores and any additional form requirements. Submitted via the challenge form on 17 December 2026 with the public repository, evidence pack and live URL.
+**Readiness:** The three listed submission artifacts are available. The public repository, original evidence pack and live URL were submitted through the challenge form on 17 December. The organizer determines scores and any additional form requirements. Submitted via the challenge form on 17 December 2026 with the public repository, evidence pack and live URL.
 
 The Dec 17 runtime dependency audit reported six moderate entries and no high or critical entries. Suggested fixes included major-version changes. This is a dependency scan, and a formal security review remains open.
 

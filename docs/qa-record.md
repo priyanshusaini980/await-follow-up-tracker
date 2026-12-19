@@ -161,3 +161,12 @@ The [update check](../await-mobile/scripts/update-release-check.cjs) passed a si
 [Pages run 50253419100](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50253419100) passed for commit 86c98d5. The live browser showed Backup and restore, the live page returned HTTP 200, and the deployed worker matched the local export by SHA-256. The [Android preview](native-build-record.md) completed as an APK. Physical-device tests remain pending.
 
 The [Android development build](native-build-record.md) also finished as an APK on 18 December. The native packages were built successfully. Device execution remains unverified.
+
+## 2026-12-19 — first-run and judge experience
+
+- [28 unit tests](../await-mobile/tests), lint, scoped TypeScript check, SDK compatibility and Expo Doctor passed. Doctor reported 20 of 20 checks.
+- The [browser workflow](../await-mobile/scripts/workflow-smoke.cjs) passed the opt-in sample walkthrough, existing-account gate, normal create/find, composer, resolve, JSON merge, reload and delete checks. The existing-account check uses a synthetic stored profile and does not verify real credential entry.
+- The [accessibility scan](../await-mobile/scripts/a11y-audit.cjs) found no selected axe violations on the tested web screens, including welcome, sample form and challenge evidence. Keyboard activation of the local workspace passed. The 640px and 200% CSS zoom check passed.
+- [Offline restart](../await-mobile/scripts/offline-release-check.cjs) passed legacy migration and offline editing after browser restart. The [update check](../await-mobile/scripts/update-release-check.cjs) passed dismissal and voluntary reload.
+- The high-severity dependency audit and limited secret scan passed. Six moderate advisories remained. Full security and accessibility certification were not performed.
+- Screenshots in [the README](../README.md#screens) were captured from the exported app with fictional data. Physical native checks remain pending.

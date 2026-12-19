@@ -136,12 +136,12 @@ export default function AuthFlow({ mode, onClose, onAuthenticated, onSwitchMode 
       {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
       {primary(creating ? 'Create account' : 'Log in', creating ? createAccount : signIn)}
 
-      <View style={styles.switchRow}>
+      {onSwitchMode && <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>{creating ? 'Already have an account?' : 'New to Await?'}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={creating ? 'Log in' : 'Sign up'} onPress={onSwitchMode}>
           <Text style={styles.switchLink}>{creating ? 'Log in' : 'Sign up'}</Text>
         </Pressable>
-      </View>
+      </View>}
       <View style={styles.security}>
         <Text style={styles.securityMark}>◈</Text>
         <Text style={styles.securityText}>Profile encrypted on this device · never synced</Text>

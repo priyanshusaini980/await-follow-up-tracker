@@ -1,5 +1,7 @@
 # Await — submission summary
 
+Submitted 17 December 2026. The organizer confirmed the original submitted evidence pack is locked. The public repository and live app have been improved since submission. The pack here is supporting material. [Release record](release-readiness.md)
+
 Await keeps track of what someone else owes you. A waiting record brings the next check-in, contact history and an editable follow-up draft together, across refunds, repairs, applications and replies.
 
 **[Open the live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) · [Public repository](https://github.com/priyanshusaini980/await-follow-up-tracker) · [Evidence pack](https://github.com/priyanshusaini980/await-follow-up-tracker/blob/main/Await-Codex-Evidence-Pack.md)**
