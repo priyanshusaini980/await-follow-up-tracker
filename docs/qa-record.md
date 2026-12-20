@@ -170,3 +170,7 @@ The [Android development build](native-build-record.md) also finished as an APK 
 - [Offline restart](../await-mobile/scripts/offline-release-check.cjs) passed legacy migration and offline editing after browser restart. The [update check](../await-mobile/scripts/update-release-check.cjs) passed dismissal and voluntary reload.
 - The high-severity dependency audit and limited secret scan passed. Six moderate advisories remained. Full security and accessibility certification were not performed.
 - Screenshots in [the README](../README.md#screens) were captured from the exported app with fictional data. Physical native checks remain pending.
+
+[Pages run 50485444319](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50485444319) passed for [commit edae025](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1). A fresh isolated browser opened the [live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) with HTTP 200, completed the sample, draft and resolve flow, and verified the challenge submission status. No page errors were reported.
+
+The [updated Android preview](native-build-record.md) finished from edae025. The downloaded APK passed ZIP integrity checking. Physical installation, notification delivery and native file handling remain pending.

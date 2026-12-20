@@ -207,3 +207,9 @@ The owner reports receiving the QA notification again this morning on both iPhon
 | iOS | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
 
 An iOS ad hoc preview needs an Apple Developer team and a registered device. If you already have access, use `npx --yes eas-cli@latest device:create` and complete the Apple signing flow privately. Do not send passwords or signing keys in chat. If no membership is available, keep iOS standalone pending and use the existing Expo Go reports as limited evidence. See [native release setup](native-release.md).
+
+## 2026-12-19 — updated Android preview
+
+Use the [19 December preview](native-build-record.md) from commit edae025 for the new account-free first-run flow. The local APK name and checksum are in the build record. The earlier Expo Go observations remain separate.
+
+On Android, open the installed preview, choose **Open local workspace**, then **Try a sample follow-up**. Save it, open its history, try the draft, and mark it resolved. Samples do not schedule alerts. Delete the sample from its details. Then use a separate fictional real follow-up to run the notification lifecycle steps above. Record actual results in the platform table. No standalone device result has been collected yet.

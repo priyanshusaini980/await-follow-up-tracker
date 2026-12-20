@@ -17,7 +17,7 @@ Await is a local-first web and mobile follow-up tracker. It supports recurring c
 | Lifecycle coverage and depth | 30 | [Eight-stage review](docs/lifecycle-coverage.md) and [study kit](docs/outside-network-study.md) |
 | Codex capability use and fit | 25 | [Capability outcomes](docs/codex-capability-fit.md) |
 | Model and reasoning-effort discipline | 20 | [Model record](docs/model-and-effort-discipline.md) and [work ledger](docs/codex-work-evidence-ledger.md) |
-| Working result and engineering craft | 15 | [QA record](docs/qa-record.md), [workflow test](await-mobile/scripts/workflow-smoke.cjs) and [CI](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50257123220) |
+| Working result and engineering craft | 15 | [QA record](docs/qa-record.md), [workflow test](await-mobile/scripts/workflow-smoke.cjs) and [CI](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50485444319) |
 | Problem worth solving and originality | 10 | [Problem fit and sourced comparisons](docs/problem-fit.md) |
 
 | Lifecycle | Evidence |

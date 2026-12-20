@@ -26,5 +26,5 @@
 | Accessibility | Web checks passed | [Review](review.md) records keyboard, labels, light and dark contrast, zoom and target sizes. Native physical checks remain pending. |
 | Consistency | Updated | [Release record](release-readiness.md) and [judge summary](submission-summary.md) distinguish the locked original pack from subsequent repo and app improvements. |
 | Independent research | Pending owner | Use the [study kit](outside-network-study.md) for 3–5 outside-network interviews and observed sessions. |
-| Native proof | Builds exist, device checks pending | [Build record](native-build-record.md) identifies the earlier Android builds. Use the [device run sheet](native-device-checklist.md). iOS requires an Apple team. |
+| Native proof | Updated Android preview built, device checks pending | [Build record](native-build-record.md) identifies the latest preview and earlier development client. Use the [device run sheet](native-device-checklist.md). iOS build verification needs the owner’s artifact and Apple access. |
 | Final tag | Pending deadline window | Review the live app and CI near 8 January. Create the challenge tag and notes after final checks. |

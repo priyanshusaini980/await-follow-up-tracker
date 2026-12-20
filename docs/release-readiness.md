@@ -63,3 +63,5 @@ The [Android preview APK](native-build-record.md) finished on 18 December. Physi
 Before the deadline, review the checklist, run the full CI and live checks, inspect the final evidence, then create the `v1.0-challenge` tag and release notes summarizing changes since 17 December. The tag is not yet created.
 
 The EAS account lookup found no Apple team. The owner can use an existing team and register the device privately if available.
+
+The [judge-first revision](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1) passed [Pages run 50485444319](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50485444319). A fresh browser verified the live first-run sample and challenge status. The [QA record](qa-record.md) records the scope.

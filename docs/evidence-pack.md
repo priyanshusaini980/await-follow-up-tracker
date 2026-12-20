@@ -593,3 +593,11 @@ The [README](../README.md) now opens with the rubric, eight stages, model scope,
 The [browser workflow](../await-mobile/scripts/workflow-smoke.cjs) passed the sample create, history, draft, resolve and delete path, existing-account guard, normal creation, composer, backup and reload. [QA](qa-record.md) records the 28 unit tests, accessibility and offline checks. [Review](review.md) records the web interaction check. Independent interviews and standalone device observations remain pending.
 
 Thread metadata reported `gpt-6-luna` and `high` on 19 December. The selector was unchanged for this work. Related checks were batched. Per-call tokens and cost were not exposed. [Model discipline](model-and-effort-discipline.md) records the task fit.
+
+The [judge-first commit](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1) passed [Pages run 50485444319](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50485444319). A fresh browser verified the live sample, draft, resolution and challenge status with no page errors. [QA](qa-record.md) records the result.
+
+The [updated Android preview](native-build-record.md) finished at 12:26 UTC from edae025. Its APK was retained locally with an integrity check and SHA-256. The linked EAS project returned no iOS builds or submissions. App Store Connect status could not be checked without an API key. Physical notification testing remains pending.
+
+### 2026-12-19 — physical validation access check
+
+The workstation reported no connected physical mobile-device candidates. Android debugging tools and full Xcode device tools were unavailable. The [device run sheet](native-device-checklist.md) and [outside-network study kit](outside-network-study.md) define the work that needs a physical phone and consenting participants. No new device or interview result was obtained.

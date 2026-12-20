@@ -13,3 +13,11 @@ EAS created a new managed Android keystore in the cloud during the first build a
 An APK is build evidence. It does not verify installation, offline launch, native file handling or notifications on a physical device. Use the [device run sheet](native-device-checklist.md) with fictional records and record actual results.
 
 The preview APK was downloaded to the owner’s Downloads folder as `Await-Android-preview-1.1.0-5584f22.apk` for use after the EAS artifact expires. The archive passed a ZIP integrity check. Its SHA-256 is `581caeee1806776888c3d9d5dc8f13f3b1642fefe0e53eedde3f93ebc322d08c`. The 110 MB APK is kept outside the repository. Transfer it to Android using a trusted method if the dashboard link is unavailable. Installation and execution have not been verified.
+
+## 2026-12-19 — updated Android preview
+
+The [Android preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/6d39becb-b2cc-4096-9dce-cf5716bc2bb1) finished at 12:26 UTC from [commit edae025](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1). It is an internal distribution APK, version 1.1.0, build 1. EAS lists the download expiration as 2 January 2027.
+
+The owner’s Downloads folder contains `Await-Android-preview-1.1.0-edae025.apk`. ZIP integrity was checked. Its SHA-256 is `5d19c4baef2a0ead7841f46f96e1d32c0a607d11150e86d58b73122bf5e1b13a`. The APK is outside the repository. Installation and notification delivery remain pending physical verification. The earlier development client can load current JavaScript through Metro because the native dependencies have not changed.
+
+The linked EAS project returned no iOS builds or submissions on 19 December. A read-only App Store Connect status query could not run without an API key. An iOS production artifact may exist in another account or locally. Its store signing and bundle identifier need verification before a TestFlight upload. [Expo’s iOS submission guide](https://docs.expo.dev/submit/ios/) covers the process.

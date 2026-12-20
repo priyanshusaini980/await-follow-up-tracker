@@ -101,3 +101,7 @@ The [study kit](outside-network-study.md) prepares new outside-network interview
 Build now includes an [editable local composer and merge-only JSON backup](product-improvement-2026-12-18.md). Test and Review include [28 unit tests, browser workflow, offline restart and accessibility checks](qa-record.md) and the [dated interaction findings](review.md). The web date input and update notice were added after browser checks exposed their respective problems.
 
 Ship has a [verified Pages run](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50252068240) and a refreshed live-browser check. An [Android internal preview APK](native-build-record.md) finished. Automate still needs standalone device observations, as described in the [run sheet](native-device-checklist.md). The previous Expo Go reports remain separate.
+
+## 2026-12-19 — judge-first update
+
+The [README](../README.md) now leads with the rubric and current app captures. The [first-run flow](../await-mobile/src/components/WelcomeScreen.js) opens a new local workspace without registration. The opt-in sample guides visitors through history, drafting and resolution. [QA](qa-record.md) records the passing local and live checks. Independent interviews and standalone device observations remain pending.
