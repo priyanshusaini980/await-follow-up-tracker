@@ -174,3 +174,7 @@ The [Android development build](native-build-record.md) also finished as an APK 
 [Pages run 50485444319](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/50485444319) passed for [commit edae025](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1). A fresh isolated browser opened the [live app](https://priyanshusaini980.github.io/await-follow-up-tracker/) with HTTP 200, completed the sample, draft and resolve flow, and verified the challenge submission status. No page errors were reported.
 
 The [updated Android preview](native-build-record.md) finished from edae025. The downloaded APK passed ZIP integrity checking. Physical installation, notification delivery and native file handling remain pending.
+
+## 2026-12-21 — Android physical check
+
+The [physical run](native-device-checklist.md#2026-12-21--android-physical-preview) on a Redmi Note 7 Pro verified the standalone APK checksum, first run and the reminder lifecycle through recurrence. Force stop removed the Android alarm even though the app still reported a pending notification after reopening. Commit [5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba) adds launch recovery. Nine reminder controller tests passed. The replacement restored an Android alarm after a force stop and relaunch on the phone. Actual delivery remains open.

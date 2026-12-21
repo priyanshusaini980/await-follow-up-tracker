@@ -1,6 +1,6 @@
 # Outside-network validation kit
 
-**Prepared 2026-12-18. Status pending.** No new interviews or observed sessions have been collected for this kit. Recruit 3–5 adults outside the owner's existing network. Record only consented, anonymous notes. Use fictional records in the app.
+**Prepared 2026-12-18. Updated 2026-12-21.** [N01](outside-network-study-results.md) provided a consented anonymous account and self-reported usability results. Recruit 3–5 adults outside the owner's existing network. Record only consented, anonymous notes. Use fictional records in the app.
 
 ## Recruitment message
 

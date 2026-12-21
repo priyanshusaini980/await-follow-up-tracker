@@ -1,0 +1,16 @@
+Await Android recovery check, 21 December 2026
+Device: Redmi Note 7 Pro, Android 10
+Preview: 7d326fbf-f300-45fe-af0c-ca365c0f43b1
+Commit: 5dd71ba
+Installed APK SHA-256: 6b761ae59d36e387e2691c2c9c86b653c9659dd24561aae502c3a846c1942a0f
+
+An existing synthetic daily follow-up was set for 26 December at 09:00 local.
+The update was installed in place. The Android alarm list contained one Await
+alarm after launch. Force stop removed it. Relaunch restored one alarm at
+26 December 09:00 local (03:30 UTC).
+The app's Check device reminder displayed one pending reminder after relaunch.
+Actual notification delivery and a device reboot were not observed.
+
+After recovery, a separate synthetic delivery check was scheduled for
+22 December at 09:00 local. The user backgrounded the app. Android listed
+the corresponding alarm. Delivery has not yet been observed.

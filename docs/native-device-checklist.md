@@ -1,11 +1,11 @@
 # Native device validation — Await
 
-**Prepared 2026-12-12. Updated 2026-12-18.**
-**Status:** In Expo Go, the owner confirms the scheduled 9:00 AM reminder alerted on both iPhone and Android on 2026-12-13. On 2026-12-14, iPhone app-level save/reschedule/repeat, recurrence, background/foreground persistence, VoiceOver, and a successful local reminder scheduling confirmation were observed. Android TalkBack, app-level reschedule/resolution, and saved-state persistence after relaunch were owner-reported. A fresh iPhone schedule for Dec 15 at 9:00 AM was accepted by the scheduling API; actual delivery, OS queue inspection, cancellation, post-restart delivery, Android repeat behavior, and broader native checks remain open.
+**Prepared 2026-12-12. Updated 2026-12-21.**
+**Status.** The Android standalone preview passed the save, edit, off/on, resolve and recurrence checks. A replacement preview restored the Android alarm after force stop and relaunch. Actual delivery, reboot behavior and standalone iOS checks remain open. Earlier Expo Go observations are recorded below.
 
 ## Run prerequisite
 
-The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`; Android `adb`/emulator tooling is absent. EAS is signed in as `@1saini1`. The [Android preview APK](native-build-record.md) has finished. Physical checks are pending. Cloud simulator availability reports unavailable on the current account plan. These are test-environment limits, not confirmed app defects.
+The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`. Android platform tools were downloaded for the physical run. EAS is signed in as `@1saini1`. The [Android preview APK](native-build-record.md) has finished. Cloud simulator availability reports unavailable on the current account plan.
 
 The project owner signed into EAS, and the project `@1saini1/await-mobile` is linked. Expo Go reminder delivery has already been reported by the owner on both phones. Use the checklist below to complete lifecycle checks in Expo Go. Calendar integration is not available in Expo Go; that feature needs a development build. The app now identifies web reminders as mobile-only. Do not record a device as tested until the installed app and OS versions are written below.
 
@@ -213,3 +213,27 @@ An iOS ad hoc preview needs an Apple Developer team and a registered device. If 
 Use the [19 December preview](native-build-record.md) from commit edae025 for the new account-free first-run flow. The local APK name and checksum are in the build record. The earlier Expo Go observations remain separate.
 
 On Android, open the installed preview, choose **Open local workspace**, then **Try a sample follow-up**. Save it, open its history, try the draft, and mark it resolved. Samples do not schedule alerts. Delete the sample from its details. Then use a separate fictional real follow-up to run the notification lifecycle steps above. Record actual results in the platform table. No standalone device result has been collected yet.
+
+## 2026-12-21 — Android physical preview
+
+The Redmi Note 7 Pro running Android 10 installed the standalone preview from commit [edae025](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/edae0256edcc57b7bdac1fd738244672b4e982c1). The installed APK matched the downloaded SHA-256 in the [build record](native-build-record.md). The user tapped through the screens while USB inspection checked the app state and Android alarm list.
+
+| Check | Observed result |
+| --- | --- |
+| First run | Startup, local workspace, sample details, draft and resolution were opened. |
+| Save | Permission allowed and one pending reminder for 24 December at 9:00 AM local. Android listed one alarm. |
+| Edit | The check-in moved to 28 December. The app reported one pending reminder and Android listed the new alarm. |
+| Off and on | Turning reminders off removed the app alarm and the app reported zero. Turning them on restored one alarm and the app reported one. |
+| Resolve | The resolved item showed zero pending reminders and no Await alarm remained. |
+| Repeat | Resolving a daily repeat created a waiting entry with one pending reminder. The later entry was subsequently edited to 26 December. |
+| Force stop and reopen | The saved entry remained. The app reported one pending reminder, but the Android alarm list no longer contained an Await alarm. |
+
+The screenshots show synthetic records only. See [saved](evidence/android-2026-12-21/pending.png), [rescheduled](evidence/android-2026-12-21/rescheduled.png), [resolved](evidence/android-2026-12-21/resolved.png) and [recurring](evidence/android-2026-12-21/recurring.png).
+
+The phone ran Android 10. [Expo's Android notification guidance](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/) explains that exact alarms on Android 12 and later require special access. Await does not currently declare that permission, so the 9:00 AM target may be delayed on newer Android versions. Verify delivery on a modern device.
+
+Commit [5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba) rearms future Android alarms on launch because the notification registry can retain a record after a force stop removes the OS alarm.
+
+The [replacement preview](native-build-record.md) was installed in place and its checksum matched. A force stop removed the Await alarm. Relaunching restored one Android alarm for 26 December at 9:00 AM local. The saved entry remained and the app reported one pending reminder. See [recovery evidence](evidence/android-2026-12-21/recovery.txt) and the [app screen](evidence/android-2026-12-21/recovered.png).
+
+The user then scheduled a synthetic delivery check for 22 December and put the app in the background. Android listed an alarm for 9:00 AM local on 22 December. Actual delivery, reboot behavior and standalone iOS checks remain open.

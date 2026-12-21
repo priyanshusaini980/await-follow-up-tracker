@@ -81,3 +81,7 @@ Across these six accounts, late or changing promises led to manual follow-up and
 ## Next evidence
 
 R01–R05 are five confirmed eligible adult interviews, meeting the numeric target. All came through the project owner's existing network, so recruit people outside that network before calling the evidence independent market validation. Use the full interview guide, compare contradictions across contexts, and keep P01 (project owner) separate from external participants. Do not claim broad validation from this small exploratory sample.
+
+## 21 December follow-up
+
+[N01](outside-network-study-results.md) supplied an additional consented account from outside the owner's network. Further participants remain pending.

@@ -4,7 +4,7 @@
 
 **Challenge window:** one month from workshop day; calendar-month anniversary 2027-01-08 (organizer cutoff time/time zone not provided)
 **Project started:** 2026-12-09  
-**Latest evidence update:** 2026-12-17
+**Latest evidence update:** 2026-12-21
 **Evidence status:** All eight lifecycle stages have documented evidence. The web release is live, the usability target was met on mixed observed and reported evidence, and native QA delivery was reported on both phones. Research and native-build limitations remain documented.
 
 ## Problem understanding
@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed:** five external short-form interviews are recorded in [`docs/understand-synthesis.md`](understand-synthesis.md); all are confirmed eligible adults and meet the numeric target. All came through the project owner's existing network; seek outside-network participants before claiming independent market validation. The current app examples are sample records, not research findings.
+**Research still needed** Five external short-form interviews in [the synthesis](understand-synthesis.md) came through the owner's network. [N01](outside-network-study-results.md) supplied one consented outside-network account and a self-reported usability result. Further independent participants remain pending. App examples are sample records.
 
 ## Lifecycle evidence
 
@@ -21,14 +21,14 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| 1. Understand | Numeric interview target met | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Problem fit](problem-fit.md) adds one outside-network comparison. Broad market validation remains open. |
+| 1. Understand | Numeric interview target met within network | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Outside-network results](outside-network-study-results.md) record one additional account. Further independent research remains open. |
 | 2. Plan | Dated plan and feedback logged | [Plan](plan.md) defines scope, risks and targets. [Two reviewer responses](field-validation-pack.md) informed the mobile-only reminder explanation. Full walkthrough details were not captured. |
 | 3. Build | Core flow implemented | [App source](../await-mobile/App.js) implements local follow-ups, contact history and recurrence. [Web storage](../await-mobile/src/lib/storage.web.js) and the release worker support offline use. |
-| 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. Twenty automated tests, lint and offline restart passed. |
+| 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. [N01](outside-network-study-results.md) separately reported completing three tasks. |
 | 5. Review | Findings and decisions recorded | [Review](review.md) and [criteria review](criteria-review-2026-12-15.md) link feedback to date confirmations, platform labels and accessibility improvements. Formal audits remain open. |
 | 6. Document | Evidence complete | [Documentation completion](documentation-completion.md) maps the latest changes, setup, offline installation, privacy and verification. [README](../README.md), this pack and the [release checklist](release-readiness.md) link the supporting records. |
 | 7. Ship | Live web release | [Public source](https://github.com/priyanshusaini980/await-follow-up-tracker) and [installed web release](https://priyanshusaini980.github.io/await-follow-up-tracker/) are available. Signed native builds are not claimed. |
-| 8. Automate | Delivery reported on both phones | [Automation record](automation-record.md) and [native checklist](native-device-checklist.md) document scheduling, queue snapshots and owner-reported Expo Go alerts. Disable/re-enable and standalone delivery remain open. |
+| 8. Automate | Android standalone lifecycle checked | [Automation record](automation-record.md) and [native checklist](native-device-checklist.md) document scheduling, rescheduling, off/on, resolution and recurrence on Android. The replacement restored the Android alarm after force stop and relaunch. Actual standalone delivery remains open. Earlier Expo Go delivery was owner reported on both phones. |
 
 The [lifecycle coverage review](lifecycle-coverage.md) maps each stage to its question, work, decision, evidence and limits. The in-app rubric marks the evidence record complete for this scope. The organizer awards any points.
 
@@ -601,3 +601,13 @@ The [updated Android preview](native-build-record.md) finished at 12:26 UTC from
 ### 2026-12-19 — physical validation access check
 
 The workstation reported no connected physical mobile-device candidates. Android debugging tools and full Xcode device tools were unavailable. The [device run sheet](native-device-checklist.md) and [outside-network study kit](outside-network-study.md) define the work that needs a physical phone and consenting participants. No new device or interview result was obtained.
+
+### 2026-12-21 — Android recovery and outside-network evidence
+
+USB inspection verified the installed preview on a Redmi Note 7 Pro running Android 10. The [device run](native-device-checklist.md) records save, reschedule, off/on, resolution and recurrence. Force stop removed an Android alarm while the app still listed a pending reminder. [Commit 5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba) rearms future Android alarms on launch. Nine controller tests passed. The [replacement preview](native-build-record.md) restored the alarm after force stop and relaunch on the phone.
+
+The user scheduled a synthetic delivery check for 22 December at 9:00 AM local. The Android alarm was present. Delivery remains unobserved. Standalone iOS and reboot checks remain open.
+
+[N01](outside-network-study-results.md) consented to anonymous public notes and reported a successful usability session. The participant's account is self-reported. N02–N05 remain pending.
+
+The work used USB device inspection, shell commands, source editing, focused tests, Expo build tools, Git and official documentation. Per-call token counts and reasoning effort were not exposed. The record excludes personal chat exchanges.

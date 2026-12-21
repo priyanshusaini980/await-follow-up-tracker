@@ -1,7 +1,7 @@
 # Automate — implementation record
 
-**Review date:** 2026-12-17
-**Status:** Local QA alerts were reported on iPhone and Android in Expo Go, including the morning Dec 17 follow-up scheduled for 9:00 AM. Queue snapshots and recurring occurrence creation were also reported. Disable/re-enable and standalone-build delivery remain open checks. Exact delivery timestamps and notification identity were not independently inspected.
+**Review date:** 2026-12-21
+**Status.** The Android standalone lifecycle and alarm recovery after force stop were checked on a physical phone. Actual standalone delivery remains open. Earlier Expo Go alerts were reported on iPhone and Android, with exact delivery timestamps and notification identity unverified.
 
 ## Workflow
 
@@ -56,3 +56,7 @@ The owner reports receiving the QA notification again this morning on both iPhon
 An Android internal preview was requested for the composer and backup revision. [The build dashboard](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/545fb337-2429-49c5-a023-390d655c129b) reports the build status. The [device run sheet](native-device-checklist.md#2026-12-18--standalone-preview-validation) covers permission, scheduling, rescheduling, off/on, resolution, recurrence and actual delivery. No standalone device result has been collected yet. Earlier Expo Go reports remain owner-reported evidence.
 
 The [Android preview](native-build-record.md) finished with an APK on 18 December. Notification behavior on that standalone build remains untested on a physical phone. The owner has been asked to run the device checklist.
+
+## 2026-12-21 — Android physical lifecycle
+
+The [device run](native-device-checklist.md#2026-12-21--android-physical-preview) verified save, reschedule, off/on, resolution and recurrence on the standalone preview. After a force stop and reopen, the app reported one pending reminder while the Android alarm list was empty. The launch path now rearms future Android alarms in commit [5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba). The replacement restored one Android alarm after force stop and relaunch. Actual delivery remains open.

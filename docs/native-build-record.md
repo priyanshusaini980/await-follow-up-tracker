@@ -21,3 +21,9 @@ The [Android preview](https://expo.dev/accounts/1saini1/projects/await-mobile/bu
 The owner’s Downloads folder contains `Await-Android-preview-1.1.0-edae025.apk`. ZIP integrity was checked. Its SHA-256 is `5d19c4baef2a0ead7841f46f96e1d32c0a607d11150e86d58b73122bf5e1b13a`. The APK is outside the repository. Installation and notification delivery remain pending physical verification. The earlier development client can load current JavaScript through Metro because the native dependencies have not changed.
 
 The linked EAS project returned no iOS builds or submissions on 19 December. A read-only App Store Connect status query could not run without an API key. An iOS production artifact may exist in another account or locally. Its store signing and bundle identifier need verification before a TestFlight upload. [Expo’s iOS submission guide](https://docs.expo.dev/submit/ios/) covers the process.
+
+## 2026-12-21 — Android reminder recovery preview
+
+The [replacement Android preview](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/7d326fbf-f300-45fe-af0c-ca365c0f43b1) finished at 08:01 UTC from [commit 5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba). The internal preview uses the existing signing credentials.
+
+The downloaded `Await-Android-preview-1.1.0-5dd71ba.apk` passed ZIP integrity checking. Its SHA-256 is `6b761ae59d36e387e2691c2c9c86b653c9659dd24561aae502c3a846c1942a0f`. The same checksum was verified on the connected Redmi Note 7 Pro. The app was updated in place with its local data preserved. The [physical run](native-device-checklist.md#2026-12-21--android-physical-preview) verified alarm recovery after a force stop and relaunch. Actual delivery remains pending.
