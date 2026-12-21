@@ -136,4 +136,4 @@ T05 confirmed creating the follow-up and finding its date without help. The resu
 
 [N05](outside-network-study-results.md) reported adding a request, configuring a reminder, editing details and updating its status independently. The volunteer suggested categories. The app already has category controls in the form and Settings. Their discoverability needs review.
 
-All five new usability reports are self-reported. N01, N02, N04 and N05 did not provide task timings. Keep these reports separate from the earlier observed and reported create/find measure.
+The owner confirmed N02–N05 were independent interviews. All five new usability reports are self-reported. N01, N02, N04 and N05 did not provide task timings. Keep these reports separate from the earlier observed and reported create/find measure.

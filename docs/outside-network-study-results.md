@@ -2,7 +2,7 @@
 
 ## 21 December 2026
 
-**Progress** Five anonymous participants have supplied short accounts and usability reports, reaching the planned sample size. N02's prior professional connection was not separately recorded.
+**Progress** Five independent interviews have been recorded, reaching the planned sample size. The project owner confirmed the independence of N02–N05. All usability outcomes were self-reported.
 
 ### N01
 
@@ -16,7 +16,7 @@
 
 ### N02
 
-- **Eligibility and consent** Adult, 18 or older. The volunteer reported no prior personal connection to the researcher. A professional connection was not separately recorded. They consented to participation and anonymous notes on GitHub.
+- **Eligibility and consent** Adult, 18 or older. The volunteer reported no prior personal connection to the researcher. The project owner confirmed the interview was independent. The original notes did not separately record professional ties. The volunteer consented to participation and anonymous notes on GitHub.
 - **Waiting experience** The volunteer waited approximately two weeks for a job application response.
 - **Current method** They used phone notes, email and calendar reminders.
 - **Difficulty** They reported frequently forgetting follow-up dates and struggling to manage multiple pending responses.

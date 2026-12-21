@@ -1,6 +1,6 @@
 # Outside-network validation kit
 
-**Prepared 2026-12-18. Updated 2026-12-21.** [N01–N05](outside-network-study-results.md) provided consented anonymous accounts and self-reported usability results. The five accounts reach the target sample size. N02's prior professional relationship was not separately recorded. Record only consented, anonymous notes. Use fictional records in the app.
+**Prepared 2026-12-18. Updated 2026-12-21.** [N01–N05](outside-network-study-results.md) provided consented anonymous accounts and self-reported usability results. The owner confirmed N02–N05 were independent interviews. The five accounts reach the target sample size. N02's original notes did not separately record professional ties. Record only consented, anonymous notes. Use fictional records in the app.
 
 ## Recruitment message
 

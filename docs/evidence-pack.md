@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research status** Five external short-form interviews in [the synthesis](understand-synthesis.md) came through the owner's network. [N01–N05](outside-network-study-results.md) supplied consented accounts and self-reported usability results. N02's professional relationship with the researcher was not separately recorded. App examples are sample records.
+**Research status** Five external short-form interviews in [the synthesis](understand-synthesis.md) came through the owner's network. [N01–N05](outside-network-study-results.md) supplied consented independent accounts and self-reported usability results. The owner confirmed N02–N05 were independent interviews. N02's original notes did not separately record professional ties. App examples are sample records.
 
 ## Lifecycle evidence
 
@@ -21,7 +21,7 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| 1. Understand | Five consented accounts recorded | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Outside-network results](outside-network-study-results.md) record five additional accounts. N02's professional connection remains unconfirmed. |
+| 1. Understand | Five independent interviews recorded | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Outside-network results](outside-network-study-results.md) record five additional accounts. The owner confirmed N02–N05 were independent interviews. |
 | 2. Plan | Dated plan and feedback logged | [Plan](plan.md) defines scope, risks and targets. [Two reviewer responses](field-validation-pack.md) informed the mobile-only reminder explanation. Full walkthrough details were not captured. |
 | 3. Build | Core flow implemented | [App source](../await-mobile/App.js) implements local follow-ups, contact history and recurrence. [Web storage](../await-mobile/src/lib/storage.web.js) and the release worker support offline use. |
 | 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. [N01–N05](outside-network-study-results.md) separately reported completing tasks. |
@@ -610,12 +610,14 @@ The user scheduled a synthetic delivery check for 22 December at 9:00 AM local. 
 
 [N01](outside-network-study-results.md) consented to anonymous public notes and reported a successful usability session. The participant's account is self-reported.
 
-N02 provided consented anonymous notes and reported completing the core tasks without assistance. The volunteer reported no prior personal connection to the researcher. A professional connection was not separately recorded.
+N02 provided consented anonymous notes and reported completing the core tasks without assistance. The volunteer reported no prior personal connection to the researcher. The owner later confirmed the interview was independent. The original notes did not separately record professional ties.
 
 N03 provided consented anonymous notes about a delayed refund and reported completing the follow-up, reminder and resolution tasks. They reported no prior personal or professional connection to the researcher.
 
 N04 provided consented anonymous notes about a delayed complaint response. They reported completing creation, editing, reminder scheduling and resolution without assistance. They suggested customizable reminder intervals.
 
 N05 provided consented anonymous notes about a delayed internship response. They reported creating and editing a request, configuring a reminder and updating its status independently. They suggested categories. The app already provides category controls, so discoverability merits review.
+
+The owner confirmed N02–N05 were independent interviews. Together with N01, the five accounts meet the planned independent interview sample size. All usability outcomes remain self-reported.
 
 The work used USB device inspection, shell commands, source editing, focused tests, Expo build tools, Git and official documentation. Per-call token counts and reasoning effort were not exposed. The record excludes personal chat exchanges.
