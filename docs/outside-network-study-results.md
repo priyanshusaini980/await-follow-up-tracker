@@ -2,7 +2,7 @@
 
 ## 21 December 2026
 
-**Progress** Four anonymous participants have supplied short accounts and usability reports. N05 remains pending. The planned sample is 3–5 adults. N02's prior professional connection was not separately recorded.
+**Progress** Five anonymous participants have supplied short accounts and usability reports, reaching the planned sample size. N02's prior professional connection was not separately recorded.
 
 ### N01
 
@@ -41,5 +41,19 @@
 - **Usability** They reported creating a follow-up, scheduling a reminder, editing its details and resolving it without assistance. They described the app as convenient and user-friendly.
 - **Suggestion** Add customizable reminder intervals. This is a candidate for further review.
 - **Evidence limits** The volunteer reported the outcomes. Task timing, platform and actual notification delivery were not recorded.
+
+### N05
+
+- **Eligibility and consent** Adult, 18 or older. The volunteer reported no prior personal or professional connection to the researcher. They consented to participation and anonymous publication on GitHub.
+- **Waiting experience** The volunteer waited approximately 12 days for an internship application update.
+- **Current method** They used phone notes and manually checked email.
+- **Difficulty** They reported forgetting follow-up dates and struggling to track multiple applications.
+- **Usability** They reported adding a pending request, configuring a reminder, editing details and updating its status independently. They described the app as simple, organized and useful.
+- **Suggestion** Add categories for different pending requests. Await already offers categories in the follow-up form and lets users add categories in Settings. Check whether these controls are easy to discover.
+- **Evidence limits** The volunteer reported the outcomes. Task timing, platform and actual notification delivery were not recorded.
+
+### Findings
+
+All five accounts describe difficulty remembering dates or keeping track of pending requests. N03 also described searching old conversations for updates. N01 suggested priorities, N04 suggested configurable reminder intervals and N05 suggested categories. These are suggestions for review.
 
 These accounts support further exploration of the follow-up hypothesis. The reports cannot establish demand or a general usability result. The [study kit](outside-network-study.md) describes the remaining recruitment and observation steps.

@@ -133,3 +133,7 @@ T05 confirmed creating the follow-up and finding its date without help. The resu
 [N03](outside-network-study-results.md) reported creating a follow-up, setting a reminder, updating its status and marking it completed. The volunteer permitted anonymous public notes. Direct observation, task time and actual notification delivery were not recorded.
 
 [N04](outside-network-study-results.md) reported creating, editing and resolving a follow-up and scheduling a reminder without assistance. The volunteer suggested customizable reminder intervals. Task time and actual notification delivery were not recorded.
+
+[N05](outside-network-study-results.md) reported adding a request, configuring a reminder, editing details and updating its status independently. The volunteer suggested categories. The app already has category controls in the form and Settings. Their discoverability needs review.
+
+All five new usability reports are self-reported. N01, N02, N04 and N05 did not provide task timings. Keep these reports separate from the earlier observed and reported create/find measure.

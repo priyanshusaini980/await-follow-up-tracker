@@ -91,3 +91,5 @@ R01–R05 are five confirmed eligible adult interviews, meeting the numeric targ
 [N03](outside-network-study-results.md) supplied a consented account of a delayed refund and reported no prior personal or professional connection to the researcher.
 
 [N04](outside-network-study-results.md) supplied a consented account of a delayed complaint response and reported no prior personal or professional connection to the researcher.
+
+[N05](outside-network-study-results.md) supplied a consented account of a delayed internship response and reported no prior personal or professional connection to the researcher. The five accounts describe difficulties with follow-up dates or tracking pending requests. N02's prior professional connection remains unconfirmed.
