@@ -2,7 +2,7 @@
 
 ## 21 December 2026
 
-**Progress** Two anonymous participants have supplied short accounts and usability reports. N03–N05 remain pending. The planned sample is 3–5 adults.
+**Progress** Three anonymous participants have supplied short accounts and usability reports. N04–N05 remain pending. The planned sample is 3–5 adults. N02's prior professional connection was not separately recorded.
 
 ### N01
 
@@ -22,5 +22,14 @@
 - **Difficulty** They reported frequently forgetting follow-up dates and struggling to manage multiple pending responses.
 - **Usability** They reported adding a follow-up, scheduling a reminder, updating its status and navigating without assistance. They described the interface as simple and useful for managing pending responses.
 - **Evidence limits** The outcomes were volunteer reported. Task timing, platform and actual notification delivery were not recorded.
+
+### N03
+
+- **Eligibility and consent** Adult, 18 or older. The volunteer reported no prior personal or professional connection to the researcher. They consented to participation and anonymous notes on GitHub.
+- **Waiting experience** The volunteer waited approximately 10 days for an online shopping refund.
+- **Current method** They used WhatsApp conversations, screenshots and phone reminders.
+- **Difficulty** They reported forgetting follow-up dates and searching old conversations for updates.
+- **Usability** They reported creating a follow-up, setting a reminder, updating its status and marking it completed. They described the app as easy to navigate and helpful for organizing pending requests.
+- **Evidence limits** The outcomes were self-reported. Task timing, platform and actual notification delivery were not recorded.
 
 These accounts support further exploration of the follow-up hypothesis. The reports cannot establish demand or a general usability result. The [study kit](outside-network-study.md) describes the remaining recruitment and observation steps.
