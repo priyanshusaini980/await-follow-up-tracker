@@ -34,6 +34,7 @@ import { BrandMark, editorial, Icon, PageHeading, EmptyPanel, PillButton, Summar
 
 // Keep the launch gate out of subsequent route changes in this app session.
 let startupDismissedForSession = false;
+let nativeRemindersRestoredForSession = false;
 
 const STORE_KEY = 'await.records.v1';
 const { nextRecurringDate } = recurrence;
@@ -56,9 +57,10 @@ if (Platform.OS !== 'web') {
 const remindersController = reminderController.createReminderController({
   list: () => Notifications.getAllScheduledNotificationsAsync(),
   cancel: id => Notifications.cancelScheduledNotificationAsync(id),
-  permission: async () => {
+  permission: async (request = true) => {
     const current = await Notifications.getPermissionsAsync();
-    return (current.granted ? current : await Notifications.requestPermissionsAsync()).granted;
+    if (current.granted || !request) return current.granted;
+    return (await Notifications.requestPermissionsAsync()).granted;
   },
   schedule: (item, when) => Notifications.scheduleNotificationAsync({
     content: { title: 'Await: time for a follow-up', body: item.title, data: { itemId: item.id }, sound: false },
@@ -138,8 +140,21 @@ function AwaitApp({ initialTab }) {
           [STORE_KEY, CATEGORY_KEY, PREFERENCES_KEY, ONBOARDING_KEY],
           { records: [], categories: CATEGORIES },
         );
+        if (Platform.OS === 'android') {
+          try {
+            await Notifications.setNotificationChannelAsync('followups', { name: 'Follow-up reminders', importance: 5 });
+          } catch { /* Notifications can be unavailable in some preview clients. */ }
+        }
         if (!active) return;
-        setRecords(legacySamples.removeUntouchedSamples(snapshot.records));
+        const savedRecords = legacySamples.removeUntouchedSamples(snapshot.records);
+        if (Platform.OS !== 'web' && !nativeRemindersRestoredForSession) {
+          nativeRemindersRestoredForSession = true;
+          // Android can remove alarms on force stop while retaining Expo's
+          // schedule records. Rearm future alarms without prompting for permission.
+          Promise.all(savedRecords.map(item => remindersController.restore(item, snapshot.preferences.reminders !== false, Platform.OS === 'android')))
+            .catch(() => showToast('Some device reminders could not be restored. Check notification settings.'));
+        }
+        setRecords(savedRecords);
         setCategories(snapshot.categories);
         setHasEntered(snapshot.entered);
         setDark(appearance.resolveDarkAppearance(snapshot.preferences));
@@ -150,9 +165,6 @@ function AwaitApp({ initialTab }) {
         if (active) setStartupError(true);
         return;
       }
-      try {
-        if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('followups', { name: 'Follow-up reminders', importance: 5 });
-      } catch { /* Notifications can be unavailable in some preview clients. */ }
     })();
     return () => { active = false; };
   }, [loadAttempt]);

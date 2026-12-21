@@ -92,3 +92,39 @@ test('failed cancellation prevents a duplicate and later attempts can recover', 
   assert.equal(await env.controller.schedule(item, true), 'scheduled');
   assert.equal(env.queue().length, 2);
 });
+
+test('startup restores missing reminders and rearms stale Android records', async () => {
+  const env = setup();
+  const permissionRequests = [];
+  env.adapter.permission = async request => { permissionRequests.push(request); return true; };
+  assert.equal(await env.controller.restore(item, true, true), 'scheduled');
+  const first = env.queue().find(n => n.content.data.itemId === item.id).identifier;
+  assert.equal(await env.controller.restore(item, true), 'existing');
+  assert.equal(await env.controller.restore(item, true, true), 'scheduled');
+  const matching = env.queue().filter(n => n.content.data.itemId === item.id);
+  assert.equal(matching.length, 1);
+  assert.notEqual(matching[0].identifier, first);
+  assert.equal(matching[0].when.getHours(), 9);
+  assert.deepEqual(permissionRequests, [false, false, false]);
+  assert.equal(env.queue().filter(n => n.content.data.itemId === 'other').length, 1);
+});
+
+test('startup restoration skips disabled, sample, resolved and past items without prompting', async () => {
+  const env = setup();
+  let permissionCalls = 0;
+  env.adapter.permission = async () => { permissionCalls++; return false; };
+  for (const [record, enabled] of [
+    [item, false], [{ ...item, isSample: true }, true],
+    [{ ...item, status: 'done' }, true], [{ ...item, dueDate: '2026-12-14' }, true],
+  ]) assert.equal(await env.controller.restore(record, enabled, true), 'skipped');
+  assert.equal(permissionCalls, 0);
+  assert.equal(await env.controller.restore(item, true, true), 'denied');
+  assert.equal(permissionCalls, 1);
+  assert.equal(env.queue().length, 1);
+});
+
+test('a cancellation after startup restoration wins', async () => {
+  const env = setup();
+  await Promise.all([env.controller.restore(item, true, true), env.controller.cancel(item.id)]);
+  assert.equal(env.queue().length, 1);
+});
