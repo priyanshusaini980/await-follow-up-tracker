@@ -1,6 +1,6 @@
 # Outside-network validation kit
 
-**Prepared 2026-12-18. Updated 2026-12-21.** [N01–N03](outside-network-study-results.md) provided consented anonymous accounts and self-reported usability results. N02's prior professional relationship was not separately recorded. The target is 3–5 adults outside the owner's existing network. Record only consented, anonymous notes. Use fictional records in the app.
+**Prepared 2026-12-18. Updated 2026-12-21.** [N01–N04](outside-network-study-results.md) provided consented anonymous accounts and self-reported usability results. N02's prior professional relationship was not separately recorded. The target is 3–5 adults outside the owner's existing network. Record only consented, anonymous notes. Use fictional records in the app.
 
 ## Recruitment message
 

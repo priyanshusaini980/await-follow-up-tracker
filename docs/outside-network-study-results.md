@@ -2,7 +2,7 @@
 
 ## 21 December 2026
 
-**Progress** Three anonymous participants have supplied short accounts and usability reports. N04–N05 remain pending. The planned sample is 3–5 adults. N02's prior professional connection was not separately recorded.
+**Progress** Four anonymous participants have supplied short accounts and usability reports. N05 remains pending. The planned sample is 3–5 adults. N02's prior professional connection was not separately recorded.
 
 ### N01
 
@@ -31,5 +31,15 @@
 - **Difficulty** They reported forgetting follow-up dates and searching old conversations for updates.
 - **Usability** They reported creating a follow-up, setting a reminder, updating its status and marking it completed. They described the app as easy to navigate and helpful for organizing pending requests.
 - **Evidence limits** The outcomes were self-reported. Task timing, platform and actual notification delivery were not recorded.
+
+### N04
+
+- **Eligibility and consent** Adult, 18 or older. The volunteer reported no prior personal or professional relationship with the researcher. They consented to participation and anonymous publication on GitHub.
+- **Waiting experience** The volunteer waited approximately seven days for a response to a customer service complaint.
+- **Current method** They used email history and mobile calendar reminders.
+- **Difficulty** They reported missing follow-up deadlines and struggling to organize multiple unresolved requests.
+- **Usability** They reported creating a follow-up, scheduling a reminder, editing its details and resolving it without assistance. They described the app as convenient and user-friendly.
+- **Suggestion** Add customizable reminder intervals. This is a candidate for further review.
+- **Evidence limits** The volunteer reported the outcomes. Task timing, platform and actual notification delivery were not recorded.
 
 These accounts support further exploration of the follow-up hypothesis. The reports cannot establish demand or a general usability result. The [study kit](outside-network-study.md) describes the remaining recruitment and observation steps.

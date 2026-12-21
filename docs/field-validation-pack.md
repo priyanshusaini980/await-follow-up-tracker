@@ -131,3 +131,5 @@ T05 confirmed creating the follow-up and finding its date without help. The resu
 [N02](outside-network-study-results.md) reported adding a follow-up, scheduling a reminder and updating its status without assistance. The volunteer permitted anonymous public notes. Task time, platform and actual notification delivery were not recorded.
 
 [N03](outside-network-study-results.md) reported creating a follow-up, setting a reminder, updating its status and marking it completed. The volunteer permitted anonymous public notes. Direct observation, task time and actual notification delivery were not recorded.
+
+[N04](outside-network-study-results.md) reported creating, editing and resolving a follow-up and scheduling a reminder without assistance. The volunteer suggested customizable reminder intervals. Task time and actual notification delivery were not recorded.
