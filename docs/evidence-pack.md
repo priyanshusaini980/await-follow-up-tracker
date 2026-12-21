@@ -621,3 +621,13 @@ N05 provided consented anonymous notes about a delayed internship response. They
 The owner confirmed N02–N05 were independent interviews. Together with N01, the five accounts meet the planned independent interview sample size. All usability outcomes remain self-reported.
 
 The work used USB device inspection, shell commands, source editing, focused tests, Expo build tools, Git and official documentation. Per-call token counts and reasoning effort were not exposed. The record excludes personal chat exchanges.
+
+### 2026-12-21 — iOS standalone verification
+
+The linked Expo project had no iOS builds and the device lookup reported no Apple teams. Full Xcode was unavailable and Expo Simulators reported unavailable. The owner confirmed there was no standalone iOS build or Apple Developer team yet.
+
+The iOS JavaScript export, isolated Expo prebuild, TypeScript check and 31 Node tests passed. An unsigned simulator QA profile was added in [commit aba3fba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/aba3fba). The [EAS build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/3fc0e90e-e4b4-4a77-b455-09ef565b142c) ran from 16:06:46 to 16:15:55 UTC. Its downloaded archive contained the expected bundle ID, simulator executable and embedded JavaScript. [Verification details](ios-standalone-verification.md) include the SHA-256 and limits.
+
+The simulator app could not be launched here. Physical iPhone installation, offline relaunch, notification delivery and TestFlight processing remain unverified. No signing credentials were changed or store submission made.
+
+The work used the Expo app stores and simulator skills, Expo build tools, shell and repository inspection, tests, Git and official documentation. Per-call token counts and reasoning effort were unavailable for this turn.

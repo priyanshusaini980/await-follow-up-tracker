@@ -13441,3 +13441,33 @@ The [dated work log](docs/evidence-pack.md) links the results. The current sessi
 ### 2026-12-18 — Android build completion
 
 The [development APK](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/5b2c7506-ef43-4552-9678-25aae09420b6) finished at 08:25 UTC. The [build record](docs/native-build-record.md) includes the retained preview APK checksum. The [work log](docs/evidence-pack.md#2026-12-18--android-development-build-and-preview-retention) records the verification limits.
+
+### 2026-12-21 — Android recovery and outside-network evidence
+
+USB inspection verified the installed preview on a Redmi Note 7 Pro running Android 10. The [device run](docs/native-device-checklist.md) records save, reschedule, off/on, resolution and recurrence. Force stop removed an Android alarm while the app still listed a pending reminder. [Commit 5dd71ba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/5dd71ba) rearms future Android alarms on launch. Nine controller tests passed. The [replacement preview](docs/native-build-record.md) restored the alarm after force stop and relaunch on the phone.
+
+The user scheduled a synthetic delivery check for 22 December at 9:00 AM local. The Android alarm was present. Delivery remains unobserved. Standalone iOS and reboot checks remain open.
+
+[N01](docs/outside-network-study-results.md) consented to anonymous public notes and reported a successful usability session. The participant's account is self-reported.
+
+N02 provided consented anonymous notes and reported completing the core tasks without assistance. The volunteer reported no prior personal connection to the researcher. The owner later confirmed the interview was independent. The original notes did not separately record professional ties.
+
+N03 provided consented anonymous notes about a delayed refund and reported completing the follow-up, reminder and resolution tasks. They reported no prior personal or professional connection to the researcher.
+
+N04 provided consented anonymous notes about a delayed complaint response. They reported completing creation, editing, reminder scheduling and resolution without assistance. They suggested customizable reminder intervals.
+
+N05 provided consented anonymous notes about a delayed internship response. They reported creating and editing a request, configuring a reminder and updating its status independently. They suggested categories. The app already provides category controls, so discoverability merits review.
+
+The owner confirmed N02–N05 were independent interviews. Together with N01, the five accounts meet the planned independent interview sample size. All usability outcomes remain self-reported.
+
+The work used USB device inspection, shell commands, source editing, focused tests, Expo build tools, Git and official documentation. Per-call token counts and reasoning effort were not exposed. The record excludes personal chat exchanges.
+
+### 2026-12-21 — iOS standalone verification
+
+The linked Expo project had no iOS builds and the device lookup reported no Apple teams. Full Xcode was unavailable and Expo Simulators reported unavailable. The owner confirmed there was no standalone iOS build or Apple Developer team yet.
+
+The iOS JavaScript export, isolated Expo prebuild, TypeScript check and 31 Node tests passed. An unsigned simulator QA profile was added in [commit aba3fba](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/aba3fba). The [EAS build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/3fc0e90e-e4b4-4a77-b455-09ef565b142c) ran from 16:06:46 to 16:15:55 UTC. Its downloaded archive contained the expected bundle ID, simulator executable and embedded JavaScript. [Verification details](docs/ios-standalone-verification.md) include the SHA-256 and limits.
+
+The simulator app could not be launched here. Physical iPhone installation, offline relaunch, notification delivery and TestFlight processing remain unverified. No signing credentials were changed or store submission made.
+
+The work used the Expo app stores and simulator skills, Expo build tools, shell and repository inspection, tests, Git and official documentation. Per-call token counts and reasoning effort were unavailable for this turn.

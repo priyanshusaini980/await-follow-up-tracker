@@ -1,5 +1,9 @@
 # Native device validation — Await
 
+## 2026-12-21 — iOS standalone status
+
+The [unsigned simulator build](ios-standalone-verification.md) compiled and its archive was inspected. No compatible simulator was available to launch it, and no signed iPhone build was available. Physical iOS checks and delivery remain pending. Use the per-device run sheet below when a signed build is available.
+
 **Prepared 2026-12-12. Updated 2026-12-21.**
 **Status.** The Android standalone preview passed the save, edit, off/on, resolve and recurrence checks. A replacement preview restored the Android alarm after force stop and relaunch. Actual delivery, reboot behavior and standalone iOS checks remain open. Earlier Expo Go observations are recorded below.
 

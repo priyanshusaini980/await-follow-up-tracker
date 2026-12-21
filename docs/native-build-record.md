@@ -1,5 +1,9 @@
 # Native build record
 
+## 2026-12-21 — iOS Simulator QA build
+
+The [unsigned iOS Simulator build](https://expo.dev/accounts/1saini1/projects/await-mobile/builds/3fc0e90e-e4b4-4a77-b455-09ef565b142c) finished from commit `aba3fba`. [Artifact inspection and verification limits](ios-standalone-verification.md) document the embedded bundle and checksum. It cannot install on an iPhone or be submitted to TestFlight.
+
 **18 December 2026.** EAS was on the Free plan at the billing check, with 0 of 30 builds used. No paid plan or Apple membership was purchased.
 
 | Platform / profile | Status | Evidence |
