@@ -84,4 +84,6 @@ R01–R05 are five confirmed eligible adult interviews, meeting the numeric targ
 
 ## 21 December follow-up
 
-[N01](outside-network-study-results.md) supplied an additional consented account from outside the owner's network. Further participants remain pending.
+[N01](outside-network-study-results.md) supplied an additional consented account from outside the owner's network.
+
+[N02](outside-network-study-results.md) supplied a consented account of a delayed job application. They reported no prior personal connection to the researcher. A professional connection was not separately recorded.

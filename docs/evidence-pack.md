@@ -13,7 +13,7 @@ The project brief describes a common gap: task managers track what the user must
 
 **Current problem hypothesis:** people lose time and mental energy remembering who they are waiting on, when to follow up, and what they have already tried.
 
-**Research still needed** Five external short-form interviews in [the synthesis](understand-synthesis.md) came through the owner's network. [N01](outside-network-study-results.md) supplied one consented outside-network account and a self-reported usability result. Further independent participants remain pending. App examples are sample records.
+**Research still needed** Five external short-form interviews in [the synthesis](understand-synthesis.md) came through the owner's network. [N01 and N02](outside-network-study-results.md) supplied consented accounts and self-reported usability results. N02's professional relationship with the researcher was not separately recorded. Further participants remain pending. App examples are sample records.
 
 ## Lifecycle evidence
 
@@ -21,10 +21,10 @@ The user supplied the complete official sequence on 2026-12-11: **Understand, Pl
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| 1. Understand | Numeric interview target met within network | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Outside-network results](outside-network-study-results.md) record one additional account. Further independent research remains open. |
+| 1. Understand | Numeric interview target met within network | [Synthesis](understand-synthesis.md) records five adult short-form interviews from the owner's network. [Outside-network results](outside-network-study-results.md) record two additional accounts. Further independent research remains open. |
 | 2. Plan | Dated plan and feedback logged | [Plan](plan.md) defines scope, risks and targets. [Two reviewer responses](field-validation-pack.md) informed the mobile-only reminder explanation. Full walkthrough details were not captured. |
 | 3. Build | Core flow implemented | [App source](../await-mobile/App.js) implements local follow-ups, contact history and recurrence. [Web storage](../await-mobile/src/lib/storage.web.js) and the release worker support offline use. |
-| 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. [N01](outside-network-study-results.md) separately reported completing three tasks. |
+| 4. Test | Automated and user checks recorded | [QA](qa-record.md) and [field validation](field-validation-pack.md) record 5/5 unaided create/find results, one observed and four reported. [N01 and N02](outside-network-study-results.md) separately reported completing tasks. |
 | 5. Review | Findings and decisions recorded | [Review](review.md) and [criteria review](criteria-review-2026-12-15.md) link feedback to date confirmations, platform labels and accessibility improvements. Formal audits remain open. |
 | 6. Document | Evidence complete | [Documentation completion](documentation-completion.md) maps the latest changes, setup, offline installation, privacy and verification. [README](../README.md), this pack and the [release checklist](release-readiness.md) link the supporting records. |
 | 7. Ship | Live web release | [Public source](https://github.com/priyanshusaini980/await-follow-up-tracker) and [installed web release](https://priyanshusaini980.github.io/await-follow-up-tracker/) are available. Signed native builds are not claimed. |
@@ -608,6 +608,8 @@ USB inspection verified the installed preview on a Redmi Note 7 Pro running Andr
 
 The user scheduled a synthetic delivery check for 22 December at 9:00 AM local. The Android alarm was present. Delivery remains unobserved. Standalone iOS and reboot checks remain open.
 
-[N01](outside-network-study-results.md) consented to anonymous public notes and reported a successful usability session. The participant's account is self-reported. N02–N05 remain pending.
+[N01](outside-network-study-results.md) consented to anonymous public notes and reported a successful usability session. The participant's account is self-reported.
+
+N02 later provided consented anonymous notes and reported completing the core tasks without assistance. N03–N05 remain pending. The volunteer reported no prior personal connection to the researcher. A professional connection was not separately recorded.
 
 The work used USB device inspection, shell commands, source editing, focused tests, Expo build tools, Git and official documentation. Per-call token counts and reasoning effort were not exposed. The record excludes personal chat exchanges.

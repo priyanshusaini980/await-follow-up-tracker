@@ -127,3 +127,5 @@ T05 confirmed creating the follow-up and finding its date without help. The resu
 ### 2026-12-21 — Outside-network usability report
 
 [N01](outside-network-study-results.md) reported creating a follow-up, setting a reminder and updating its status. The participant permitted anonymous public notes. Task time, platform and direct observation were not recorded. Keep this report separate from the earlier create/find measure.
+
+[N02](outside-network-study-results.md) reported adding a follow-up, scheduling a reminder and updating its status without assistance. The volunteer permitted anonymous public notes. Task time, platform and actual notification delivery were not recorded.
