@@ -2,18 +2,26 @@
 
 ## 22 December 2026 — physical iPhone
 
-The [iOS verification record](ios-standalone-verification.md) covers a locally signed Release build on an iPhone 15 Pro. The owner reported successful scheduling, rescheduling, reminder toggles, resolution, recurrence and offline reopening. Actual alert delivery remains pending. TestFlight requires an enrolled Apple Developer Program team.
+The [iOS verification record](ios-standalone-verification.md) covers a locally signed Release build on an iPhone 15 Pro. The owner reported successful scheduling, rescheduling, reminder toggles, resolution, recurrence, offline reopening and delivery of an alert scheduled for 22 December. The separate 23 December check remains pending. TestFlight requires an enrolled Apple Developer Program team.
+
+## 22 December 2026 — iPhone delivery report
+
+The owner confirmed that the standalone Await app delivered a `QA iOS delivery` alert scheduled for 22 December at 9:00 AM local. The exact arrival timestamp was not separately recorded. The occurrence scheduled for 23 December remains pending.
+
+## 22 December 2026 — Android delivery report
+
+The owner reported receiving the Android delivery alert as scheduled. The [physical Android run](#2026-12-21--android-physical-preview) recorded an alarm for 22 December at 9:00 AM local. The report is consistent with that schedule. The exact delivery timestamp and notification identity were not independently inspected. Reboot behavior remains unverified.
 
 ## 2026-12-21 — iOS standalone status
 
 The [unsigned simulator build](ios-standalone-verification.md) compiled and its archive was inspected. No compatible simulator was available to launch it, and no signed iPhone build was available. Physical iOS checks and delivery remain pending. Use the per-device run sheet below when a signed build is available.
 
-**Prepared 2026-12-12. Updated 2026-12-21.**
-**Status.** The Android standalone preview passed the save, edit, off/on, resolve and recurrence checks. A replacement preview restored the Android alarm after force stop and relaunch. Actual delivery, reboot behavior and standalone iOS checks remain open. Earlier Expo Go observations are recorded below.
+**Prepared 2026-12-12. Updated 2026-12-22.**
+**Status.** The Android and iOS standalone runs passed the reported lifecycle checks. The owner reported delivery of alerts scheduled for 22 December on both devices. The iOS occurrence scheduled for 23 December, reboot behavior and TestFlight remain open. Earlier Expo Go observations are recorded below.
 
 ## Run prerequisite
 
-The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. This workstation has Xcode Command Line Tools but not full Xcode or `simctl`. Android platform tools were downloaded for the physical run. EAS is signed in as `@1saini1`. The [Android preview APK](native-build-record.md) has finished. Cloud simulator availability reports unavailable on the current account plan.
+The app uses native notifications, SQLite, calendar, and document/photo picker modules. The web release cannot verify native OS behavior. Full Xcode was installed for the 22 December physical iPhone run. Android platform tools were downloaded for the physical run. EAS is signed in as `@1saini1`. The [Android preview APK](native-build-record.md) has finished. Cloud simulator availability reports unavailable on the current account plan.
 
 The project owner signed into EAS, and the project `@1saini1/await-mobile` is linked. Expo Go reminder delivery has already been reported by the owner on both phones. Use the checklist below to complete lifecycle checks in Expo Go. Calendar integration is not available in Expo Go; that feature needs a development build. The app now identifies web reminders as mobile-only. Do not record a device as tested until the installed app and OS versions are written below.
 

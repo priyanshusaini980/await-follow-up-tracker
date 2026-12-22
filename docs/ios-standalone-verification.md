@@ -39,6 +39,8 @@ Resolving that item showed zero pending reminders. Resolving a separate follow-u
 
 The owner enabled Airplane Mode with Wi-Fi off, closed Await from the app switcher and reopened it from the Home Screen. They reported that Await opened offline and the saved QA entries remained in Trackers.
 
-The owner reported scheduling `QA iOS delivery` for Tomorrow and placing Await in the background. The target is 9:00 AM local on 23 December. Actual notification delivery remains pending until an alert is observed.
+The owner reported scheduling `QA iOS delivery` for Tomorrow and placing Await in the background. The target is 9:00 AM local on 23 December. Delivery of this occurrence remains pending.
+
+The owner also reported receiving a `QA iOS delivery` alert from the standalone Await app and identified its scheduled time as 22 December at 9:00 AM local. The exact time it appeared was not separately recorded. The check scheduled for 23 December remains pending.
 
 The Personal Team build supports testing on the owner's phone. TestFlight still requires an enrolled Apple Developer Program team and an App Store Connect upload. No TestFlight submission was made.

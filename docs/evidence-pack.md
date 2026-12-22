@@ -641,3 +641,11 @@ The owner reported one pending reminder after saving and rescheduling, zero then
 The owner scheduled a 9:00 AM local delivery check for 23 December and backgrounded Await. Delivery remains pending. The owner chose to continue with the free Personal Team. TestFlight requires an enrolled Apple Developer Program team and remains pending.
 
 The work used Xcode, CocoaPods, device tools and signature inspection. Physical interaction results were reported by the owner. Per-call token counts and reasoning effort were unavailable.
+
+### 2026-12-22 — Android delivery report
+
+The owner reported receiving the Android delivery alert as scheduled. The standalone Android run recorded an alarm for 22 December at 9:00 AM local. The exact delivery timestamp and notification identity were not independently inspected. See the [device record](native-device-checklist.md#22-december-2026--android-delivery-report). Reboot behavior remains unverified.
+
+### 2026-12-22 — iPhone delivery report
+
+The owner confirmed receiving a `QA iOS delivery` alert from the standalone Await app. Its scheduled time was 22 December at 9:00 AM local. The exact arrival timestamp was not separately recorded. The separate occurrence scheduled for 23 December remains pending. See the [iOS verification record](ios-standalone-verification.md).
