@@ -26,3 +26,19 @@ Check the startup screen, local workspace, sample flow and record creation. Clos
 An Apple Developer team can sign an ad hoc preview for a registered device or create a store build for TestFlight. Register the device and complete signing privately using the official [Expo internal distribution flow](https://docs.expo.dev/build/internal-distribution/). For TestFlight, follow the [Expo iOS submission guide](https://docs.expo.dev/submit/ios/) and verify Apple processing and tester access separately.
 
 Once an installable build is available, use the [device run sheet](native-device-checklist.md) with synthetic data. Record actual permission, scheduling, rescheduling, cancellation, recurrence, offline relaunch and delivery results. Leave delivery pending until an alert is observed.
+
+## 22 December 2026 — physical iPhone
+
+The owner signed into Xcode with a Personal Team, connected an iPhone 15 Pro running iOS 27.2.1 and enabled Developer Mode. A local Release build of commit `da7c40b` installed successfully. Signature verification passed, the provisioning profile included the connected phone, and the embedded JavaScript bundle was present. The owner confirmed Await opened after iOS trust guidance. Version `1.1.0`, build `1`.
+
+The embedded JavaScript SHA-256 was `b7999565341134fd639cfb67dc3e903cb60958869a137a0636ddc603229abb5b`. Xcode reported a script sandbox error on the first signed build. A build with script sandboxing disabled for that invocation succeeded.
+
+The owner reported that notification permission was allowed and the new `QA iOS check` showed one pending reminder. Editing the date to Next week still showed one pending reminder. Turning Local reminders off and on showed zero and then one pending reminder. These counts came from Await's device reminder check and were reported by the owner.
+
+Resolving that item showed zero pending reminders. Resolving a separate follow-up with a one day repeat created a waiting occurrence that showed one pending reminder. The owner reported both results.
+
+The owner enabled Airplane Mode with Wi-Fi off, closed Await from the app switcher and reopened it from the Home Screen. They reported that Await opened offline and the saved QA entries remained in Trackers.
+
+The owner reported scheduling `QA iOS delivery` for Tomorrow and placing Await in the background. The target is 9:00 AM local on 23 December. Actual notification delivery remains pending until an alert is observed.
+
+The Personal Team build supports testing on the owner's phone. TestFlight still requires an enrolled Apple Developer Program team and an App Store Connect upload. No TestFlight submission was made.

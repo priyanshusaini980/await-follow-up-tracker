@@ -13471,3 +13471,13 @@ The iOS JavaScript export, isolated Expo prebuild, TypeScript check and 31 Node 
 The simulator app could not be launched here. Physical iPhone installation, offline relaunch, notification delivery and TestFlight processing remain unverified. No signing credentials were changed or store submission made.
 
 The work used the Expo app stores and simulator skills, Expo build tools, shell and repository inspection, tests, Git and official documentation. Per-call token counts and reasoning effort were unavailable for this turn.
+
+### 2026-12-22 — Physical iPhone verification
+
+A locally signed Release build of commit `da7c40b` was installed on an iPhone 15 Pro running iOS 27.2.1. Signature verification passed and the provisioning profile included the device. The owner confirmed the app opened.
+
+The owner reported one pending reminder after saving and rescheduling, zero then one after disabling and enabling reminders, zero after resolving, and one for the next recurring occurrence. Offline reopening preserved the QA entries. The [iOS verification record](docs/ios-standalone-verification.md) documents the build and the limits of these observations.
+
+The owner scheduled a 9:00 AM local delivery check for 23 December and backgrounded Await. Delivery remains pending. The owner chose to continue with the free Personal Team. TestFlight requires an enrolled Apple Developer Program team and remains pending.
+
+The work used Xcode, CocoaPods, device tools and signature inspection. Physical interaction results were reported by the owner. Per-call token counts and reasoning effort were unavailable.

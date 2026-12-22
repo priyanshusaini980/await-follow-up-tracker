@@ -1,5 +1,9 @@
 # Native device validation — Await
 
+## 22 December 2026 — physical iPhone
+
+The [iOS verification record](ios-standalone-verification.md) covers a locally signed Release build on an iPhone 15 Pro. The owner reported successful scheduling, rescheduling, reminder toggles, resolution, recurrence and offline reopening. Actual alert delivery remains pending. TestFlight requires an enrolled Apple Developer Program team.
+
 ## 2026-12-21 — iOS standalone status
 
 The [unsigned simulator build](ios-standalone-verification.md) compiled and its archive was inspected. No compatible simulator was available to launch it, and no signed iPhone build was available. Physical iOS checks and delivery remain pending. Use the per-device run sheet below when a signed build is available.
