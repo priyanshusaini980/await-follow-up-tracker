@@ -649,3 +649,7 @@ The owner reported receiving the Android delivery alert as scheduled. The standa
 ### 2026-12-22 — iPhone delivery report
 
 The owner confirmed receiving a `QA iOS delivery` alert from the standalone Await app. Its scheduled time was 22 December at 9:00 AM local. The exact arrival timestamp was not separately recorded. The separate occurrence scheduled for 23 December remains pending. See the [iOS verification record](ios-standalone-verification.md).
+
+### 2026-12-23 — iPhone delivery confirmation
+
+The owner reported receiving the standalone Await alert scheduled for 23 December at 9:00 AM local. The exact arrival timestamp was not independently inspected. The [iOS verification record](ios-standalone-verification.md) contains the physical build and lifecycle evidence. TestFlight and reboot behavior remain open.

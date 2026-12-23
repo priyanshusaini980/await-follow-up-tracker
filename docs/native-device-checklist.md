@@ -2,11 +2,15 @@
 
 ## 22 December 2026 — physical iPhone
 
-The [iOS verification record](ios-standalone-verification.md) covers a locally signed Release build on an iPhone 15 Pro. The owner reported successful scheduling, rescheduling, reminder toggles, resolution, recurrence, offline reopening and delivery of an alert scheduled for 22 December. The separate 23 December check remains pending. TestFlight requires an enrolled Apple Developer Program team.
+The [iOS verification record](ios-standalone-verification.md) covers a locally signed Release build on an iPhone 15 Pro. The owner reported successful scheduling, rescheduling, reminder toggles, resolution, recurrence, offline reopening and delivery of alerts scheduled for 22 and 23 December. TestFlight requires an enrolled Apple Developer Program team.
 
 ## 22 December 2026 — iPhone delivery report
 
-The owner confirmed that the standalone Await app delivered a `QA iOS delivery` alert scheduled for 22 December at 9:00 AM local. The exact arrival timestamp was not separately recorded. The occurrence scheduled for 23 December remains pending.
+The owner confirmed that the standalone Await app delivered a `QA iOS delivery` alert scheduled for 22 December at 9:00 AM local. The exact arrival timestamp was not separately recorded.
+
+## 23 December 2026 — iPhone delivery report
+
+The owner reported receiving the standalone iPhone alert scheduled for 23 December at 9:00 AM local. The exact arrival timestamp was not independently inspected.
 
 ## 22 December 2026 — Android delivery report
 
@@ -16,8 +20,8 @@ The owner reported receiving the Android delivery alert as scheduled. The [physi
 
 The [unsigned simulator build](ios-standalone-verification.md) compiled and its archive was inspected. No compatible simulator was available to launch it, and no signed iPhone build was available. Physical iOS checks and delivery remain pending. Use the per-device run sheet below when a signed build is available.
 
-**Prepared 2026-12-12. Updated 2026-12-22.**
-**Status.** The Android and iOS standalone runs passed the reported lifecycle checks. The owner reported delivery of alerts scheduled for 22 December on both devices. The iOS occurrence scheduled for 23 December, reboot behavior and TestFlight remain open. Earlier Expo Go observations are recorded below.
+**Prepared 2026-12-12. Updated 2026-12-23.**
+**Status.** The Android and iOS standalone runs passed the reported lifecycle checks. The owner reported delivery of alerts scheduled for 22 December on both devices and 23 December on iPhone. Reboot behavior and TestFlight remain open. Earlier Expo Go observations are recorded below.
 
 ## Run prerequisite
 
