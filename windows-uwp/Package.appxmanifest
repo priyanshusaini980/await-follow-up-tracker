@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         IgnorableNamespaces="uap">
+  <Identity Name="AevonDigital.Awaitfollowuptracker"
+            Publisher="CN=23A40B74-4451-4EDB-917F-1B0885185012"
+            Version="1.0.2.0" />
+  <Properties>
+    <DisplayName>Await follow up tracker</DisplayName>
+    <PublisherDisplayName>Aevon Digital</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="en-us" /></Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="AwaitUwp.App">
+      <uap:VisualElements DisplayName="Await follow up tracker" Description="Local-first follow-up tracker"
+          BackgroundColor="#F3EDDF" Square150x150Logo="Assets\Square150.png"
+          Square44x44Logo="Assets\Square44.png" />
+    </Application>
+  </Applications>
+</Package>

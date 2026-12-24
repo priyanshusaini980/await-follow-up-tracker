@@ -1,0 +1,56 @@
+name: Build Await sandboxed Windows MSIX
+on:
+  push:
+    branches: [codex/await-uwp-msix]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: await-mobile/package-lock.json
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build bundled Await web assets
+        working-directory: await-mobile
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run release:web
+      - name: Build UWP package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory windows-uwp/web/await-follow-up-tracker -Force | Out-Null
+          Copy-Item await-mobile/dist/* windows-uwp/web/await-follow-up-tracker -Recurse -Force
+          msbuild windows-uwp/AwaitUwp.csproj /restore /p:Configuration=Release /p:Platform=x64 /p:AppxPackageSigningEnabled=false /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$pwd\uwp-build\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Repack and inspect sandboxed MSIX
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Get-ChildItem uwp-build -Recurse -File | Where-Object { $_.Extension -in '.appx','.msix' -and $_.Name -match 'AwaitUwp' -and $_.FullName -notmatch 'Dependencies' } | Select-Object -First 1
+          if (!$package) { Get-ChildItem uwp-build -Recurse | Select-Object FullName; throw 'UWP package missing' }
+          $sdk = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'x64\makeappx.exe') } | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          $tool = Join-Path $sdk.FullName 'x64\makeappx.exe'
+          & $tool unpack /p $package.FullName /d "$pwd\uwp-unpacked" /v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$manifest = Get-Content uwp-unpacked/AppxManifest.xml
+          if ($manifest.Package.Identity.Name -ne 'AevonDigital.Awaitfollowuptracker' -or $manifest.Package.Properties.DisplayName -ne 'Await follow up tracker' -or (Get-Content uwp-unpacked/AppxManifest.xml -Raw) -match 'runFullTrust') { throw 'Unexpected package identity or restricted capability' }
+          if (!(Test-Path uwp-unpacked/web/await-follow-up-tracker/index.html)) { throw 'Bundled web app missing' }
+          New-Item -ItemType Directory uwp-output | Out-Null
+          & $tool pack /d "$pwd\uwp-unpacked" /p "$pwd\uwp-output\Await_1.0.2.0_x64.msix" /v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $tool unpack /p "$pwd\uwp-output\Await_1.0.2.0_x64.msix" /d "$pwd\uwp-verified" /v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash uwp-output/*.msix -Algorithm SHA256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Await-Sandboxed-Windows-MSIX
+          path: uwp-output/*.msix
+          if-no-files-found: error
