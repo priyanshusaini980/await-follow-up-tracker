@@ -57,3 +57,13 @@ The widget preview can be regenerated with `node scripts/render-widget-preview.c
 The GitHub Actions Pages workflow builds and verifies the release on pushes to `main`, then deploys the public artifact. Verify the live manifest and rerun the PWABuilder report after deployment. PWABuilder's capability checks are heuristic and can differ from actual platform support. Window controls overlay, tabbed display, push and background sync are not required for this app and remain unconfigured.
 
 For Microsoft Store packaging, enter the production URL in PWABuilder and use the identity assigned in Partner Center. Store packaging needs the owner's reserved identity and publisher details. Test the generated package on Windows, including widget installation and offline launch. No Store submission has been made.
+
+## Verification recorded 24 December 2026
+
+Implementation commit [4d013d4](https://github.com/priyanshusaini980/await-follow-up-tracker/commit/4d013d48004470fc139a229630bbe8f7097fc976) was pushed to `main`. [Pages run 116](https://github.com/priyanshusaini980/await-follow-up-tracker/actions/runs/51545796340) completed successfully. The live manifest returned the new fields with the original identity and scope.
+
+PWABuilder analysis `analysis:priyanshusaini980.github.io:900840` completed at 08:31 UTC and reported packaging available. Of the ten requested capabilities, File Handlers, Protocol Handlers, Prefer Related Applications, Share Target, Widgets and Note Taking passed. Related Applications, IARC Rating ID, Edge Side Panel and Scope Extensions remained unconfigured for the reasons above. The analyzer also marked Window Controls Overlay, Tabbed Display, Background Sync and Push Notifications failed. These are intentionally outside the requested functionality. Periodic Sync passed for best-effort widget refresh.
+
+PWABuilder marked Offline Support failed after a browser-target-closed exception. The independent offline check passed with 48 cached files, the server stopped, a restarted browser and a retained offline edit. This does not establish Windows shell or Store package behavior.
+
+Automated checks passed for 34 unit tests, lint, typecheck, Expo dependency compatibility, Expo Doctor (20/20), production web export, Android and iOS JavaScript exports, PWA launch/share tests, workflow smoke, accessibility audit, update handling, secret scan and the high-severity npm audit threshold. The audit still reports six moderate upstream advisories. Windows File Explorer associations, OS sharing and the Widgets Board require physical Windows verification. No Store submission was made.
