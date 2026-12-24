@@ -5,7 +5,7 @@
          IgnorableNamespaces="uap mp">
   <Identity Name="AevonDigital.Awaitfollowuptracker"
             Publisher="CN=23A40B74-4451-4EDB-917F-1B0885185012"
-            Version="1.0.2.0" />
+            Version="1.0.3.0" />
   <mp:PhoneIdentity PhoneProductId="e705753a-825b-448a-9d59-51d51fc071b2"
                     PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
