@@ -103,7 +103,7 @@ async function main() {
     });
     for (const [width, height] of [[1024, 768], [1440, 900], [1920, 1080], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      assert.ok(await page.getByRole('button', { name: 'Dashboard tab' }).isVisible());
+      await page.getByRole('button', { name: 'Dashboard tab' }).waitFor({ state: 'visible' });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Horizontal overflow at ' + width);
     }
     await context.setOffline(true);
