@@ -32,13 +32,24 @@ function validateFiles() {
   assert.equal(manifest.orientation, 'any');
   assert.equal(manifest.launch_handler.client_mode, 'focus-existing');
   assert.ok(manifest.display_override.includes('standalone'));
+  assert.equal(manifest.prefer_related_applications, false);
+  assert.deepEqual(manifest.file_handlers[0].accept['application/json'], ['.json']);
+  assert.equal(manifest.protocol_handlers[0].protocol, 'web+await');
+  assert.equal(manifest.share_target.method, 'POST');
+  assert.equal(manifest.share_target.enctype, 'multipart/form-data');
+  assert.equal(manifest.note_taking.new_note_url, base + '?note=1');
+  assert.equal(manifest.widgets[0].tag, 'await-summary');
+  assert.equal(pngSize(localFile(manifest.widgets[0].screenshots[0].src)), '300x304');
+  for (const asset of [manifest.widgets[0].ms_ac_template, manifest.widgets[0].data]) {
+    JSON.parse(fs.readFileSync(localFile(asset), 'utf8'));
+  }
   for (const image of [...manifest.icons, ...manifest.screenshots]) {
     assert.equal(image.type, 'image/png');
     assert.equal(pngSize(localFile(image.src)), image.sizes);
   }
   for (const shortcut of manifest.shortcuts) {
     const file = localFile(shortcut.url);
-    assert.ok(fs.existsSync(path.join(file, 'index.html')), 'Missing shortcut shell');
+    assert.ok(fs.existsSync(fs.existsSync(file) && fs.statSync(file).isFile() ? file : path.join(file, 'index.html')), 'Missing shortcut shell');
   }
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   new vm.Script(worker);
@@ -95,18 +106,72 @@ async function main() {
     await page.getByRole('button', { name: 'Close dialog' }).click();
     await page.evaluate(targetURL => window.__awaitTestLaunch({ targetURL }), url + base + 'trackers/');
     await page.getByLabel('Search follow-ups').waitFor();
+    // Simulate File Handling API delivery without a Windows shell.
+    await page.evaluate(() => window.__awaitTestLaunch({ files: [{ getFile: async () =>
+      new File(['not json'], 'bad.json', { type: 'application/json' }) }] }));
+    await page.getByText('This file is not valid JSON.').waitFor();
+    const backup = { format: 'await-workspace', version: 1, categories: ['Other'], records: [
+      { id: 'import-test', title: 'Fictional imported check', category: 'Other', dueDate: '2027-01-02', status: 'waiting' },
+    ] };
+    await page.evaluate(data => window.__awaitTestLaunch({ files: [{ getFile: async () =>
+      new File([JSON.stringify(data)], 'await-backup.json', { type: 'application/json' }) }] }), backup);
+    await page.getByText('Restore backup?').waitFor();
+    await page.getByRole('button', { name: 'Merge and restore' }).click();
+    await page.getByText('Fictional imported check', { exact: true }).first().waitFor();
+    await page.evaluate(data => window.__awaitTestLaunch({ files: [{ getFile: async () =>
+      new File([JSON.stringify(data)], 'await-backup.json', { type: 'application/json' }) }] }), backup);
+    await page.getByText('Restore backup?').waitFor();
+    await page.getByRole('button', { name: 'Merge and restore' }).click();
+    await page.getByText('Restored 0 follow-ups · 1 already present').waitFor();
+    await page.getByRole('button', { name: 'Quick note' }).click();
+    await page.getByLabel('Quick note text').fill('Fictional note to follow up');
+    await page.getByRole('button', { name: 'Create follow-up' }).click();
+    assert.equal(await page.getByLabel('What are you waiting on?').inputValue(), 'Fictional note to follow up');
+    await page.getByRole('dialog').filter({ has: page.getByLabel('What are you waiting on?') }).getByRole('button', { name: 'Close dialog' }).click();
+    await page.evaluate(targetURL => window.__awaitTestLaunch({ targetURL }),
+      url + base + '?protocol=' + encodeURIComponent('web+await://agenda'));
+    await page.getByRole('button', { name: 'Agenda tab' }).waitFor();
+    await page.getByRole('button', { name: 'Trackers tab' }).click();
     await page.getByRole('button', { name: 'Dashboard tab' }).click();
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
       if (!navigator.serviceWorker.controller) await new Promise(resolve =>
         navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
     });
-    for (const [width, height] of [[1024, 768], [1440, 900], [1920, 1080], [390, 844]]) {
+    for (const [width, height] of [[1024, 768], [1440, 900], [1920, 1080], [768, 1024], [390, 844], [320, 700]]) {
       await page.setViewportSize({ width, height });
       await page.getByRole('button', { name: 'Dashboard tab' }).waitFor({ state: 'visible' });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Horizontal overflow at ' + width);
     }
     await context.setOffline(true);
+    // Submit the same multipart navigation used by an OS Share Target.
+    await page.evaluate(base => {
+      const form = document.createElement('form');
+      form.method = 'POST'; form.enctype = 'multipart/form-data'; form.action = base + 'share/';
+      for (const [name, value] of [['text', 'Fictional shared receipt'], ['url', 'https://example.org/receipt']]) {
+        const input = document.createElement('input'); input.name = name; input.value = value; form.append(input);
+      }
+      const input = document.createElement('input'); input.type = 'file'; input.name = 'files';
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(['%PDF-1.7 fictional'], 'receipt.pdf', { type: 'application/pdf' }));
+      input.files = transfer.files; form.append(input); document.body.append(form); form.submit();
+    }, base);
+    const shareGate = page.getByRole('button', { name: 'Open Await' });
+    await shareGate.or(page.getByLabel('What are you waiting on?')).first().waitFor();
+    if (await shareGate.isVisible()) await shareGate.click();
+    await page.getByLabel('What are you waiting on?').waitFor();
+    assert.equal(await page.getByLabel('What are you waiting on?').inputValue(), 'Fictional shared receipt');
+    await page.getByText('receipt.pdf', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Save follow-up' }).click();
+    await page.getByText('Fictional shared receipt', { exact: true }).first().waitFor();
+    const notePage = await context.newPage();
+    await notePage.goto(url + base + '?note=1', { waitUntil: 'domcontentloaded' });
+    const gate = notePage.getByRole('button', { name: 'Open Await' });
+    await gate.or(notePage.getByLabel('Quick note text')).first().waitFor();
+    if (await gate.isVisible()) await gate.click();
+    await notePage.getByLabel('Quick note text').waitFor();
+    await notePage.close();
+
     for (const [route, label] of [['trackers/', 'Search follow-ups'], ['calendar/', 'Agenda tab'], ['insights/', 'Insights tab']]) {
       const shortcut = await context.newPage();
       await shortcut.goto(url + base + route, { waitUntil: 'domcontentloaded' });
@@ -118,7 +183,7 @@ async function main() {
       await shortcut.close();
     }
     assert.deepEqual(errors, []);
-    console.log('PWA manifest, icons, screenshots, desktop widths and offline shortcuts passed.');
+    console.log('PWA manifest, Windows assets, launch inputs, backup merge, quick notes, responsive widths, offline share and shortcuts passed.');
   } finally {
     if (browser) await browser.close();
     server.close();

@@ -1,0 +1,15 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "speak": "Await follow-up summary",
+  "body": [
+    { "type": "TextBlock", "text": "Await", "size": "Large", "weight": "Bolder", "color": "Good" },
+    { "type": "TextBlock", "text": "Follow-up summary", "wrap": true, "spacing": "Small" },
+    { "type": "FactSet", "spacing": "Medium", "facts": [
+      { "title": "Pending", "value": "${pending}" },
+      { "title": "Overdue", "value": "${overdue}" },
+      { "title": "Next 7 days", "value": "${upcoming}" }
+    ] },
+    { "type": "TextBlock", "text": "${updated}", "isSubtle": true, "size": "Small", "wrap": true }
+  ]
+}

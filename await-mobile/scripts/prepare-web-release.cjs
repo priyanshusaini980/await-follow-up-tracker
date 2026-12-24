@@ -16,6 +16,7 @@ for (const name of fs.readdirSync(path.join(root, 'pwa-icons'))) {
 for (const name of fs.readdirSync(path.join(root, 'public-pages'))) {
   fs.copyFileSync(path.join(root, 'public-pages', name), path.join(dist, name));
 }
+fs.cpSync(path.join(root, 'pwa-assets'), path.join(dist, 'pwa-assets'), { recursive: true });
 const screenshots = path.join(root, 'pwa-screenshots');
 if (fs.existsSync(screenshots)) {
   fs.cpSync(screenshots, path.join(dist, 'screenshots'), { recursive: true });
@@ -26,6 +27,21 @@ const manifest = {
   lang: 'en', dir: 'ltr', categories: ['productivity'], orientation: 'any',
   start_url: scope, scope, display: 'standalone', background_color: '#F3EDDF', theme_color: '#F3EDDF',
   display_override: ['standalone'], launch_handler: { client_mode: 'focus-existing' },
+  prefer_related_applications: false,
+  file_handlers: [{ action: scope, accept: { 'application/json': ['.json'] }, launch_type: 'single-client' }],
+  protocol_handlers: [{ protocol: 'web+await', url: url('?protocol=%s') }],
+  share_target: { action: url('share/'), method: 'POST', enctype: 'multipart/form-data',
+    params: { title: 'title', text: 'text', url: 'url', files: [{
+      name: 'files', accept: ['image/png', 'image/jpeg', 'application/pdf', 'text/plain'],
+    }] } },
+  note_taking: { new_note_url: url('?note=1') },
+  widgets: [{
+    name: 'Await follow-up summary', description: 'Local counts of pending, overdue and upcoming follow-ups.',
+    tag: 'await-summary', template: 'await-summary-template',
+    ms_ac_template: url('pwa-assets/widget-template.json'), data: url('pwa-assets/widget-data.json'),
+    type: 'application/json', auth: false, multiple: false, update: 86400,
+    screenshots: [{ src: url('pwa-assets/widget-preview.png'), sizes: '300x304', type: 'image/png', platform: 'windows', label: 'Await follow-up summary preview' }],
+  }],
   icons: [192, 512].map(size => ({
     src: url(`icon-${size}.png`), sizes: `${size}x${size}`, type: 'image/png',
     purpose: size === 512 ? 'any maskable' : 'any',
@@ -39,6 +55,7 @@ const manifest = {
     { name: 'Trackers', description: 'Find and manage follow-ups', url: url('trackers/') },
     { name: 'Agenda', description: 'View upcoming check-ins', url: url('calendar/') },
     { name: 'Insights', description: 'Review follow-up insights', url: url('insights/') },
+    { name: 'Quick note', description: 'Capture a note for a follow-up', url: url('?note=1') },
   ],
 };
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest));
@@ -71,7 +88,8 @@ for (const route of ['trackers', 'calendar', 'insights']) {
 
 // Cache only exported application files. User records remain in browser storage.
 const assets = files(dist).filter(name => !['sw.js', '404.html', 'metadata.json'].includes(name)).sort();
-const hash = crypto.createHash('sha256').update(fs.readFileSync(__filename));
+const integrations = fs.readFileSync(path.join(__dirname, 'pwa-worker-integrations.js'), 'utf8');
+const hash = crypto.createHash('sha256').update(fs.readFileSync(__filename)).update(integrations);
 for (const name of assets) hash.update(name).update(fs.readFileSync(path.join(dist, name)));
 const cachePrefix = `await-${crypto.createHash('sha256').update(scope).digest('hex').slice(0, 8)}-`;
 const cacheName = `${cachePrefix}${hash.digest('hex').slice(0, 16)}`;
@@ -94,7 +112,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const target = new URL(request.url);
-  if (request.method !== 'GET' || target.origin !== self.location.origin || !target.pathname.startsWith(ROOT)) return;
+  if (target.origin !== self.location.origin || !target.pathname.startsWith(ROOT)) return;
+  if (request.method === 'POST' && target.pathname === ROOT + 'share/' && !target.search) {
+    event.respondWith(receiveShare(request));
+    return;
+  }
+  if (request.method !== 'GET') return;
   if (request.mode === 'navigate') {
     // The installed app shell opens immediately, even when a network request hangs.
     // A new worker installs the next complete release in a separate cache.
@@ -116,5 +139,5 @@ self.addEventListener('fetch', event => {
   }));
 });
 `;
-fs.writeFileSync(path.join(dist, 'sw.js'), worker);
+fs.writeFileSync(path.join(dist, 'sw.js'), worker + '\n' + integrations);
 console.log(`Prepared installable Await release at ${scope} (${assets.length} static files).`);

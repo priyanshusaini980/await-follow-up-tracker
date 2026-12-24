@@ -1,19 +1,40 @@
 # Await by Aevon Digital — Microsoft Store PWA preparation
 
-## Web release
+Production: [Await](https://priyanshusaini980.github.io/await-follow-up-tracker/) · [Manifest](https://priyanshusaini980.github.io/await-follow-up-tracker/manifest.webmanifest) · [PWABuilder report](https://www.pwabuilder.com/reportcard?site=https://priyanshusaini980.github.io/await-follow-up-tracker/)
 
-The public app is at https://priyanshusaini980.github.io/await-follow-up-tracker/.
-The generated manifest is at https://priyanshusaini980.github.io/await-follow-up-tracker/manifest.webmanifest.
+## Integration decisions
 
-The existing manifest ID, start URL, scope and browser storage keys are retained so an existing installation continues to use its local data. The manifest identifies the app as Await by Aevon Digital and declares English, left-to-right text, productivity, any orientation, standalone display and a focus-existing launch handler. The Trackers, Agenda and Insights shortcuts have real static entry points. The launch handler leaves open dialogs intact.
+| PWABuilder capability | Implementation and limitations |
+| --- | --- |
+| File handlers | The installed PWA accepts JSON files. The launch queue reads one file locally, validates the existing Await backup format and 25 MB limit, and opens the existing restore confirmation. Restore merges records, skips identical entries and preserves conflicting edits under separate IDs. Windows may associate Await with other JSON files too. Invalid files are rejected. |
+| Protocol handlers | `web+await://trackers`, `web+await://agenda`, `web+await://insights` and `web+await://note` open known views or quick note. Other hosts, credentials, ports, paths, queries and fragments are rejected. Browser/OS registration is required. |
+| Prefer related applications | Explicitly false. Await remains independently installable. PWABuilder may treat a false value as an unfulfilled optional capability. |
+| Related applications | Omitted. No verified public Google Play or App Store listing was supplied or found. Add official store URLs and identifiers after publication. |
+| Share target | Installed browsers supporting Web Share Target can POST text, HTTP(S) links and up to three PNG, JPEG, PDF or UTF-8 text files, each at most 2 MB. The service worker validates and stages the draft locally. The user reviews and explicitly saves the follow-up. Unsupported or oversized content is rejected. |
+| IARC rating ID | Omitted until an official rating ID is issued. |
+| Windows widgets | A Windows PWA widget definition, Adaptive Card, fallback data and picker preview are included. The worker reads local records and sends only aggregate counts to the Widgets Board. The user must add the widget. Counts update on local changes and on browser-scheduled periodic sync when available. Refresh is best effort, and the card shows its last update. The preview is a rendered design preview, not a Windows capture. Physical Windows installation and rendering remain unverified. |
+| Edge side panel | Omitted. Microsoft announced deprecation of the sidebar PWA integration in July 2026. The regular app remains responsive at narrow widths. |
+| Note taking | The experimental `note_taking.new_note_url` points to the quick-note dialog. Convert a note into an editable follow-up and explicitly save it. OS exposure depends on browser support. |
+| Scope extensions | Omitted. Await uses its existing GitHub Pages origin and scope; no additional trusted origin needs association. |
 
-The bundled 192px and 512px icons use the existing Await artwork. The 512px icon is also declared maskable. The three screenshots in `await-mobile/pwa-screenshots/` were captured from the actual web app in an isolated browser with fictional records. Two show desktop views and one shows a narrow viewport.
+The stable manifest ID, start URL, scope, IndexedDB keys, icons and existing UI are retained. The app adds no analytics, advertising, remote workspace storage or paid services. The share inbox is separate from workspace records. A draft is consumed once, and expired inbox entries are pruned on subsequent shares. Existing open dialogs are preserved when a new launch arrives.
 
-## Verification
+## Platform requirements
 
-Run from `await-mobile/`:
+File and protocol association, Share Target, note entry and launch queues depend on installed browser support. Test associations from Windows File Explorer and the Windows share sheet on a real Windows device. A browser may prompt before registering a protocol or file association.
+
+Microsoft documents PWA widgets for Windows 11 with a supported Edge/Windows environment. Its development procedure calls for Windows App SDK and Windows Developer Mode. See [PWA widgets](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/how-to/widgets) and [widget picker image requirements](https://learn.microsoft.com/en-us/windows/apps/design/widgets/widgets-picker-integration). Widget counts can be visible to anyone viewing the Widgets Board. No titles, contacts, attachments or notes are exposed. Browser scheduling may delay refresh; opening Await refreshes the local summary.
+
+See [Edge sidebar deprecation](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/how-to/sidebar), [file handlers](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/file_handlers), [protocol handlers](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/protocol_handlers), and the [note-taking proposal](https://github.com/WICG/manifest-incubations/blob/gh-pages/note_taking-explainer.md).
+
+## Build and verify
+
+From `await-mobile/` run
 
 ```sh
+npm ci
+npx expo install --check
+npx expo-doctor
 npm run lint
 npm run typecheck
 npm test
@@ -21,26 +42,18 @@ npm run release:web
 npm run pwa:check
 node scripts/offline-release-check.cjs
 npm run workflow:smoke
-npm run update:check
 node scripts/a11y-audit.cjs
+npm run update:check
+node scripts/secret-scan.cjs
+npm audit --audit-level=high
 ```
 
-The PWA check validates manifest URLs, PNG dimensions, cached assets and shortcut entry points. It exercises desktop and narrow viewports, shortcut navigation, preservation of an open draft and offline shortcut reopening. The offline check uses an isolated browser profile and verifies local data migration and edits after a browser restart. Screenshots can be recaptured with `node scripts/capture-pwa-screenshots.cjs` after building.
+Browser checks require Chrome. Set `CHROME_PATH` if it is installed elsewhere. The PWA check validates assets, scope, handlers and widget assets; exercises simulated OS file launches, duplicate-safe restore, protocol navigation, quick notes and an offline multipart share; and checks widths from 320 to 1920 pixels. The offline test stops the local server, restarts the browser and verifies retained edits. Unit tests cover rejected launch inputs, share validation and widget counts. The web release and native app share source, while browser integrations are guarded to web.
 
-The Expo patch versions were aligned with the SDK compatibility check. A scoped
-`domutils` override under `css-select` addresses the high-severity transitive
-advisories reported by the existing Pages audit. The audit still reports
-moderate upstream advisories, which should be revisited when compatible
-upstream releases are available.
+The widget preview can be regenerated with `node scripts/render-widget-preview.cjs`. The existing app screenshots in `pwa-screenshots/` are captured from the app with fictional records.
 
-## Deployed verification
+## Packaging and deployment
 
-The [PWABuilder report](https://www.pwabuilder.com/reportcard?site=https://priyanshusaini980.github.io/await-follow-up-tracker/) reported the manifest ready for packaging, with 0 required and 0 recommended action items. It listed 4 optional items and 12 additional capabilities. We left native-app association, IARC, scope extensions, file/protocol handlers, sharing, widgets, side panels, title-bar overlays, tabbed display, note-taking integration, background sync and push unconfigured because they are outside this app's current scope.
+The GitHub Actions Pages workflow builds and verifies the release on pushes to `main`, then deploys the public artifact. Verify the live manifest and rerun the PWABuilder report after deployment. PWABuilder's capability checks are heuristic and can differ from actual platform support. Window controls overlay, tabbed display, push and background sync are not required for this app and remain unconfigured.
 
-PWABuilder detected the service worker and its logic. Its offline analyzer logged a browser-target-closed exception on both attempts. An independent, isolated Chromium test of the deployed site successfully cached 45 files, reopened the Trackers shortcut offline and retained an offline edit after reload. All deployed manifest assets and shortcut URLs returned HTTP 200.
-
-## Store packaging
-
-Enter the public URL at https://www.pwabuilder.com/ to inspect the report. For a Microsoft Store package, use the Windows package option and the identity assigned to the app in Partner Center. The package identity and publisher fields must match the owner’s reserved app identity. Review the generated package and Store listing before submission. No Microsoft Store submission has been made.
-
-The app remains local-first. Browser storage is specific to the origin and browser profile. Offline access requires a successful initial load and service worker installation. Browser notification and calendar capabilities remain as described in the app. No analytics or tracking was added.
+For Microsoft Store packaging, enter the production URL in PWABuilder and use the identity assigned in Partner Center. Store packaging needs the owner's reserved identity and publisher details. Test the generated package on Windows, including widget installation and offline launch. No Store submission has been made.

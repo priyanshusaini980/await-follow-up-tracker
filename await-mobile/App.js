@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert, Animated, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView,
   Share, StyleSheet, Switch, Text, TextInput, View,
@@ -17,6 +17,7 @@ import { deleteLocalAccount } from './src/lib/auth';
 import reminderController from './src/lib/reminder-controller';
 import messages from './src/lib/follow-up-message';
 import backup from './src/lib/workspace-backup';
+import pwaLaunch from './src/lib/pwa-launch';
 import { portableRecords, saveBackup, readBackupFile, materializeRecords } from './src/lib/backup-io';
 import MessageComposer from './src/components/MessageComposer';
 import * as Notifications from 'expo-notifications';
@@ -111,6 +112,12 @@ function AwaitApp({ initialTab }) {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [sampleDraft, setSampleDraft] = useState(null);
+  const [prefill, setPrefill] = useState(null);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteText, setNoteText] = useState('');
+  const initialLaunchHandled = useRef(false);
+  const launchBusy = useRef(false);
+  const consumedShares = useRef(new Set());
   const [selected, setSelected] = useState(null);
   const [draftItem, setDraftItem] = useState(null);
   const [pendingBackup, setPendingBackup] = useState(null);
@@ -132,32 +139,58 @@ function AwaitApp({ initialTab }) {
   function navigateTo(name) { if (name !== tab) router.replace(name === 'Home' ? '/' : `/${name.toLowerCase()}`); }
 
   useEffect(() => {
-    // Installed shortcuts can focus an existing window. Keep an open editor
-    // intact and only navigate to known, same-scope app views.
-    if (Platform.OS !== 'web' || !loaded || !hasEntered || !startupDismissed ||
-      !window.launchQueue?.setConsumer) return;
+    if (Platform.OS !== 'web' || !loaded || !hasEntered || !startupDismissed) return;
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if (!manifestLink) return;
+    const scope = new URL('.', manifestLink.href).pathname;
     let active = true;
-    window.launchQueue.setConsumer(params => {
-      if (!active || !params.targetURL) return;
-      const manifestLink = document.querySelector('link[rel="manifest"]');
-      if (!manifestLink) return;
-      const target = new URL(params.targetURL);
-      const scope = new URL('.', manifestLink.href).pathname;
-      const destinations = { trackers: 'Trackers', calendar: 'Calendar', insights: 'Insights' };
-      const route = Object.keys(destinations).find(name =>
-        target.origin === window.location.origin &&
-        target.pathname.replace(/\/?$/, '/') === `${scope}${name}/`);
-      if (!route || destinations[route] === tab) return;
-      if (formOpen || selected || draftItem || contactItem || deleteTarget || deleteOpen || pendingBackup) {
-        setToast('Finish or close the current dialog before opening a shortcut.');
-        setTimeout(() => setToast(''), 2200);
+    async function handleLaunch(params) {
+      const incoming = params.targetURL ? pwaLaunch.parseLaunch(params.targetURL, window.location.origin, scope) : null;
+      const files = params.files || [];
+      if (!incoming && !files.length) return;
+      if (incoming?.type === 'share' && consumedShares.current.has(incoming.token)) return;
+      if (launchBusy.current || formOpen || selected || draftItem || contactItem || deleteTarget || deleteOpen || pendingBackup || noteOpen) {
+        showToast('Finish the current dialog, then reopen the link or file.');
         return;
       }
-      router.replace('/' + route);
-    });
+      launchBusy.current = true;
+      try {
+        if (files.length) {
+          if (files.length !== 1) throw new Error('Open one Await backup at a time.');
+          const file = await files[0].getFile();
+          if (file.size > backup.MAX_BACKUP_BYTES) throw new Error('Backup exceeds the 25 MB limit.');
+          const parsed = backup.parseBackup(await file.text());
+          if (active) { setBackupError(''); setPendingBackup(parsed); }
+        } else if (incoming?.type === 'navigate') {
+          if (incoming.name !== tab) router.replace('/' + incoming.name.toLowerCase());
+        } else if (incoming?.type === 'note') {
+          setNoteText(''); setNoteOpen(true);
+        } else if (incoming?.type === 'share') {
+          consumedShares.current.add(incoming.token);
+          const shared = await pwaLaunch.takeShare(incoming.token);
+          if (!shared) throw new Error('This shared draft has expired or was already opened.');
+          const attachments = await Promise.all(shared.files.map(f => prepareAttachment({ file: f.file }, f.name, f.kind)));
+          const text = shared.text || '';
+          setPrefill({ title: (text.split('\n')[0] || attachments[0]?.name || 'Shared follow-up').slice(0, 90), notes: text, attachments });
+          setEditing(null); setSampleDraft(null); setFormOpen(true);
+        }
+      } catch (error) {
+        if (active) showToast(error.message || 'Could not open this item locally.');
+      } finally { launchBusy.current = false; }
+    }
+    if (!initialLaunchHandled.current) {
+      initialLaunchHandled.current = true;
+      const current = new URL(window.location.href);
+      if (pwaLaunch.parseLaunch(current.href, window.location.origin, scope) && current.search) {
+        const targetURL = current.href;
+        window.history.replaceState(window.history.state, '', current.pathname);
+        handleLaunch({ targetURL });
+      }
+    }
+    if (window.launchQueue?.setConsumer) window.launchQueue.setConsumer(params => { if (active) handleLaunch(params); });
     return () => { active = false; };
   }, [loaded, hasEntered, startupDismissed, tab, router, formOpen, selected, draftItem,
-    contactItem, deleteTarget, deleteOpen, pendingBackup]);
+    contactItem, deleteTarget, deleteOpen, pendingBackup, noteOpen]);
 
   useEffect(() => {
     let active = true;
@@ -197,7 +230,14 @@ function AwaitApp({ initialTab }) {
     return () => { active = false; };
   }, [loadAttempt]);
 
-  useEffect(() => { if (loaded) Storage.setItem(STORE_KEY, JSON.stringify(records)).catch(() => showToast('Could not save locally')); }, [records, loaded]);
+  useEffect(() => {
+    if (!loaded) return;
+    Storage.setItem(STORE_KEY, JSON.stringify(records)).then(() => {
+      if (Platform.OS === 'web' && navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'await-records-updated' });
+      }
+    }).catch(() => showToast('Could not save locally'));
+  }, [records, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(CATEGORY_KEY, JSON.stringify(categories)).catch(() => {}); }, [categories, loaded]);
   useEffect(() => { if (loaded) Storage.setItem(PREFERENCES_KEY, JSON.stringify({ dark, reminders, themeVersion: appearance.THEME_VERSION })).catch(() => {}); }, [dark, reminders, loaded]);
   async function continueLocally() {
@@ -270,8 +310,9 @@ function AwaitApp({ initialTab }) {
       return result === 'scheduled';
     } catch { showToast('Follow-up saved, but the device reminder could not be scheduled. Check notification permission and try again.'); return false; }
   }
-  function startNew() { setEditing(null); setSampleDraft(null); setFormOpen(true); }
+  function startNew() { setEditing(null); setSampleDraft(null); setPrefill(null); setFormOpen(true); }
   function startSample() {
+    setPrefill(null);
     setEditing(null);
     setSampleDraft({
       title: 'Laptop repair estimate', category: 'Repair', contact: 'Example repair shop',
@@ -280,12 +321,12 @@ function AwaitApp({ initialTab }) {
     });
     setFormOpen(true);
   }
-  function startEdit(item) { setSelected(null); setSampleDraft(null); setEditing(item); setFormOpen(true); }
+  function startEdit(item) { setSelected(null); setSampleDraft(null); setPrefill(null); setEditing(item); setFormOpen(true); }
   function saveRecord(value) {
     const existing = editing;
     const item = { ...value, ...(existing?.isSample || sampleDraft ? { isSample: true } : {}), id: existing?.id || uid(), createdAt: existing?.createdAt || Date.now(), events: addEvent({ events: existing?.events || [] }, existing ? 'Details updated' : 'Follow-up added').events };
     setRecords(prev => existing ? prev.map(x => x.id === existing.id ? item : x) : [item, ...prev]);
-    setFormOpen(false); setEditing(null); setSampleDraft(null);
+    setFormOpen(false); setEditing(null); setSampleDraft(null); setPrefill(null);
     const checkInDate = prettyDate(item.dueDate, { month: 'short', day: 'numeric', year: 'numeric' });
     const reminderScheduled = scheduleReminder(item);
     showToast(existing ? `Follow-up updated · next check-in ${checkInDate}` : 'Follow-up saved');
@@ -483,7 +524,10 @@ function AwaitApp({ initialTab }) {
 
   function TrackersScreen() {
     return <>
-      <PageHeading c={c} eyebrow="EVERYTHING IN ONE PLACE" title="Trackers" action={<PillButton c={c} label="New follow-up" onPress={startNew} />} />
+      <PageHeading c={c} eyebrow="EVERYTHING IN ONE PLACE" title="Trackers" action={<View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {Platform.OS === 'web' && <Action label="Quick note" outline c={c} onPress={() => { setNoteText(''); setNoteOpen(true); }} />}
+        <PillButton c={c} label="New follow-up" onPress={startNew} />
+      </View>} />
       <View style={[styles.searchBox, { borderColor: c.line }]}>
         <Icon name="search" color={c.muted} size={22} />
         <TextInput accessibilityLabel="Search follow-ups" value={query} onChangeText={setQuery} placeholder="Search titles, people, notes" placeholderTextColor={c.muted} style={{ flex: 1, color: c.ink, fontSize: 16, paddingVertical: 10 }} />
@@ -657,7 +701,24 @@ function AwaitApp({ initialTab }) {
         </View>
       </View></View>
     </Modal>
-    <ItemForm key={formOpen ? (editing?.id || (sampleDraft ? 'sample' : 'new')) : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); setSampleDraft(null); }} initial={editing || sampleDraft} isEditing={!!editing} isSample={!!sampleDraft || !!editing?.isSample} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
+    <ItemForm key={formOpen ? (editing?.id || (sampleDraft ? 'sample' : prefill ? 'prefilled' : 'new')) : 'closed'} visible={formOpen} onClose={() => { setFormOpen(false); setEditing(null); setSampleDraft(null); setPrefill(null); }} initial={editing || sampleDraft || prefill} isEditing={!!editing} isSample={!!sampleDraft || !!editing?.isSample} categories={categories} c={c} fieldStyle={fieldStyle} onSave={saveRecord} attachDocument={attachDocument} attachScreenshot={attachScreenshot} />
+    <Modal visible={noteOpen} transparent animationType="slide" onRequestClose={() => setNoteOpen(false)}>
+      <View style={styles.modalShade}><KeyboardAvoidingView style={[styles.modalCard, { backgroundColor: c.card }]}>
+        <ModalHeader title="Quick note" subtitle="Capture a thought and turn it into a follow-up." c={c} onClose={() => setNoteOpen(false)} />
+        <TextInput accessibilityLabel="Quick note text" value={noteText} onChangeText={setNoteText} multiline maxLength={350}
+          placeholder="What would you like to remember?" placeholderTextColor={c.muted} textAlignVertical="top"
+          style={[fieldStyle, { minHeight: 100 }]} />
+        <View style={styles.modalActions}>
+          <Action label="Cancel" outline c={c} onPress={() => setNoteOpen(false)} />
+          <Action label="Create follow-up" c={c} onPress={() => {
+            if (!noteText.trim()) { showToast('Write a note first.'); return; }
+            const text = noteText.trim();
+            setNoteOpen(false); setNoteText(''); setEditing(null); setSampleDraft(null);
+            setPrefill({ title: text.split('\n')[0].slice(0, 90), notes: text }); setFormOpen(true);
+          }} />
+        </View>
+      </KeyboardAvoidingView></View>
+    </Modal>
     <DetailsModal item={selected} onClose={() => setSelected(null)} c={c} dueText={dueText} onEdit={startEdit} onDraft={makeDraft} onComplete={complete} onStatus={updateStatus} onCalendar={addToCalendar} onShare={shareItem} onDelete={deleteItem} onLogContact={logContact} onAttachmentError={() => showToast('Could not open this attachment')} />
     <Modal visible={!!contactItem} transparent animationType="slide" onRequestClose={() => setContactItem(null)}>
       <View style={styles.modalShade}><KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.modalCard, { backgroundColor: c.card }]}>
