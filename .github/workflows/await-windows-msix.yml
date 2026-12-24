@@ -1,0 +1,35 @@
+name: Build Await Windows MSIX
+on:
+  push:
+    branches: [codex/await-windows-msix]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: await-mobile/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build local Await web assets
+        working-directory: await-mobile
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run release:web
+      - name: Build and validate MSIX
+        shell: pwsh
+        run: ./windows-webview/Build-Msix.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Await-Windows-x64-MSIX
+          path: msix-output/*.msix
+          if-no-files-found: error
