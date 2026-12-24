@@ -16,11 +16,30 @@ for (const name of fs.readdirSync(path.join(root, 'pwa-icons'))) {
 for (const name of fs.readdirSync(path.join(root, 'public-pages'))) {
   fs.copyFileSync(path.join(root, 'public-pages', name), path.join(dist, name));
 }
+const screenshots = path.join(root, 'pwa-screenshots');
+if (fs.existsSync(screenshots)) {
+  fs.cpSync(screenshots, path.join(dist, 'screenshots'), { recursive: true });
+}
 const manifest = {
-  id: scope, name: 'Await — Follow-up Tracker', short_name: 'Await',
-  description: 'Track pending follow-ups and their next check-in dates.',
+  id: scope, name: 'Await by Aevon Digital', short_name: 'Await',
+  description: 'Track pending follow-ups, check-in dates and contact history on your device.',
+  lang: 'en', dir: 'ltr', categories: ['productivity'], orientation: 'any',
   start_url: scope, scope, display: 'standalone', background_color: '#F3EDDF', theme_color: '#F3EDDF',
-  icons: [192, 512].map(size => ({ src: url(`icon-${size}.png`), sizes: `${size}x${size}`, type: 'image/png' })),
+  display_override: ['standalone'], launch_handler: { client_mode: 'focus-existing' },
+  icons: [192, 512].map(size => ({
+    src: url(`icon-${size}.png`), sizes: `${size}x${size}`, type: 'image/png',
+    purpose: size === 512 ? 'any maskable' : 'any',
+  })),
+  screenshots: [
+    { src: url('screenshots/dashboard-wide.png'), sizes: '1440x900', type: 'image/png', form_factor: 'wide', label: 'Follow-up dashboard' },
+    { src: url('screenshots/trackers-wide.png'), sizes: '1440x900', type: 'image/png', form_factor: 'wide', label: 'Search and filter follow-ups' },
+    { src: url('screenshots/dashboard-narrow.png'), sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Dashboard on a phone-sized screen' },
+  ],
+  shortcuts: [
+    { name: 'Trackers', description: 'Find and manage follow-ups', url: url('trackers/') },
+    { name: 'Agenda', description: 'View upcoming check-ins', url: url('calendar/') },
+    { name: 'Insights', description: 'Review follow-up insights', url: url('insights/') },
+  ],
 };
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest));
 
@@ -40,6 +59,14 @@ for (const name of htmlFiles) {
   const filename = path.join(dist, name);
   const html = fs.readFileSync(filename, 'utf8').replace('</head>', `${head}</head>`).replace('</body>', `${register}</body>`);
   fs.writeFileSync(filename, html);
+}
+
+// GitHub Pages serves directory indexes directly. Keep the same SPA shell for
+// installed shortcuts and direct links, including when reopened offline.
+for (const route of ['trackers', 'calendar', 'insights']) {
+  const directory = path.join(dist, route);
+  fs.mkdirSync(directory, { recursive: true });
+  fs.copyFileSync(path.join(dist, 'index.html'), path.join(directory, 'index.html'));
 }
 
 // Cache only exported application files. User records remain in browser storage.
@@ -72,7 +99,9 @@ self.addEventListener('fetch', event => {
     // The installed app shell opens immediately, even when a network request hangs.
     // A new worker installs the next complete release in a separate cache.
     event.respondWith(caches.open(CACHE).then(async cache => {
-      const page = await cache.match(target.pathname) || await cache.match(ROOT + 'index.html');
+      const page = await cache.match(target.pathname) ||
+        (target.pathname.endsWith('/') && await cache.match(target.pathname + 'index.html')) ||
+        await cache.match(ROOT + 'index.html');
       if (page) return page;
       try { return await fetch(request); }
       catch { return new Response('Await is offline. Reconnect and try again.', { status: 503 }); }

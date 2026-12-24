@@ -5,7 +5,7 @@
   "dependencies": {
     "@react-native-community/datetimepicker": "9.2.1",
     "bcryptjs": "^3.0.3",
-    "expo": "~58.1.4",
+    "expo": "~58.1.5",
     "expo-calendar": "~58.0.8",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
@@ -15,14 +15,14 @@
     "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
-    "expo-linking": "~58.0.17",
+    "expo-linking": "~58.0.18",
     "expo-notifications": "~58.1.12",
-    "expo-router": "~58.1.1",
+    "expo-router": "~58.1.2",
     "expo-secure-store": "~58.0.4",
-    "expo-sharing": "~58.0.24",
-    "expo-sqlite": "~58.0.19",
+    "expo-sharing": "~58.0.25",
+    "expo-sqlite": "~58.0.20",
     "expo-status-bar": "~58.0.6",
-    "expo-updates": "~58.0.24",
+    "expo-updates": "~58.0.25",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
@@ -39,6 +39,7 @@
     "release:web": "expo export --platform web && node scripts/prepare-web-release.cjs",
     "a11y:audit": "npm run release:web && node scripts/a11y-audit.cjs",
     "offline:check": "npm run release:web && node scripts/offline-release-check.cjs",
+    "pwa:check": "node scripts/pwa-release-check.cjs",
     "lint": "expo lint",
     "test": "node --test",
     "workflow:smoke": "node scripts/workflow-smoke.cjs",
@@ -46,6 +47,11 @@
     "typecheck": "tsc --noEmit"
   },
   "private": true,
+  "overrides": {
+    "css-select": {
+      "domutils": "4.1.2"
+    }
+  },
   "devDependencies": {
     "axe-core": "^4.14.1",
     "eslint": "^9.0.0",

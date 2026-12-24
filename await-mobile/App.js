@@ -132,6 +132,34 @@ function AwaitApp({ initialTab }) {
   function navigateTo(name) { if (name !== tab) router.replace(name === 'Home' ? '/' : `/${name.toLowerCase()}`); }
 
   useEffect(() => {
+    // Installed shortcuts can focus an existing window. Keep an open editor
+    // intact and only navigate to known, same-scope app views.
+    if (Platform.OS !== 'web' || !loaded || !hasEntered || !startupDismissed ||
+      !window.launchQueue?.setConsumer) return;
+    let active = true;
+    window.launchQueue.setConsumer(params => {
+      if (!active || !params.targetURL) return;
+      const manifestLink = document.querySelector('link[rel="manifest"]');
+      if (!manifestLink) return;
+      const target = new URL(params.targetURL);
+      const scope = new URL('.', manifestLink.href).pathname;
+      const destinations = { trackers: 'Trackers', calendar: 'Calendar', insights: 'Insights' };
+      const route = Object.keys(destinations).find(name =>
+        target.origin === window.location.origin &&
+        target.pathname.replace(/\/?$/, '/') === `${scope}${name}/`);
+      if (!route || destinations[route] === tab) return;
+      if (formOpen || selected || draftItem || contactItem || deleteTarget || deleteOpen || pendingBackup) {
+        setToast('Finish or close the current dialog before opening a shortcut.');
+        setTimeout(() => setToast(''), 2200);
+        return;
+      }
+      router.replace('/' + route);
+    });
+    return () => { active = false; };
+  }, [loaded, hasEntered, startupDismissed, tab, router, formOpen, selected, draftItem,
+    contactItem, deleteTarget, deleteOpen, pendingBackup]);
+
+  useEffect(() => {
     let active = true;
     (async () => {
       try {
@@ -706,7 +734,7 @@ const styles = StyleSheet.create({
   dashboardSectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sectionHeading: { fontFamily: 'InstrumentSerif', fontSize: 29, fontWeight: '400' },
   safe: { flex: 1 }, page: { paddingHorizontal: 20, paddingTop: 26, paddingBottom: 36, width: '100%', maxWidth: 960, alignSelf: 'center' },
-  topbar: { minHeight: 64, paddingHorizontal: 20, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%' },
+  topbar: { minHeight: 64, paddingHorizontal: 20, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '100%' },
   headerButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   summary: { minHeight: 235, borderRadius: 28, overflow: 'hidden', padding: 24, justifyContent: 'space-between', gap: 14 },
   summaryTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },

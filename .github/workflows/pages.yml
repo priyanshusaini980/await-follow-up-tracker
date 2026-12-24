@@ -48,6 +48,7 @@ jobs:
       - name: Verify exported workflows
         working-directory: await-mobile
         run: |
+          npm run pwa:check
           npm run workflow:smoke
           node scripts/a11y-audit.cjs
           npm run update:check
