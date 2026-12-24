@@ -33,6 +33,12 @@ advisories reported by the existing Pages audit. The audit still reports
 moderate upstream advisories, which should be revisited when compatible
 upstream releases are available.
 
+## Deployed verification
+
+The [PWABuilder report](https://www.pwabuilder.com/reportcard?site=https://priyanshusaini980.github.io/await-follow-up-tracker/) reported the manifest ready for packaging, with 0 required and 0 recommended action items. It listed 4 optional items and 12 additional capabilities. We left native-app association, IARC, scope extensions, file/protocol handlers, sharing, widgets, side panels, title-bar overlays, tabbed display, note-taking integration, background sync and push unconfigured because they are outside this app's current scope.
+
+PWABuilder detected the service worker and its logic. Its offline analyzer logged a browser-target-closed exception on both attempts. An independent, isolated Chromium test of the deployed site successfully cached 45 files, reopened the Trackers shortcut offline and retained an offline edit after reload. All deployed manifest assets and shortcut URLs returned HTTP 200.
+
 ## Store packaging
 
 Enter the public URL at https://www.pwabuilder.com/ to inspect the report. For a Microsoft Store package, use the Windows package option and the identity assigned to the app in Partner Center. The package identity and publisher fields must match the owner’s reserved app identity. Review the generated package and Store listing before submission. No Microsoft Store submission has been made.
